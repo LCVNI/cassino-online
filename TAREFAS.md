@@ -8,7 +8,7 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 |---|---|
 | Não iniciada | `[ ]` |
 | Em andamento | `[⏳]` |
-| Concluída | `[✅]` |
+| Concluída | `[X]` |
 
 **Exemplo:** `- [⏳] Implementar RN02 em ApostaService`
 
