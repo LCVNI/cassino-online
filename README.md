@@ -18,10 +18,9 @@ Sistema web de apostas em eventos (esportivos ou similares) com carteira de cré
 | Nome | Responsabilidade principal |
 |---|---|
 | Lucas Vinicius | _a definir_ |
-| _Integrante 2_ | _a definir_ |
-| _Integrante 3_ | _a definir_ |
-| _Integrante 4_ | _a definir_ |
-| _Integrante 5_ | _a definir_ |
+| Rafael Da Mata | _a definir_ |
+| Raphael Lopes | _a definir_ |
+| Victor César | _a definir_ |
 
 ## 3. Tecnologias e versões
 
