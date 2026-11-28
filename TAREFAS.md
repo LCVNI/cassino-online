@@ -12,8 +12,6 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 
 **Exemplo:** `- [⏳] Implementar RN02 em ApostaService`
 
-> Referências: RF/RN/RNF conforme `AV4_ProjetosMVC_RF_RN.pdf`; critérios A1 a F3 conforme `AV4_BAREMA_PROJETO_MVC.pdf`.
-
 ---
 
 ## 🗂️ 0. Planejamento geral
