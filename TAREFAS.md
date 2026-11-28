@@ -16,7 +16,7 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 
 ## 🗂️ 0. Planejamento geral
 
-- [x] Registrar o tema "Sistema de Cassino Online" e os integrantes na planilha do TEAMS
+- [✅] Registrar o tema "Sistema de Cassino Online" e os integrantes na planilha do TEAMS
 - [ ] Definir a divisão de tarefas entre os integrantes
 - [ ] Criar o repositório Git e combinar o fluxo de commits (RNF30)
 - [ ] Definir valores ajustáveis e documentá-los (mínimo/máximo de aposta, ex.: 1 a 1.000)
