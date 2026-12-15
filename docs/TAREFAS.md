@@ -19,23 +19,23 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 ## 🗂️ 0. Planejamento e ambiente
 
 ### 0.1 Planejamento geral
-- [ ] Registrar o tema "Sistema de Cassino Online" e os integrantes na planilha do TEAMS
+- [✅] Registrar o tema "Sistema de Cassino Online" e os integrantes na planilha do TEAMS
 - [ ] Definir a divisão de tarefas entre os integrantes
 - [ ] Criar o repositório Git e combinar o fluxo de commits (RNF30)
 - [ ] Definir valores ajustáveis e documentá-los (mínimo/máximo de aposta, ex.: 1 a 1.000)
-- [ ] Desenhar o diagrama de classes/ER das 5 entidades
+- [✅] Desenhar o diagrama de classes/ER das 5 entidades
 - [ ] Definir se serão implementados os desejáveis RF08, RF09 e RF10
 - [ ] Fechar as decisões em aberto do README (Lombok, 201 vs 202, H2 vs MySQL, CORS, login, idioma dos nomes)
 - [ ] Escolher um único idioma para nomes no código (a AV4 usa português: Apostador, Evento...) e não misturar com termos da aula (Course, Lesson) (D2)
 
 ### 0.2 Ambiente de desenvolvimento (📘 301)
-- [ ] Instalar Node.js (Windows/macOS: instalador; Linux: nvm) e conferir com `node -v`
-- [ ] Instalar o Angular CLI (`npm install -g @angular/cli`) e conferir com `ng --version`
-- [ ] Instalar o JDK e o Maven
+- [✅] Instalar Node.js (Windows/macOS: instalador; Linux: nvm) e conferir com `node -v`
+- [✅] Instalar o Angular CLI (`npm install -g @angular/cli`) e conferir com `ng --version`
+- [✅] Instalar o JDK e o Maven
 - [ ] Windows: configurar `JAVA_HOME`, `M2_HOME` e o `Path` (`%JAVA_HOME%\bin`, `%M2_HOME%\bin`)
 - [ ] Instalar o VS Code e as extensões: Angular Extension Pack, Oracle Java, Java + Spring Extension Pack, Spring Boot Extension Pack, Thunder Client
-- [ ] Criar o projeto backend pelo Spring Initializr (VS Code ou start.spring.io)
-- [ ] Criar o projeto frontend (`ng new`) e adicionar o Angular Material (`ng add @angular/material`)
+- [✅] Criar o projeto backend pelo Spring Initializr (VS Code ou start.spring.io)
+- [✅] Criar o projeto frontend (`ng new`) e adicionar o Angular Material (`ng add @angular/material`)
 - [ ] Validar o ambiente: endpoint de teste no backend (estilo `HelloController`) e `ng serve` abrindo no navegador
 
 ---
