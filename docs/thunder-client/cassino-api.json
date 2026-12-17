@@ -2,7 +2,7 @@
     "clientName": "Thunder Client",
     "collectionName": "Cassino API",
     "collectionId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
-    "dateExported": "2026-12-17T06:00:00.000Z",
+    "dateExported": "2026-12-17T06:15:00.000Z",
     "version": "1.2",
     "folders": [
         {
@@ -67,6 +67,13 @@
             "containerId": "",
             "created": "2026-12-17T06:00:00.000Z",
             "sortNum": 80000
+        },
+        {
+            "_id": "f0000000-0000-4000-8000-000000000009",
+            "name": "Fase 5 — Carteira: Depósitos e Extrato (UC09, UC10, UC16)",
+            "containerId": "",
+            "created": "2026-12-17T06:15:00.000Z",
+            "sortNum": 90000
         }
     ],
     "requests": [
@@ -2687,6 +2694,785 @@
                     "custom": "json.token",
                     "action": "setto",
                     "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000801",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Depositar R$ 500,00 no apostador 1 como ADMIN (201)",
+            "url": "http://localhost:8080/api/apostadores/1/depositos",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": 500.00\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.tipo",
+                    "action": "equal",
+                    "value": "DEPOSITO"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.valor",
+                    "action": "equal",
+                    "value": "500"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.saldoApos",
+                    "action": "equal",
+                    "value": "500"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000802",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Depositar valor 0.00 (400)",
+            "url": "http://localhost:8080/api/apostadores/1/depositos",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": 0.00\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000803",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Depositar valor negativo -10.00 (400)",
+            "url": "http://localhost:8080/api/apostadores/1/depositos",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": -10.00\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000804",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Depositar acima do limite R$ 10.000,00 (10000.01 -> 409)",
+            "url": "http://localhost:8080/api/apostadores/1/depositos",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": 10000.01\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000805",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Depositar em apostador inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/apostadores/99999/depositos",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": 100.00\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000806",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Consultar extrato de apostador inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/apostadores/99999/transacoes",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000807",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Consultar extrato paginado do apostador 1 como ADMIN (200)",
+            "url": "http://localhost:8080/api/apostadores/1/transacoes?page=0&size=10",
+            "method": "GET",
+            "sortNum": 70000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "page",
+                    "value": "0",
+                    "isPath": false
+                },
+                {
+                    "name": "size",
+                    "value": "10",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.totalElements",
+                    "action": ">=",
+                    "value": "1"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000808",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Filtrar extrato por tipo=DEPOSITO (200)",
+            "url": "http://localhost:8080/api/apostadores/1/transacoes?tipo=DEPOSITO",
+            "method": "GET",
+            "sortNum": 80000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "tipo",
+                    "value": "DEPOSITO",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].tipo",
+                    "action": "equal",
+                    "value": "DEPOSITO"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000809",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Filtrar extrato por período futuro sem registros (200)",
+            "url": "http://localhost:8080/api/apostadores/1/transacoes?inicio=2099-01-01&fim=2099-01-02",
+            "method": "GET",
+            "sortNum": 90000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "inicio",
+                    "value": "2099-01-01",
+                    "isPath": false
+                },
+                {
+                    "name": "fim",
+                    "value": "2099-01-02",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.totalElements",
+                    "action": "equal",
+                    "value": "0"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000810",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Consultar extrato com período invertido (400)",
+            "url": "http://localhost:8080/api/apostadores/1/transacoes?inicio=2026-12-31&fim=2026-01-01",
+            "method": "GET",
+            "sortNum": 100000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "inicio",
+                    "value": "2026-12-31",
+                    "isPath": false
+                },
+                {
+                    "name": "fim",
+                    "value": "2026-01-01",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000811",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Obter CSRF antes do login USER (Fase 5)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 110000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000812",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Login como maria.silva@email.com (USER)",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 120000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "maria.silva@email.com"
+                    },
+                    {
+                        "name": "password",
+                        "value": "aposta123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "USER"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.apostadorId",
+                    "action": "equal",
+                    "value": "1"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000813",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Atualizar CSRF pós-login USER (Fase 5)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 130000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000814",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Depositar R$ 250,00 na própria carteira como USER (201)",
+            "url": "http://localhost:8080/api/apostadores/1/depositos",
+            "method": "POST",
+            "sortNum": 140000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": 250.00\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.valor",
+                    "action": "equal",
+                    "value": "250"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.saldoApos",
+                    "action": "equal",
+                    "value": "750"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000815",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Consultar próprio extrato como USER (200)",
+            "url": "http://localhost:8080/api/apostadores/1/transacoes",
+            "method": "GET",
+            "sortNum": 150000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].saldoApos",
+                    "action": "equal",
+                    "value": "750"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000816",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Consultar extrato de outro apostador como USER (/2 -> 403)",
+            "url": "http://localhost:8080/api/apostadores/2/transacoes",
+            "method": "GET",
+            "sortNum": 160000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000817",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Depositar na carteira de outro apostador como USER (/2 -> 403)",
+            "url": "http://localhost:8080/api/apostadores/2/depositos",
+            "method": "POST",
+            "sortNum": 170000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": 100.00\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000818",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Obter CSRF antes de reautenticar admin (Fase 5)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 180000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000819",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Reautenticar como admin (Fase 5)",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 190000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "admin"
+                    },
+                    {
+                        "name": "password",
+                        "value": "admin123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "ADMIN"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000820",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Atualizar CSRF da sessão admin final (Fase 5)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 200000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000821",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000009",
+            "name": "Bloquear exclusão de apostador com transações (DELETE /1 -> 409)",
+            "url": "http://localhost:8080/api/apostadores/1",
+            "method": "DELETE",
+            "sortNum": 210000,
+            "created": "2026-12-17T06:15:00.000Z",
+            "modified": "2026-12-17T06:15:00.000Z",
+            "headers": [
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
                 }
             ]
         }

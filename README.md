@@ -103,7 +103,7 @@ A **base conceitual** do projeto é o material da aula *301 – Instalando e Con
 |---|---|
 | `Course` (CRUD principal) | `Evento` (e também `Apostador`) |
 | `Lesson` (1:N, `FormArray`) | `OpcaoAposta` (odd), dentro do formulário de Evento |
-| `Category` / `Status` (enums) | `StatusEvento`, `StatusAposta`, `TipoTransacao` |
+| `Category` / `Status` (enums) | `StatusEvento`, `StatusAposta`, `TipoTransacao` (`DEPOSITO`, `APOSTA`, `PREMIO`, `ESTORNO`) |
 | Status Ativo/Inativo (soft delete) | Apostador inativado |
 | `CoursePageDTO` | `EventoPageDTO`, `ApostadorPageDTO` |
 | `AppUser` + login com sessão | **Adotado na Fase 4** (`AppUser`, `Role`, sessão HTTP + CSRF) |
@@ -217,7 +217,7 @@ A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` /
 | Evento já iniciado | Evento `4` (`FURIA x MIBR`, início há 2 horas) | RN03 (preparo para Fase 6) |
 | Evento cancelado | Evento `6` (`Verstappen x Hamilton`, `CANCELADO`) | RN04 (preparo para Fase 7) |
 | Menor de 18 anos / odd ≤ 1,00 | Testados via requisições `POST`/`PUT` na coleção Thunder Client | RN01 (`409`) / RN05 (`400`) |
-| Apostador com saldo baixo | Todos iniciam com `saldo = 0.00` (depósitos entram na Fase 5) | RN02 (preparo para Fases 5–6) |
+| Apostador com saldo inicial zero | Todos iniciam com `saldo = 0.00`; depósitos e extrato via `CarteiraService` (Fase 5) | RN02 / RF06 (`@Transactional`) |
 
 ## 11. Endpoints
 
@@ -230,7 +230,7 @@ A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSI
 - **Controle de acesso por papel (`@PreAuthorize`):**
   - `GET /api/eventos`, `GET /api/eventos/{id}`, `GET /api/eventos/{eventoId}/opcoes`: qualquer usuário autenticado (`ADMIN` ou `USER`).
   - `POST/PUT/DELETE` em `/api/eventos` e `/api/opcoes`, além de `GET /api/apostadores`, `POST /api/apostadores` e `DELETE /api/apostadores/{id}`: apenas `ADMIN` (`403` para `USER`).
-  - `GET /api/apostadores/{id}` e `PUT /api/apostadores/{id}`: `ADMIN` ou o próprio apostador autenticado (`403` ao acessar outro apostador).
+  - `GET /api/apostadores/{id}`, `PUT /api/apostadores/{id}`, `POST /api/apostadores/{id}/depositos` e `GET /api/apostadores/{id}/transacoes`: `ADMIN` ou o próprio apostador autenticado (`403` ao acessar outro apostador).
 
 | Recurso | Método | Endpoint | Descrição | Status de sucesso |
 |---|---|---|---|---|
@@ -239,7 +239,9 @@ A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSI
 | **Auth** | `GET` | `/api/auth/me` | Retorna o estado da sessão atual (`autenticado`, `username`, `role`, `apostadorId`) | `200` |
 | **Auth** | `POST` | `/api/auth/logout` | Encerra a sessão (`JSESSIONID`) e rotaciona o CSRF | `204` |
 
-### Fases 1–3 (implementados)
+### Fases 1–3 e 5 (implementados)
+
+> **Carteira (Fase 5 — UC16, UC09, UC10):** a entidade `Transacao` (`tipo` `TipoTransacao`: `DEPOSITO`, `APOSTA`, `PREMIO`, `ESTORNO`; `valor`, `saldoApos`, `dataHora`, `apostaId` opcional) é persistida pelo `CarteiraService.registrarTransacao(...)` dentro da mesma transação de banco (`@Transactional`) que atualiza `Apostador.saldo` com `@Version`, nunca permitindo saldo negativo (`SaldoInsuficienteException` → `409`).
 
 | Recurso | Método | Endpoint | Descrição | Status de sucesso |
 |---|---|---|---|---|
@@ -257,13 +259,13 @@ A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSI
 | **Apostadores** | `POST` | `/api/apostadores` | Cadastra apostador (`≥ 18` anos, e-mail único, `saldo = 0.00` pelo sistema) | `201` |
 | **Apostadores** | `PUT` | `/api/apostadores/{id}` | Atualiza dados cadastrais (`≥ 18` anos, e-mail único; `saldo` no JSON é ignorado) | `200` |
 | **Apostadores** | `DELETE` | `/api/apostadores/{id}` | Exclusão física bloqueada com `409` quando houver dependentes | `204` |
+| **Carteira (Fase 5)** | `POST` | `/api/apostadores/{id}/depositos` | Deposita créditos fictícios (`> 0` até `R$ 10.000,00`) e grava `Transacao` (`DEPOSITO`) em `@Transactional` | `201` |
+| **Carteira (Fase 5)** | `GET` | `/api/apostadores/{id}/transacoes?tipo=&inicio=&fim=&page=0&size=10` | Extrato paginado decrescente com filtros por `TipoTransacao` e período (`YYYY-MM-DD`) | `200` |
 
-### Fases 5–7 (planejados)
+### Fases 6–7 (planejados)
 
 | Método | Endpoint | Descrição | Status de sucesso |
 |---|---|---|---|
-| `POST` | `/api/apostadores/{id}/depositos` | Depósito de créditos fictícios | `201` |
-| `GET` | `/api/apostadores/{id}/transacoes` | Extrato da carteira | `200` |
 | `POST` | `/api/apostas` | Registra aposta | `201` |
 | `GET` | `/api/apostas` | Histórico de apostas | `200` |
 | `POST` | `/api/eventos/{id}/encerramento` | Encerra evento e liquida apostas | `200` |
@@ -380,7 +382,63 @@ A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSI
 }
 ```
 
-**Exemplo de erro padronizado (`ErroResposta` — `400`, `404` ou `409`):**
+**`POST /api/apostadores/1/depositos` (requisição e resposta `201 Created` — UC09 / UC16):**
+
+```json
+{
+  "valor": 500.00
+}
+```
+
+```json
+{
+  "id": 1,
+  "apostadorId": 1,
+  "apostaId": null,
+  "tipo": "DEPOSITO",
+  "valor": 500.00,
+  "saldoApos": 500.00,
+  "dataHora": "2026-12-17T05:45:00"
+}
+```
+
+**`GET /api/apostadores/1/transacoes?tipo=DEPOSITO&inicio=2026-12-01&fim=2026-12-31&page=0&size=10` (`200 OK` — UC10):**
+
+```json
+{
+  "content": [
+    {
+      "id": 1,
+      "apostadorId": 1,
+      "apostaId": null,
+      "tipo": "DEPOSITO",
+      "valor": 500.00,
+      "saldoApos": 500.00,
+      "dataHora": "2026-12-17T05:45:00"
+    }
+  ],
+  "totalElements": 1,
+  "totalPages": 1
+}
+```
+
+**Exemplo de erro padronizado (`ErroResposta` — `400`, `401`, `403`, `404` ou `409`):**
+
+```json
+{
+  "status": 409,
+  "mensagem": "O valor máximo por depósito é de R$ 10.000,00",
+  "campos": []
+}
+```
+
+**Erros comuns na Carteira:**
+- `400`: valor `<= 0` no depósito (`ErroResposta` com validação de campo) ou período invertido (`inicio > fim`) no extrato.
+- `403`: apostador `USER` tentando depositar ou consultar extrato de outro apostador.
+- `404`: `apostadorId` inexistente em depósito ou extrato.
+- `409`: depósito acima de `R$ 10.000,00` ou exclusão física de apostador com transações vinculadas.
+
+**Exemplo adicional (`ErroResposta` — RN01):**
 
 ```json
 {
@@ -403,6 +461,7 @@ A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSI
 | Banco | H2 em memória ou MySQL com Docker | **H2 em memória** |
 | CORS | Proxy do Angular ou configuração no Spring | **Proxy do Angular** |
 | Login (Spring Security) | Não adotar ou adotar como extra | **Adotado na Fase 4 (decisão D2 = sim)**: `formLogin` em `/api/auth/login`, BCrypt, sessão de 30 min, 401 JSON sem redirecionamento e CSRF SPA |
+| Limite máximo por depósito (D3) | Sem teto ou teto por operação | **R$ 10.000,00 por depósito** (`LIMITE_MAXIMO_DEPOSITO`, retorna HTTP `409` se excedido) |
 | Idioma dos nomes no código | Português (como nas entidades da AV4) | **Português** |
 
 ## 13. Coleção de requisições

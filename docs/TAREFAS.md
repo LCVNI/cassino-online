@@ -56,7 +56,7 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 - [✅] Criar entidade `Evento`
 - [✅] Criar entidade `OpcaoAposta`
 - [ ] Criar entidade `Aposta`
-- [ ] Criar entidade `Transacao`
+- [✅] Criar entidade `Transacao`
 - [⏳] Criar os enums `StatusEvento`, `StatusAposta`, `TipoTransacao` com o texto exibido ("Aberto", "Ganha"...), `getValue()` e `toString()` (RNF09) 📘 301
 - [ ] Criar um `AttributeConverter` por enum (`@Converter(autoApply = true)`) e usar `@Convert` nas entidades 📘 301
 - [ ] Criar a anotação `@ValueOfEnum` e o `ValueOfEnumValidator` para validar enums nos DTOs, com mensagem em português 📘 301
@@ -87,7 +87,7 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 - [✅] **RF03** – Manter opções de aposta com odd
 - [ ] **RF04** – Registrar aposta com cálculo do retorno potencial
 - [ ] **RF05** – Encerrar evento e liquidar apostas automaticamente
-- [ ] **RF06** – Depósito de créditos e extrato da carteira
+- [✅] **RF06** – Depósito de créditos e extrato da carteira
 - [ ] **RF07** – Histórico de apostas por apostador
 - [✅] **RN01** – Validar idade mínima de 18 anos no cadastro
 - [ ] **RN02** – Validar saldo, debitar valor e gerar transação

@@ -93,10 +93,10 @@ Fazer **antes** das funcionalidades de dinheiro, porque UC09, UC10, UC06 e UC11 
 
 **Cobre:** RF06 · RN02 · RNF10, RNF14.
 
-- [ ] **[D]** `Transacao` (`tipo` enum `TipoTransacao`, `valor`, `saldoApos`, `dataHora`, `aposta_id` opcional).
-- [ ] **[B]** `CarteiraService.registrarTransacao(...)` (UC16): débito/crédito do saldo e gravação da transação **na mesma transação de banco** (`@Transactional`); nunca deixa o saldo negativo. Reaproveitado por UC09, UC06, UC07 e UC08.
-- [ ] **[B]** `POST /api/apostadores/{id}/depositos` (valor positivo, limite por depósito) e `GET /api/apostadores/{id}/transacoes` (paginado, filtro por tipo e período).
-- [ ] **[T]** Depósito `0` e negativo → 400; depósito acima do limite → 400/409; extrato de outro apostador → 403.
+- [✅] **[D]** `Transacao` (`tipo` enum `TipoTransacao`, `valor`, `saldoApos`, `dataHora`, `aposta_id` opcional).
+- [✅] **[B]** `CarteiraService.registrarTransacao(...)` (UC16): débito/crédito do saldo e gravação da transação **na mesma transação de banco** (`@Transactional`); nunca deixa o saldo negativo. Reaproveitado por UC09, UC06, UC07 e UC08.
+- [✅] **[B]** `POST /api/apostadores/{id}/depositos` (valor positivo, limite por depósito) e `GET /api/apostadores/{id}/transacoes` (paginado, filtro por tipo e período).
+- [✅] **[T]** Depósito `0` e negativo → 400; depósito acima do limite → 400/409; extrato de outro apostador → 403.
 
 **Pronto (Back):** depósito atualiza o saldo e gera transação com `saldoApos` consistente na mesma transação.
 
