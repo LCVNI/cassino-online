@@ -11,6 +11,7 @@ import static org.hamcrest.Matchers.notNullValue;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -43,6 +44,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -51,6 +53,7 @@ import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@WithMockUser(username = "admin", roles = {"ADMIN"})
 class OpcaoApostaControllerIntegrationTest {
 
     @Autowired
@@ -157,6 +160,7 @@ class OpcaoApostaControllerIntegrationTest {
                 """;
 
         MvcResult result = mockMvc.perform(post("/api/eventos/{eventoId}/opcoes", evento.getId())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(jsonComExtras))
                 .andExpect(status().isCreated())
@@ -187,6 +191,7 @@ class OpcaoApostaControllerIntegrationTest {
                 """.formatted(oddJson);
 
         mockMvc.perform(post("/api/eventos/{eventoId}/opcoes", evento.getId())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(payload))
                 .andExpect(status().isBadRequest())
@@ -201,6 +206,7 @@ class OpcaoApostaControllerIntegrationTest {
         OpcaoApostaRequestDTO invalido = new OpcaoApostaRequestDTO("   ", new BigDecimal("2.00"));
 
         mockMvc.perform(post("/api/eventos/{eventoId}/opcoes", evento.getId())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(invalido)))
                 .andExpect(status().isBadRequest())
@@ -209,6 +215,7 @@ class OpcaoApostaControllerIntegrationTest {
                 .andExpect(jsonPath("$.campos[*].campo", hasItem("descricao")));
 
         mockMvc.perform(post("/api/eventos/{eventoId}/opcoes", evento.getId())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{ \"descricao\": \"Empate\", "))
                 .andExpect(status().isBadRequest())
@@ -223,6 +230,7 @@ class OpcaoApostaControllerIntegrationTest {
         OpcaoApostaRequestDTO payload = new OpcaoApostaRequestDTO("Empate", new BigDecimal("3.00"));
 
         mockMvc.perform(post("/api/eventos/{eventoId}/opcoes", eventoId)
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isNotFound())
@@ -238,6 +246,7 @@ class OpcaoApostaControllerIntegrationTest {
         OpcaoApostaRequestDTO payload = new OpcaoApostaRequestDTO("Empate", new BigDecimal("3.00"));
 
         mockMvc.perform(post("/api/eventos/{eventoId}/opcoes", evento.getId())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isConflict())
@@ -254,6 +263,7 @@ class OpcaoApostaControllerIntegrationTest {
         OpcaoApostaRequestDTO duplicada = new OpcaoApostaRequestDTO("  vitória bahia  ", new BigDecimal("2.50"));
 
         mockMvc.perform(post("/api/eventos/{eventoId}/opcoes", evento.getId())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(duplicada)))
                 .andExpect(status().isConflict())
@@ -270,6 +280,7 @@ class OpcaoApostaControllerIntegrationTest {
 
         OpcaoApostaRequestDTO mesmaDescricao = new OpcaoApostaRequestDTO("  empate  ", new BigDecimal("3.5"));
         mockMvc.perform(put("/api/opcoes/{id}", criada.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(mesmaDescricao)))
                 .andExpect(status().isOk())
@@ -278,6 +289,7 @@ class OpcaoApostaControllerIntegrationTest {
 
         OpcaoApostaRequestDTO novaDescricao = new OpcaoApostaRequestDTO("  Empate com Gols  ", new BigDecimal("4.1"));
         MvcResult result = mockMvc.perform(put("/api/opcoes/{id}", criada.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(novaDescricao)))
                 .andExpect(status().isOk())
@@ -301,6 +313,7 @@ class OpcaoApostaControllerIntegrationTest {
         OpcaoApostaRequestDTO payload = new OpcaoApostaRequestDTO("Empate", new BigDecimal(oddInvalida));
 
         mockMvc.perform(put("/api/opcoes/{id}", criada.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isBadRequest())
@@ -316,6 +329,7 @@ class OpcaoApostaControllerIntegrationTest {
 
         OpcaoApostaRequestDTO payloadInvalido = new OpcaoApostaRequestDTO("   ", new BigDecimal("2.50"));
         mockMvc.perform(put("/api/opcoes/{id}", criada.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payloadInvalido)))
                 .andExpect(status().isBadRequest())
@@ -324,6 +338,7 @@ class OpcaoApostaControllerIntegrationTest {
 
         OpcaoApostaRequestDTO payloadValido = new OpcaoApostaRequestDTO("Empate", new BigDecimal("2.50"));
         mockMvc.perform(put("/api/opcoes/abc")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payloadValido)))
                 .andExpect(status().isBadRequest())
@@ -337,6 +352,7 @@ class OpcaoApostaControllerIntegrationTest {
         OpcaoApostaRequestDTO payload = new OpcaoApostaRequestDTO("Empate", new BigDecimal("2.50"));
 
         mockMvc.perform(put("/api/opcoes/{id}", id)
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isNotFound())
@@ -353,6 +369,7 @@ class OpcaoApostaControllerIntegrationTest {
         OpcaoApostaRequestDTO payload = new OpcaoApostaRequestDTO("Empate Editado", new BigDecimal("3.50"));
 
         mockMvc.perform(put("/api/opcoes/{id}", opcao.getId())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isConflict())
@@ -370,6 +387,7 @@ class OpcaoApostaControllerIntegrationTest {
         OpcaoApostaRequestDTO payloadDuplicado = new OpcaoApostaRequestDTO("  VITÓRIA BAHIA ", new BigDecimal("2.40"));
 
         mockMvc.perform(put("/api/opcoes/{id}", empate.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payloadDuplicado)))
                 .andExpect(status().isConflict())
@@ -384,7 +402,7 @@ class OpcaoApostaControllerIntegrationTest {
         Evento evento = criarEventoNoBanco(StatusEvento.ABERTO);
         OpcaoApostaResponseDTO criada = criarOpcaoViaApi(evento.getId(), "Vitória Casa", new BigDecimal("2.20"));
 
-        mockMvc.perform(delete("/api/opcoes/{id}", criada.id()))
+        mockMvc.perform(delete("/api/opcoes/{id}", criada.id()).with(csrf()))
                 .andExpect(status().isNoContent())
                 .andExpect(content().string(""));
 
@@ -399,7 +417,7 @@ class OpcaoApostaControllerIntegrationTest {
     @ParameterizedTest
     @ValueSource(longs = {99999L, -1L})
     void deveRetornar404AoExcluirOpcaoInexistente(long id) throws Exception {
-        mockMvc.perform(delete("/api/opcoes/{id}", id))
+        mockMvc.perform(delete("/api/opcoes/{id}", id).with(csrf()))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status", is(404)))
                 .andExpect(jsonPath("$.mensagem", is("Registro não encontrado com o id: " + id)))
@@ -408,7 +426,7 @@ class OpcaoApostaControllerIntegrationTest {
 
     @Test
     void deveRetornar400AoExcluirOpcaoComIdNaoNumerico() throws Exception {
-        mockMvc.perform(delete("/api/opcoes/abc"))
+        mockMvc.perform(delete("/api/opcoes/abc").with(csrf()))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status", is(400)))
                 .andExpect(jsonPath("$.mensagem", not(empty())))
@@ -421,7 +439,7 @@ class OpcaoApostaControllerIntegrationTest {
         Evento evento = criarEventoNoBanco(statusBloqueado);
         OpcaoAposta opcao = criarOpcaoNoBanco(evento, "Empate", new BigDecimal("3.10"));
 
-        mockMvc.perform(delete("/api/opcoes/{id}", opcao.getId()))
+        mockMvc.perform(delete("/api/opcoes/{id}", opcao.getId()).with(csrf()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.status", is(409)))
                 .andExpect(jsonPath("$.mensagem", is("Apenas opções de eventos com status ABERTO podem ser removidas")))
@@ -437,7 +455,7 @@ class OpcaoApostaControllerIntegrationTest {
 
         when(verificadorApostasOpcao.possuiApostasVinculadas(criada.id())).thenReturn(true);
 
-        mockMvc.perform(delete("/api/opcoes/{id}", criada.id()))
+        mockMvc.perform(delete("/api/opcoes/{id}", criada.id()).with(csrf()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.status", is(409)))
                 .andExpect(jsonPath("$.mensagem",
@@ -470,6 +488,7 @@ class OpcaoApostaControllerIntegrationTest {
     private OpcaoApostaResponseDTO criarOpcaoViaApi(Long eventoId, String descricao, BigDecimal odd) throws Exception {
         OpcaoApostaRequestDTO payload = new OpcaoApostaRequestDTO(descricao, odd);
         MvcResult result = mockMvc.perform(post("/api/eventos/{eventoId}/opcoes", eventoId)
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isCreated())

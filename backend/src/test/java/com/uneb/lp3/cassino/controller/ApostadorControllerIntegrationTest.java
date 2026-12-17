@@ -12,6 +12,7 @@ import static org.hamcrest.Matchers.notNullValue;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -22,8 +23,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.uneb.lp3.cassino.dto.ApostadorRequestDTO;
 import com.uneb.lp3.cassino.dto.ApostadorResponseDTO;
+import com.uneb.lp3.cassino.enums.Role;
 import com.uneb.lp3.cassino.model.Apostador;
+import com.uneb.lp3.cassino.model.AppUser;
 import com.uneb.lp3.cassino.repository.ApostadorRepository;
+import com.uneb.lp3.cassino.repository.AppUserRepository;
 import com.uneb.lp3.cassino.service.VerificadorDependenciasApostador;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -40,6 +44,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -47,6 +53,7 @@ import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@WithMockUser(username = "admin", roles = {"ADMIN"})
 class ApostadorControllerIntegrationTest {
 
     @Autowired
@@ -57,6 +64,12 @@ class ApostadorControllerIntegrationTest {
 
     @Autowired
     private ApostadorRepository apostadorRepository;
+
+    @Autowired
+    private AppUserRepository appUserRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @MockitoBean
     private VerificadorDependenciasApostador verificadorDependenciasApostador;
@@ -72,6 +85,9 @@ class ApostadorControllerIntegrationTest {
     @AfterEach
     void limparFixtures() {
         if (!idsCriados.isEmpty()) {
+            for (Long id : idsCriados) {
+                appUserRepository.findByApostadorId(id).ifPresent(appUserRepository::delete);
+            }
             apostadorRepository.deleteAll(apostadorRepository.findAllById(idsCriados));
             idsCriados.clear();
         }
@@ -181,6 +197,7 @@ class ApostadorControllerIntegrationTest {
                 """.formatted(email.toUpperCase());
 
         MvcResult result = mockMvc.perform(post("/api/apostadores")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(jsonComCamposProtegidos))
                 .andExpect(status().isCreated())
@@ -210,6 +227,7 @@ class ApostadorControllerIntegrationTest {
         ApostadorRequestDTO payload = new ApostadorRequestDTO("Lucas Dezoito", email, aniversario18Anos);
 
         MvcResult result = mockMvc.perform(post("/api/apostadores")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isCreated())
@@ -231,6 +249,7 @@ class ApostadorControllerIntegrationTest {
                     "Menor Idade", emailUnico("menor"), nascimentoMenor);
 
             mockMvc.perform(post("/api/apostadores")
+                            .with(csrf())
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(payload)))
                     .andExpect(status().isConflict())
@@ -249,6 +268,7 @@ class ApostadorControllerIntegrationTest {
                 "Segundo Cadastro", email.toUpperCase(), LocalDate.of(1990, 1, 1));
 
         mockMvc.perform(post("/api/apostadores")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(duplicado)))
                 .andExpect(status().isConflict())
@@ -262,6 +282,7 @@ class ApostadorControllerIntegrationTest {
         ApostadorRequestDTO camposEmBrancoENulo = new ApostadorRequestDTO("   ", " ", null);
 
         mockMvc.perform(post("/api/apostadores")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(camposEmBrancoENulo)))
                 .andExpect(status().isBadRequest())
@@ -275,6 +296,7 @@ class ApostadorControllerIntegrationTest {
                 "Nome Valido", "email-invalido", LocalDate.now().plusDays(1));
 
         mockMvc.perform(post("/api/apostadores")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(emailInvalidoEDataFutura)))
                 .andExpect(status().isBadRequest())
@@ -285,6 +307,7 @@ class ApostadorControllerIntegrationTest {
 
         ApostadorRequestDTO camposNulos = new ApostadorRequestDTO(null, null, null);
         mockMvc.perform(post("/api/apostadores")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(camposNulos)))
                 .andExpect(status().isBadRequest())
@@ -292,6 +315,7 @@ class ApostadorControllerIntegrationTest {
                 .andExpect(jsonPath("$.campos[*].campo", containsInAnyOrder("nome", "email", "dataNascimento")));
 
         mockMvc.perform(post("/api/apostadores")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{ \"nome\": \"Teste\", "))
                 .andExpect(status().isBadRequest())
@@ -321,6 +345,7 @@ class ApostadorControllerIntegrationTest {
                 """.formatted(novoEmail.toUpperCase());
 
         MvcResult result = mockMvc.perform(put("/api/apostadores/{id}", existente.getId())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(payloadAtualizacao))
                 .andExpect(status().isOk())
@@ -348,6 +373,7 @@ class ApostadorControllerIntegrationTest {
                 "Paula Mendes Editada", email.toUpperCase(), LocalDate.of(1993, 3, 10));
 
         mockMvc.perform(put("/api/apostadores/{id}", criado.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isOk())
@@ -365,6 +391,7 @@ class ApostadorControllerIntegrationTest {
         ApostadorRequestDTO menor18 = new ApostadorRequestDTO(
                 "Apostador B", emailB, LocalDate.now().minusYears(18).plusDays(1));
         mockMvc.perform(put("/api/apostadores/{id}", apostadorB.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(menor18)))
                 .andExpect(status().isConflict())
@@ -375,6 +402,7 @@ class ApostadorControllerIntegrationTest {
         ApostadorRequestDTO emailOutro = new ApostadorRequestDTO(
                 "Apostador B", emailA.toUpperCase(), LocalDate.of(1992, 6, 6));
         mockMvc.perform(put("/api/apostadores/{id}", apostadorB.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(emailOutro)))
                 .andExpect(status().isConflict())
@@ -390,6 +418,7 @@ class ApostadorControllerIntegrationTest {
                 "Inexistente", emailUnico("inex"), LocalDate.of(1990, 1, 1));
 
         mockMvc.perform(put("/api/apostadores/{id}", id)
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isNotFound())
@@ -403,6 +432,7 @@ class ApostadorControllerIntegrationTest {
         ApostadorRequestDTO valido = new ApostadorRequestDTO(
                 "Valido", emailUnico("val"), LocalDate.of(1990, 1, 1));
         mockMvc.perform(put("/api/apostadores/abc")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(valido)))
                 .andExpect(status().isBadRequest())
@@ -413,6 +443,7 @@ class ApostadorControllerIntegrationTest {
                 "Para Validar", emailUnico("pv"), LocalDate.of(1990, 1, 1));
         ApostadorRequestDTO invalido = new ApostadorRequestDTO("", "invalido", LocalDate.now().plusDays(1));
         mockMvc.perform(put("/api/apostadores/{id}", criado.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(invalido)))
                 .andExpect(status().isBadRequest())
@@ -426,7 +457,7 @@ class ApostadorControllerIntegrationTest {
         ApostadorResponseDTO criado = criarApostadorViaApi(
                 "Para Excluir", emailUnico("del"), LocalDate.of(1988, 12, 1));
 
-        mockMvc.perform(delete("/api/apostadores/{id}", criado.id()))
+        mockMvc.perform(delete("/api/apostadores/{id}", criado.id()).with(csrf()))
                 .andExpect(status().isNoContent())
                 .andExpect(content().string(""));
 
@@ -438,10 +469,38 @@ class ApostadorControllerIntegrationTest {
         assertThat(apostadorRepository.findById(criado.id())).isEmpty();
     }
 
+    @Test
+    void deveExcluirApostadorComAppUserVinculadoERetornar204RemovendoAppUser() throws Exception {
+        String email = emailUnico("comuser");
+        Apostador apostador = apostadorRepository.save(new Apostador(
+                "Apostador Com AppUser",
+                email,
+                LocalDate.of(1991, 4, 15),
+                BigDecimal.ZERO.setScale(2)));
+        idsCriados.add(apostador.getId());
+
+        AppUser usuario = appUserRepository.save(new AppUser(
+                email,
+                passwordEncoder.encode("aposta123"),
+                Role.USER,
+                apostador));
+        assertThat(usuario.getId()).isNotNull();
+
+        mockMvc.perform(delete("/api/apostadores/{id}", apostador.getId()).with(csrf()))
+                .andExpect(status().isNoContent())
+                .andExpect(content().string(""));
+
+        assertThat(appUserRepository.findByApostadorId(apostador.getId())).isEmpty();
+        assertThat(apostadorRepository.findById(apostador.getId())).isEmpty();
+
+        mockMvc.perform(get("/api/apostadores/{id}", apostador.getId()))
+                .andExpect(status().isNotFound());
+    }
+
     @ParameterizedTest
     @ValueSource(longs = {99999L, -1L})
     void deveRetornar404AoExcluirApostadorInexistente(long id) throws Exception {
-        mockMvc.perform(delete("/api/apostadores/{id}", id))
+        mockMvc.perform(delete("/api/apostadores/{id}", id).with(csrf()))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status", is(404)))
                 .andExpect(jsonPath("$.mensagem", is("Registro não encontrado com o id: " + id)))
@@ -450,7 +509,7 @@ class ApostadorControllerIntegrationTest {
 
     @Test
     void deveRetornar400AoExcluirApostadorComIdNaoNumerico() throws Exception {
-        mockMvc.perform(delete("/api/apostadores/abc"))
+        mockMvc.perform(delete("/api/apostadores/abc").with(csrf()))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status", is(400)))
                 .andExpect(jsonPath("$.mensagem", not(empty())))
@@ -464,7 +523,7 @@ class ApostadorControllerIntegrationTest {
 
         when(verificadorDependenciasApostador.possuiDependencias(criado.id())).thenReturn(true);
 
-        mockMvc.perform(delete("/api/apostadores/{id}", criado.id()))
+        mockMvc.perform(delete("/api/apostadores/{id}", criado.id()).with(csrf()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.status", is(409)))
                 .andExpect(jsonPath("$.mensagem",
@@ -480,6 +539,7 @@ class ApostadorControllerIntegrationTest {
             LocalDate dataNascimento) throws Exception {
         ApostadorRequestDTO payload = new ApostadorRequestDTO(nome, email, dataNascimento);
         MvcResult result = mockMvc.perform(post("/api/apostadores")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isCreated())

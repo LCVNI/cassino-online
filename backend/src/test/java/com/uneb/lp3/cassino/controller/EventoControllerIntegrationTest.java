@@ -11,6 +11,7 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.lessThanOrEqualTo;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -38,6 +39,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
@@ -45,6 +47,7 @@ import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@WithMockUser(username = "admin", roles = {"ADMIN"})
 class EventoControllerIntegrationTest {
 
     @Autowired
@@ -73,6 +76,7 @@ class EventoControllerIntegrationTest {
         EventoRequestDTO payload = new EventoRequestDTO("Brasil x França", "Futebol", inicio);
 
         MvcResult result = mockMvc.perform(post("/api/eventos")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isCreated())
@@ -101,6 +105,7 @@ class EventoControllerIntegrationTest {
                 """.formatted(statusEnviado);
 
         MvcResult result = mockMvc.perform(post("/api/eventos")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(jsonComCamposProtegidos))
                 .andExpect(status().isCreated())
@@ -193,6 +198,7 @@ class EventoControllerIntegrationTest {
                 """;
 
         mockMvc.perform(put("/api/eventos/{id}", criado.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(payloadEdicao))
                 .andExpect(status().isOk())
@@ -215,7 +221,7 @@ class EventoControllerIntegrationTest {
                 "Boxe",
                 LocalDateTime.of(2026, 12, 27, 21, 0));
 
-        mockMvc.perform(delete("/api/eventos/{id}", criado.id()))
+        mockMvc.perform(delete("/api/eventos/{id}", criado.id()).with(csrf()))
                 .andExpect(status().isNoContent())
                 .andExpect(content().string(""));
 
@@ -283,6 +289,7 @@ class EventoControllerIntegrationTest {
         EventoRequestDTO invalido = new EventoRequestDTO("", "   ", null);
 
         mockMvc.perform(post("/api/eventos")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(invalido)))
                 .andExpect(status().isBadRequest())
@@ -302,6 +309,7 @@ class EventoControllerIntegrationTest {
         EventoRequestDTO invalido = new EventoRequestDTO("", "   ", null);
 
         mockMvc.perform(put("/api/eventos/{id}", criado.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(invalido)))
                 .andExpect(status().isBadRequest())
@@ -315,6 +323,7 @@ class EventoControllerIntegrationTest {
     @Test
     void deveRetornar400QuandoJsonForMalformado() throws Exception {
         mockMvc.perform(post("/api/eventos")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{ \"participantes\": \"A x B\", "))
                 .andExpect(status().isBadRequest())
@@ -338,6 +347,7 @@ class EventoControllerIntegrationTest {
                 LocalDateTime.of(2026, 12, 30, 22, 0));
 
         mockMvc.perform(put("/api/eventos/{id}", bloqueado.getId())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isConflict())
@@ -345,7 +355,7 @@ class EventoControllerIntegrationTest {
                 .andExpect(jsonPath("$.mensagem", is("Apenas eventos com status ABERTO podem ser editados")))
                 .andExpect(jsonPath("$.campos", empty()));
 
-        mockMvc.perform(delete("/api/eventos/{id}", bloqueado.getId()))
+        mockMvc.perform(delete("/api/eventos/{id}", bloqueado.getId()).with(csrf()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.status", is(409)))
                 .andExpect(jsonPath("$.mensagem", is("Apenas eventos com status ABERTO podem ser excluídos")))
@@ -357,6 +367,7 @@ class EventoControllerIntegrationTest {
     @Test
     void devePreservarStatus405E404DoSpringMvcComoErroResposta() throws Exception {
         mockMvc.perform(post("/api/eventos/1")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
                 .andExpect(status().isMethodNotAllowed())
@@ -375,12 +386,13 @@ class EventoControllerIntegrationTest {
         return switch (metodo) {
             case "GET" -> get(url);
             case "PUT" -> put(url)
+                    .with(csrf())
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(new EventoRequestDTO(
                             "Time A x Time B",
                             "Futebol",
                             LocalDateTime.of(2026, 12, 25, 18, 0))));
-            case "DELETE" -> delete(url);
+            case "DELETE" -> delete(url).with(csrf());
             default -> throw new IllegalArgumentException("Método não suportado no teste: " + metodo);
         };
     }
@@ -391,6 +403,7 @@ class EventoControllerIntegrationTest {
             LocalDateTime dataHoraInicio) throws Exception {
         EventoRequestDTO request = new EventoRequestDTO(participantes, modalidade, dataHoraInicio);
         MvcResult result = mockMvc.perform(post("/api/eventos")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
