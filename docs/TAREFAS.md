@@ -43,13 +43,13 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 ## ⚙️ 1. BACKEND (Spring Boot)
 
 ### 1.1 Estrutura e configuração (D1, D2)
-- [ ] Gerar o projeto com as dependências Web, JPA, Validation (`spring-boot-starter-validation`) e o banco escolhido
-- [ ] Criar os pacotes `controller`, `service`, `repository`, `model`, `dto`, `dto/mapper`, `enums`, `exception` (RNF01)
-- [ ] Configurar `application.properties` (banco, `server.error.include-stacktrace=never`, `server.error.include-message=never`) (RNF19) 📘 301
-- [ ] Habilitar o console do H2 e conferir em `/h2-console` 📘 301
-- [ ] Configurar CORS no Spring, se não usar o proxy do Angular (RNF16)
-- [ ] Padronizar nomenclatura: PascalCase/camelCase e sufixos de papel (RNF05)
-- [ ] Decidir sobre Lombok (`@Data`) ou getters, setters e `toString` manuais (a aula 301 termina sem Lombok) 📘 301
+- [✅] Gerar o projeto com as dependências Web, JPA, Validation (`spring-boot-starter-validation`) e o banco escolhido
+- [✅] Criar os pacotes `controller`, `service`, `repository`, `model`, `dto`, `dto/mapper`, `enums`, `exception` (RNF01)
+- [✅] Configurar `application.properties` (banco, `server.error.include-stacktrace=never`, `server.error.include-message=never`) (RNF19) 📘 301
+- [✅] Habilitar o console do H2 e conferir em `/h2-console` 📘 301
+- [✅] Configurar CORS no Spring, se não usar o proxy do Angular (RNF16)
+- [✅] Padronizar nomenclatura: PascalCase/camelCase e sufixos de papel (RNF05)
+- [✅] Decidir sobre Lombok (`@Data`) ou getters, setters e `toString` manuais (a aula 301 termina sem Lombok) 📘 301
 
 ### 1.2 Model, enums e DTOs
 - [ ] Criar entidade `Apostador`

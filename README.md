@@ -247,12 +247,12 @@ A carga inicial roda automaticamente ao iniciar a aplicação (`CommandLineRunne
 
 | Decisão | Opções | Escolha |
 |---|---|---|
-| Lombok | Usar `@Data` ou getters/setters manuais (como na refatoração da aula 301) | _a definir_ |
+| Lombok | Usar `@Data` ou getters/setters manuais (como na refatoração da aula 301) | SIM |
 | Status de criação | 201 ou 202 (a AV4 aceita ambos) | _a definir_ |
-| Banco | H2 em memória ou MySQL com Docker | _a definir_ |
-| CORS | Proxy do Angular ou configuração no Spring | _a definir_ |
-| Login (Spring Security) | Não adotar ou adotar como extra | _a definir_ |
-| Idioma dos nomes no código | Português (como nas entidades da AV4) em todo o projeto | _a definir_ |
+| Banco | H2 em memória ou MySQL com Docker | H2 |
+| CORS | Proxy do Angular ou configuração no Spring | Proxy |
+| Login (Spring Security) | Não adotar ou adotar como extra | Adotar |
+| Idioma dos nomes no código | Português (como nas entidades da AV4) em todo o projeto | Portugues |
 
 ## 13. Coleção de requisições
 
