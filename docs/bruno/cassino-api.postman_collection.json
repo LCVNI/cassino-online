@@ -1,0 +1,2448 @@
+{
+  "info": {
+    "_postman_id": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+    "name": "Cassino API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Fase 0 — Esqueleto",
+      "item": [
+        {
+          "name": "Listar eventos (Fase 0)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fase 1 — Eventos (Sucesso)",
+      "item": [
+        {
+          "name": "Listar eventos paginados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos?page=0&size=2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos"
+              ],
+              "port": "8080",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar eventos por status e modalidade",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos?status=ABERTO&modalidade=Futebol",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos"
+              ],
+              "port": "8080",
+              "query": [
+                {
+                  "key": "status",
+                  "value": "ABERTO"
+                },
+                {
+                  "key": "modalidade",
+                  "value": "Futebol"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar evento por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "1"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar evento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantes\": \"Grêmio x Internacional\",\n  \"modalidade\": \"Futebol\",\n  \"dataHoraInicio\": \"2027-03-15T19:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"json.status == ABERTO\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"ABERTO\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar evento enviando status (ignorado)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantes\": \"Sinner x Medvedev\",\n  \"modalidade\": \"Tênis\",\n  \"dataHoraInicio\": \"2027-04-10T15:30:00\",\n  \"status\": \"ENCERRADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"json.status == ABERTO\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"ABERTO\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar evento aberto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "1"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantes\": \"Bahia x Vitória (Clássico Ba-Vi)\",\n  \"modalidade\": \"Futebol\",\n  \"dataHoraInicio\": \"2027-05-01T18:00:00\",\n  \"status\": \"ENCERRADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"json.status == ABERTO\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"ABERTO\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir evento aberto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "2"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fase 1 — Eventos (Erros 400 / 404 / 409)",
+      "item": [
+        {
+          "name": "Buscar evento com id inválido (abc -> 400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "abc"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar evento com id negativo (-1 -> 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/-1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "-1"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"json.status == 404\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"404\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar evento inexistente (99999 -> 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/99999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "99999"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"json.status == 404\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"404\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar com paginação inválida (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos?page=-1&size=0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos"
+              ],
+              "port": "8080",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "-1"
+                },
+                {
+                  "key": "size",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar evento com campos vazios/inválidos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantes\": \"\",\n  \"modalidade\": \"   \",\n  \"dataHoraInicio\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar evento ENCERRADO (409)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "5"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantes\": \"Djokovic x Alcaraz (Editado)\",\n  \"modalidade\": \"Tênis\",\n  \"dataHoraInicio\": \"2027-06-01T14:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"json.status == 409\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"409\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir evento ENCERRADO (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "5"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"json.status == 409\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"409\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fase 2 — Opções de Aposta (Sucesso)",
+      "item": [
+        {
+          "name": "Listar opções do evento 1 (ABERTO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/1/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "1",
+                "opcoes"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar opções do evento 3 (ABERTO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/3/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "3",
+                "opcoes"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar opção de aposta no evento 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/1/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "1",
+                "opcoes"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Ambas marcam\",\n  \"odd\": 1.85\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"json.eventoId == 1\", function () { const json = pm.response.json(); pm.expect(String(json.eventoId)).to.eql(\"1\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar opção dedicada no evento 3 (para editar/excluir)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/3/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "3",
+                "opcoes"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Mais de 210,5 pontos\",\n  \"odd\": 1.92\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"json.eventoId == 3\", function () { const json = pm.response.json(); pm.expect(String(json.eventoId)).to.eql(\"3\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar opção recém-criada (id 13)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/opcoes/13",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "opcoes",
+                "13"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Mais de 212,5 pontos\",\n  \"odd\": 2.05\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"json.descricao == Mais de 212,5 pontos\", function () { const json = pm.response.json(); pm.expect(String(json.descricao)).to.eql(\"Mais de 212,5 pontos\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir opção recém-criada (id 13)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/opcoes/13",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "opcoes",
+                "13"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fase 2 — Opções de Aposta (Erros 400 / 404 / 409)",
+      "item": [
+        {
+          "name": "Listar opções com eventoId inválido (abc -> 400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/abc/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "abc",
+                "opcoes"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar opções de evento inexistente (99999 -> 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/99999/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "99999",
+                "opcoes"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"json.status == 404\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"404\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar opção em evento inexistente (99999 -> 404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/99999/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "99999",
+                "opcoes"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Placar exato 2x1\",\n  \"odd\": 7.50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"json.status == 404\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"404\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar opção com odd igual a 1.00 (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/1/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "1",
+                "opcoes"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Odd mínima inválida\",\n  \"odd\": 1.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar opção com odd igual a 0.50 (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/1/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "1",
+                "opcoes"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Odd menor que 1\",\n  \"odd\": 0.50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar opção com corpo inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/1/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "1",
+                "opcoes"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"   \",\n  \"odd\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar opção duplicada no mesmo evento (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/1/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "1",
+                "opcoes"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Empate\",\n  \"odd\": 3.10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"json.status == 409\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"409\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar opção em evento ENCERRADO (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/5/opcoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "5",
+                "opcoes"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Mais de 3 sets\",\n  \"odd\": 2.15\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"json.status == 409\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"409\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar opção com id inválido (abc -> 400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/opcoes/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "opcoes",
+                "abc"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Vitória Bahia\",\n  \"odd\": 2.15\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar opção inexistente (99999 -> 404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/opcoes/99999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "opcoes",
+                "99999"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Inexistente\",\n  \"odd\": 2.10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"json.status == 404\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"404\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar opção com odd igual a 1.00 (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/opcoes/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "opcoes",
+                "1"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Vitória Bahia\",\n  \"odd\": 1.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar opção com descrição duplicada (409)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/opcoes/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "opcoes",
+                "1"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Empate\",\n  \"odd\": 2.50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"json.status == 409\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"409\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar opção de evento ENCERRADO (409)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/opcoes/10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "opcoes",
+                "10"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Vitória Djokovic (Editada)\",\n  \"odd\": 2.10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"json.status == 409\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"409\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir opção com id inválido (abc -> 400)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/opcoes/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "opcoes",
+                "abc"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir opção inexistente (99999 -> 404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/opcoes/99999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "opcoes",
+                "99999"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"json.status == 404\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"404\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir opção de evento ENCERRADO (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/opcoes/10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "opcoes",
+                "10"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"json.status == 409\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"409\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fase 3 — Apostadores (Sucesso)",
+      "item": [
+        {
+          "name": "Listar apostadores paginados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores?page=0&size=3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores"
+              ],
+              "port": "8080",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar apostadores por nome",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores?nome=Maria",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores"
+              ],
+              "port": "8080",
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "Maria"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar apostador por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "1"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar apostador (UC02/UC03)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Fernanda Lima\",\n  \"email\": \"fernanda.lima@email.com\",\n  \"dataNascimento\": \"1997-07-20\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"json.saldo == 0\", function () { const json = pm.response.json(); pm.expect(String(json.saldo)).to.eql(\"0\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar apostador enviando saldo 999999 (ignorado -> 0.00)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Ricardo Alves\",\n  \"email\": \"ricardo.alves@email.com\",\n  \"dataNascimento\": \"1994-03-11\",\n  \"saldo\": 999999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"json.saldo == 0\", function () { const json = pm.response.json(); pm.expect(String(json.saldo)).to.eql(\"0\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar apostador enviando saldo 999999 (ignorado)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "1"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Silva Santos\",\n  \"email\": \"maria.silva@email.com\",\n  \"dataNascimento\": \"1998-05-14\",\n  \"saldo\": 999999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"json.saldo == 0\", function () { const json = pm.response.json(); pm.expect(String(json.saldo)).to.eql(\"0\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir apostador recém-criado (id 7)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/7",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "7"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fase 3 — Apostadores (Erros 400 / 404 / 409)",
+      "item": [
+        {
+          "name": "Buscar apostador com id inválido (abc -> 400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "abc"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar apostador com id negativo (-1 -> 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/-1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "-1"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"json.status == 404\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"404\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar apostador inexistente (99999 -> 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/99999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "99999"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"json.status == 404\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"404\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar apostadores com paginação inválida (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores?page=-1&size=0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores"
+              ],
+              "port": "8080",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "-1"
+                },
+                {
+                  "key": "size",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar apostador com campos inválidos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"   \",\n  \"email\": \"email-invalido\",\n  \"dataNascimento\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar apostador com data de nascimento futura (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Futuro Teste\",\n  \"email\": \"futuro.teste@email.com\",\n  \"dataNascimento\": \"2099-01-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar apostador menor de 18 anos (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Menor Teste\",\n  \"email\": \"menor.teste@email.com\",\n  \"dataNascimento\": \"2015-05-10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"json.status == 409\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"409\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar apostador com e-mail duplicado (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Outro João\",\n  \"email\": \"joao.santos@email.com\",\n  \"dataNascimento\": \"1993-08-19\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"json.status == 409\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"409\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar apostador com id inválido (abc -> 400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "abc"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Santos\",\n  \"email\": \"joao.santos@email.com\",\n  \"dataNascimento\": \"1995-09-22\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar apostador inexistente (99999 -> 404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/99999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "99999"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Inexistente\",\n  \"email\": \"inexistente@email.com\",\n  \"dataNascimento\": \"1990-01-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"json.status == 404\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"404\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar apostador para menor de 18 anos (409)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "2"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Santos\",\n  \"email\": \"joao.santos@email.com\",\n  \"dataNascimento\": \"2015-05-10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"json.status == 409\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"409\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar apostador com e-mail duplicado (409)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "2"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Santos\",\n  \"email\": \"ana.oliveira@email.com\",\n  \"dataNascimento\": \"1995-09-22\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"json.status == 409\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"409\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir apostador com id inválido (abc -> 400)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "abc"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"json.status == 400\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"400\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir apostador inexistente (99999 -> 404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/apostadores/99999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "apostadores",
+                "99999"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"json.status == 404\", function () { const json = pm.response.json(); pm.expect(String(json.status)).to.eql(\"404\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

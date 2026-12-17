@@ -1,0 +1,2729 @@
+{
+  "name": "Cassino API",
+  "version": "1",
+  "items": [
+    {
+      "type": "folder",
+      "name": "Fase 0 — Esqueleto",
+      "seq": 1,
+      "uid": "d20d924365f15a8d8eab1",
+      "items": [
+        {
+          "type": "http-request",
+          "name": "Listar eventos (Fase 0)",
+          "seq": 1,
+          "uid": "0ae26a979eb15f89967b6",
+          "request": {
+            "url": "http://localhost:8080/api/eventos",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "93688c5700685fc8a9ea4"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "Fase 1 — Eventos (Sucesso)",
+      "seq": 2,
+      "uid": "9b05b16f41e8556385dc0",
+      "items": [
+        {
+          "type": "http-request",
+          "name": "Listar eventos paginados",
+          "seq": 1,
+          "uid": "6540a517d9f056cf8bcce",
+          "request": {
+            "url": "http://localhost:8080/api/eventos?page=0&size=2",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "page",
+                "value": "0",
+                "type": "query",
+                "enabled": true,
+                "uid": "92af4bc8b3435b5f8458b"
+              },
+              {
+                "name": "size",
+                "value": "2",
+                "type": "query",
+                "enabled": true,
+                "uid": "92cf5e3e7ec55f2287b0a"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "3177edb6030f5ecfb9c8f"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Filtrar eventos por status e modalidade",
+          "seq": 2,
+          "uid": "3cb3447cde665c4c86b97",
+          "request": {
+            "url": "http://localhost:8080/api/eventos?status=ABERTO&modalidade=Futebol",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "status",
+                "value": "ABERTO",
+                "type": "query",
+                "enabled": true,
+                "uid": "dae205908e7b561093b31"
+              },
+              {
+                "name": "modalidade",
+                "value": "Futebol",
+                "type": "query",
+                "enabled": true,
+                "uid": "5f0a93467fdc5047b20ce"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "78771ef95ac657f897a36"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Buscar evento por id",
+          "seq": 3,
+          "uid": "b8b5c3e7b0f35366b05ed",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/1",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "d65c84862ac4589e94e09"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar evento",
+          "seq": 4,
+          "uid": "7e9c510296915382b4feb",
+          "request": {
+            "url": "http://localhost:8080/api/eventos",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "65d20e929285504089858"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"participantes\": \"Grêmio x Internacional\",\n  \"modalidade\": \"Futebol\",\n  \"dataHoraInicio\": \"2027-03-15T19:00:00\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 201",
+                "enabled": true,
+                "uid": "e97e92d5a05f58529bfe3"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq ABERTO",
+                "enabled": true,
+                "uid": "958a540c61a65ae88a343"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar evento enviando status (ignorado)",
+          "seq": 5,
+          "uid": "cbf7a9c5c1d75dca91a73",
+          "request": {
+            "url": "http://localhost:8080/api/eventos",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "e5a56d79e56d5f49b201e"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"participantes\": \"Sinner x Medvedev\",\n  \"modalidade\": \"Tênis\",\n  \"dataHoraInicio\": \"2027-04-10T15:30:00\",\n  \"status\": \"ENCERRADO\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 201",
+                "enabled": true,
+                "uid": "ac4bce58e2675325b526c"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq ABERTO",
+                "enabled": true,
+                "uid": "88f5e921c6535a72b3d93"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar evento aberto",
+          "seq": 6,
+          "uid": "10f9a4d0eadb513a96500",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/1",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "cfca671d8c565304984f9"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"participantes\": \"Bahia x Vitória (Clássico Ba-Vi)\",\n  \"modalidade\": \"Futebol\",\n  \"dataHoraInicio\": \"2027-05-01T18:00:00\",\n  \"status\": \"ENCERRADO\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "f40236c8e0b55c958f44c"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq ABERTO",
+                "enabled": true,
+                "uid": "efff81b4a9cb52ad86d50"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Excluir evento aberto",
+          "seq": 7,
+          "uid": "d385ad9647c550dabe5a4",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/2",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 204",
+                "enabled": true,
+                "uid": "34012c8999ea5a09a61da"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "Fase 1 — Eventos (Erros 400 / 404 / 409)",
+      "seq": 3,
+      "uid": "abeeba42db3653a3ac504",
+      "items": [
+        {
+          "type": "http-request",
+          "name": "Buscar evento com id inválido (abc -> 400)",
+          "seq": 1,
+          "uid": "99c99d52c7ef551a88b33",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/abc",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "be40c8e55451553595970"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "70ec113a3b105e5a96dac"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Buscar evento com id negativo (-1 -> 404)",
+          "seq": 2,
+          "uid": "85815d646a8a535988149",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/-1",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "57c0e58de33659cf81d2a"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "297cf69244bd5fb786c9a"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Buscar evento inexistente (99999 -> 404)",
+          "seq": 3,
+          "uid": "2e3ed2900d6a51bba89b0",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/99999",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "73c082b87f7e5a2a8dbab"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "278a690bf28c579ea4e38"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Listar com paginação inválida (400)",
+          "seq": 4,
+          "uid": "cd37f820b1225c2097507",
+          "request": {
+            "url": "http://localhost:8080/api/eventos?page=-1&size=0",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "page",
+                "value": "-1",
+                "type": "query",
+                "enabled": true,
+                "uid": "c446659ef5ad5b578789d"
+              },
+              {
+                "name": "size",
+                "value": "0",
+                "type": "query",
+                "enabled": true,
+                "uid": "ea0740c7b7de5771a2498"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "b3d141cdb6055b50acdef"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "7deb2dcdedf158b88986f"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar evento com campos vazios/inválidos (400)",
+          "seq": 5,
+          "uid": "af1e95ae9967502ea48e7",
+          "request": {
+            "url": "http://localhost:8080/api/eventos",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "b36f1f7c9bb3563a81065"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"participantes\": \"\",\n  \"modalidade\": \"   \",\n  \"dataHoraInicio\": null\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "b600f63b184a5e4680e9e"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "f9b6607f160653b292fec"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar evento ENCERRADO (409)",
+          "seq": 6,
+          "uid": "957e30237bf45af298c05",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/5",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "2931d6a570c75ea3a1d6e"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"participantes\": \"Djokovic x Alcaraz (Editado)\",\n  \"modalidade\": \"Tênis\",\n  \"dataHoraInicio\": \"2027-06-01T14:00:00\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "58df1d04c7dd590082ba0"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "0d271934d2df579ab8e8e"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Excluir evento ENCERRADO (409)",
+          "seq": 7,
+          "uid": "20c02dd0aafb517d9ed14",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/5",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "b2d6583ce868598698fd2"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "4fe376eba43a57c0a03d3"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "Fase 2 — Opções de Aposta (Sucesso)",
+      "seq": 4,
+      "uid": "aa88db066f4e51fa9e402",
+      "items": [
+        {
+          "type": "http-request",
+          "name": "Listar opções do evento 1 (ABERTO)",
+          "seq": 1,
+          "uid": "c4baf43547125c6c858a5",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "bed8340bc3105f1680c5c"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Listar opções do evento 3 (ABERTO)",
+          "seq": 2,
+          "uid": "867c28edde475d4baa34e",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/3/opcoes",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "6759aa23e53056af8cc9c"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar opção de aposta no evento 1",
+          "seq": 3,
+          "uid": "21e43133a7565d0e99706",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "c70529038ee35a11b8ef5"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Ambas marcam\",\n  \"odd\": 1.85\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 201",
+                "enabled": true,
+                "uid": "a5eeb3d356fa5cf694485"
+              },
+              {
+                "name": "res.body.eventoId",
+                "value": "eq 1",
+                "enabled": true,
+                "uid": "d638bb824d365ac89a778"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar opção dedicada no evento 3 (para editar/excluir)",
+          "seq": 4,
+          "uid": "b0d485343da959f68db89",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/3/opcoes",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "817a70fa47f5535f98bd5"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Mais de 210,5 pontos\",\n  \"odd\": 1.92\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 201",
+                "enabled": true,
+                "uid": "f666091d7bbe5f8989e15"
+              },
+              {
+                "name": "res.body.eventoId",
+                "value": "eq 3",
+                "enabled": true,
+                "uid": "e2acdcb4e4ef59738024e"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar opção recém-criada (id 13)",
+          "seq": 5,
+          "uid": "a5817eaa27585cf58fc6a",
+          "request": {
+            "url": "http://localhost:8080/api/opcoes/13",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "71bbf798520c5252a89a5"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Mais de 212,5 pontos\",\n  \"odd\": 2.05\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "b5df0c7e027c5788aad4b"
+              },
+              {
+                "name": "res.body.descricao",
+                "value": "eq Mais de 212,5 pontos",
+                "enabled": true,
+                "uid": "6384d8dc60db578997941"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Excluir opção recém-criada (id 13)",
+          "seq": 6,
+          "uid": "9da85cbcaa085c529431f",
+          "request": {
+            "url": "http://localhost:8080/api/opcoes/13",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 204",
+                "enabled": true,
+                "uid": "6dfd3c1e7efb57ab8d24c"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "Fase 2 — Opções de Aposta (Erros 400 / 404 / 409)",
+      "seq": 5,
+      "uid": "ff44661979d95c8298c0a",
+      "items": [
+        {
+          "type": "http-request",
+          "name": "Listar opções com eventoId inválido (abc -> 400)",
+          "seq": 1,
+          "uid": "32ea917b43b35938ab188",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/abc/opcoes",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "47bb98bd652859a7aa7f7"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "801114cbcd3457158c297"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Listar opções de evento inexistente (99999 -> 404)",
+          "seq": 2,
+          "uid": "b1619dbe87cd51598733b",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/99999/opcoes",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "067b76145e8251768ab70"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "136a6259a1fe5c3494cf6"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar opção em evento inexistente (99999 -> 404)",
+          "seq": 3,
+          "uid": "65654bdfd1945d7a85ee2",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/99999/opcoes",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "9507c454f5e35b22b0b5d"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Placar exato 2x1\",\n  \"odd\": 7.50\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "00f085623e025c5d9dec8"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "31386ff8a3f65c45848bc"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar opção com odd igual a 1.00 (400)",
+          "seq": 4,
+          "uid": "50857a1fcf2258b0aae8f",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "4b53a764efc858f7b73f3"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Odd mínima inválida\",\n  \"odd\": 1.00\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "42c52930885b5d33923e7"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "50762e6d027b5f8c9756e"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar opção com odd igual a 0.50 (400)",
+          "seq": 5,
+          "uid": "4513b826f5535d64bb678",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "ecd34fb4199e53daa4874"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Odd menor que 1\",\n  \"odd\": 0.50\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "ea8413061b8954489074b"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "d52c71712c195644a5f79"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar opção com corpo inválido (400)",
+          "seq": 6,
+          "uid": "3e530570525e5cf5a0036",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "b3c24f213a0057e6a60c3"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"   \",\n  \"odd\": null\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "014fb222fc6f5d9693525"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "c342f3f7c17d5283be846"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar opção duplicada no mesmo evento (409)",
+          "seq": 7,
+          "uid": "4c7526a515785586962c6",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "4301204bc67a5e5186f25"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Empate\",\n  \"odd\": 3.10\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "dc4df3e7b6ec5e0ab5bf9"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "4f3e828b2b965fd2ba604"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar opção em evento ENCERRADO (409)",
+          "seq": 8,
+          "uid": "9b602ee08768509db750e",
+          "request": {
+            "url": "http://localhost:8080/api/eventos/5/opcoes",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "e2b905b4370058d79f69c"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Mais de 3 sets\",\n  \"odd\": 2.15\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "71e9b0f9653f58ad81668"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "25092b2c0c755357bca77"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar opção com id inválido (abc -> 400)",
+          "seq": 9,
+          "uid": "a71464ed2b285b51abf00",
+          "request": {
+            "url": "http://localhost:8080/api/opcoes/abc",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "f5ba6eaf0b6c5c0e9da08"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Vitória Bahia\",\n  \"odd\": 2.15\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "4d455c0ad4e05d5d93d1d"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "f9304157267e560d8b6d0"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar opção inexistente (99999 -> 404)",
+          "seq": 10,
+          "uid": "57d7aea043bc5c09a99f1",
+          "request": {
+            "url": "http://localhost:8080/api/opcoes/99999",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "6b6a84e6cb5b5aad86c46"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Inexistente\",\n  \"odd\": 2.10\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "80912bdfb0865907aaf04"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "e11b66b5e45f51a6abd90"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar opção com odd igual a 1.00 (400)",
+          "seq": 11,
+          "uid": "d5ba2db8016257119b3bf",
+          "request": {
+            "url": "http://localhost:8080/api/opcoes/1",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "24aa6c9beae35687bc319"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Vitória Bahia\",\n  \"odd\": 1.00\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "b63c749a45af54449549a"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "9515ed5da82b5123bf27d"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar opção com descrição duplicada (409)",
+          "seq": 12,
+          "uid": "832b5e16f8c15d3db8bf4",
+          "request": {
+            "url": "http://localhost:8080/api/opcoes/1",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "851a42bea61d542c992c0"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Empate\",\n  \"odd\": 2.50\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "0a49247565f4568fac47d"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "b61ea3b4e1ad5463b37a1"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar opção de evento ENCERRADO (409)",
+          "seq": 13,
+          "uid": "f99e48050209527f9182a",
+          "request": {
+            "url": "http://localhost:8080/api/opcoes/10",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "5fc6b3abb1085f7f8b1f1"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"descricao\": \"Vitória Djokovic (Editada)\",\n  \"odd\": 2.10\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "b5f5c6a752895873b4a62"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "50a1c74bf4d0587ea8d1e"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Excluir opção com id inválido (abc -> 400)",
+          "seq": 14,
+          "uid": "ae51164f9b355bdd864a5",
+          "request": {
+            "url": "http://localhost:8080/api/opcoes/abc",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "b223522eba4e5bf6a0831"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "ad7c4e31200e5c3095025"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Excluir opção inexistente (99999 -> 404)",
+          "seq": 15,
+          "uid": "50a8c752a6ae528486009",
+          "request": {
+            "url": "http://localhost:8080/api/opcoes/99999",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "e6ffaec1a63f56ae8fe2c"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "06b2b22ea80e5dacb7e03"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Excluir opção de evento ENCERRADO (409)",
+          "seq": 16,
+          "uid": "d292c627165957248bb8e",
+          "request": {
+            "url": "http://localhost:8080/api/opcoes/10",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "0b94335d3f9057b2a84db"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "ae76dd96c35c5a41ba9a0"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "Fase 3 — Apostadores (Sucesso)",
+      "seq": 6,
+      "uid": "449433696f8154ffbd961",
+      "items": [
+        {
+          "type": "http-request",
+          "name": "Listar apostadores paginados",
+          "seq": 1,
+          "uid": "2b3a004e0f8d5cb19fd65",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores?page=0&size=3",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "page",
+                "value": "0",
+                "type": "query",
+                "enabled": true,
+                "uid": "632de9b621825925a6769"
+              },
+              {
+                "name": "size",
+                "value": "3",
+                "type": "query",
+                "enabled": true,
+                "uid": "fab1a1721a145eef982e1"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "11f9b72d27d35b5eb4fd4"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Filtrar apostadores por nome",
+          "seq": 2,
+          "uid": "29d8a460b2eb5424b0285",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores?nome=Maria",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "nome",
+                "value": "Maria",
+                "type": "query",
+                "enabled": true,
+                "uid": "803521b5ccfc59b49b8f3"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "2d3b991a1a7754039559b"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Buscar apostador por id",
+          "seq": 3,
+          "uid": "0f7538e32e7b515e9f901",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/1",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "9eafcdfe4c3b58419ad46"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar apostador (UC02/UC03)",
+          "seq": 4,
+          "uid": "70a5da11cd405f1188f87",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "86022964ca5a5e45ac2b2"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"Fernanda Lima\",\n  \"email\": \"fernanda.lima@email.com\",\n  \"dataNascimento\": \"1997-07-20\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 201",
+                "enabled": true,
+                "uid": "3cc581363bf2500195d50"
+              },
+              {
+                "name": "res.body.saldo",
+                "value": "eq 0",
+                "enabled": true,
+                "uid": "76d074455f55518eb2653"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar apostador enviando saldo 999999 (ignorado -> 0.00)",
+          "seq": 5,
+          "uid": "ea3f846be6715c4b8c25e",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "bea896027f0a5bda8e5ec"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"Ricardo Alves\",\n  \"email\": \"ricardo.alves@email.com\",\n  \"dataNascimento\": \"1994-03-11\",\n  \"saldo\": 999999\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 201",
+                "enabled": true,
+                "uid": "6d4c0560bdd9561892ed9"
+              },
+              {
+                "name": "res.body.saldo",
+                "value": "eq 0",
+                "enabled": true,
+                "uid": "9d3925422ff55586aaff7"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar apostador enviando saldo 999999 (ignorado)",
+          "seq": 6,
+          "uid": "4ef98d2afbcd5de5ad449",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/1",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "b0a7c008883257d8af0c7"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"Maria Silva Santos\",\n  \"email\": \"maria.silva@email.com\",\n  \"dataNascimento\": \"1998-05-14\",\n  \"saldo\": 999999\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true,
+                "uid": "37360069ccb45bb6bf8fd"
+              },
+              {
+                "name": "res.body.saldo",
+                "value": "eq 0",
+                "enabled": true,
+                "uid": "c2146355a80e54a18616e"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Excluir apostador recém-criado (id 7)",
+          "seq": 7,
+          "uid": "a3e16f4ffa3755ac8f365",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/7",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 204",
+                "enabled": true,
+                "uid": "f4881b64b871542583fd0"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "Fase 3 — Apostadores (Erros 400 / 404 / 409)",
+      "seq": 7,
+      "uid": "ab05a4a5059a5eebab76f",
+      "items": [
+        {
+          "type": "http-request",
+          "name": "Buscar apostador com id inválido (abc -> 400)",
+          "seq": 1,
+          "uid": "2f1ed70255495f50b312d",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/abc",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "0daf249f4c95597c9a918"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "e284a11c4bd25dba9f634"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Buscar apostador com id negativo (-1 -> 404)",
+          "seq": 2,
+          "uid": "f72a6f8f760f54218d8fb",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/-1",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "087dfb1871d05ef7bd540"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "83ba3cd3706c51dba22d5"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Buscar apostador inexistente (99999 -> 404)",
+          "seq": 3,
+          "uid": "4c40e799224052adb9661",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/99999",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "c0d802239466522faaa96"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "90387f046a6f5a3e9925d"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Listar apostadores com paginação inválida (400)",
+          "seq": 4,
+          "uid": "0b565cc2912556c19d398",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores?page=-1&size=0",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "page",
+                "value": "-1",
+                "type": "query",
+                "enabled": true,
+                "uid": "d2c15f1a3eef5e2f901b5"
+              },
+              {
+                "name": "size",
+                "value": "0",
+                "type": "query",
+                "enabled": true,
+                "uid": "9dcbfab25e8e5c2a97355"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "c29111128abb5c449524e"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "1873343ffc815fd6b021b"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar apostador com campos inválidos (400)",
+          "seq": 5,
+          "uid": "95e7476ed4025d7c801f3",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "8d31b53e6f315b1aa4cb9"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"   \",\n  \"email\": \"email-invalido\",\n  \"dataNascimento\": null\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "f4b344d9ce0e544cbe956"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "8d8141ee1bcb5d6dad3d8"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar apostador com data de nascimento futura (400)",
+          "seq": 6,
+          "uid": "19d48af523cd574aaa475",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "bf853aa0bf755221bad36"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"Futuro Teste\",\n  \"email\": \"futuro.teste@email.com\",\n  \"dataNascimento\": \"2099-01-01\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "93726970074b5efa8e735"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "050990bf67c3519e965ba"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar apostador menor de 18 anos (409)",
+          "seq": 7,
+          "uid": "5dcf0ab8d93852a690d67",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "ca4db32ab1055160b5e7f"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"Menor Teste\",\n  \"email\": \"menor.teste@email.com\",\n  \"dataNascimento\": \"2015-05-10\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "0d65235fc0de5c1b926d4"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "3ef1e178e15f5d5eb7599"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Criar apostador com e-mail duplicado (409)",
+          "seq": 8,
+          "uid": "0cac0e0c08ae50fb9e036",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "d90edfc7ec255f24917c4"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"Outro João\",\n  \"email\": \"joao.santos@email.com\",\n  \"dataNascimento\": \"1993-08-19\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "a634d23561ac5bb982e8a"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "5ec14f85bcd95b0fa0efa"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar apostador com id inválido (abc -> 400)",
+          "seq": 9,
+          "uid": "7f1a050fd0ff552b93682",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/abc",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "9bcddc44d7da5ef787b70"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"João Santos\",\n  \"email\": \"joao.santos@email.com\",\n  \"dataNascimento\": \"1995-09-22\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "e19e50d16f755c9488214"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "841f6d9da74358e5b69a8"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar apostador inexistente (99999 -> 404)",
+          "seq": 10,
+          "uid": "fbeda98a6b745e06a9ede",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/99999",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "bb134d19f4615337b54fe"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"Inexistente\",\n  \"email\": \"inexistente@email.com\",\n  \"dataNascimento\": \"1990-01-01\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "2d9176e27c105a7289f16"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "77d32c1c64f15e4fb3929"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar apostador para menor de 18 anos (409)",
+          "seq": 11,
+          "uid": "f0bb67cc31e15ac286b5f",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/2",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "dd7efc78e8a051debf741"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"João Santos\",\n  \"email\": \"joao.santos@email.com\",\n  \"dataNascimento\": \"2015-05-10\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "f4a64fd0a61d5a07817b1"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "3dac93223d235329978aa"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar apostador com e-mail duplicado (409)",
+          "seq": 12,
+          "uid": "58a6b968b96c5f9a8d3c7",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/2",
+            "method": "PUT",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true,
+                "uid": "e1dc1cef736c58f2affad"
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"João Santos\",\n  \"email\": \"ana.oliveira@email.com\",\n  \"dataNascimento\": \"1995-09-22\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "79109d62a4cb5e41ac32b"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 409",
+                "enabled": true,
+                "uid": "82359e16f3025eedb6989"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Excluir apostador com id inválido (abc -> 400)",
+          "seq": 13,
+          "uid": "cce6136d7de9564d8c549",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/abc",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "fc0b50c3b8655e609b33b"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 400",
+                "enabled": true,
+                "uid": "56f1b8a7bb7e5b01b7ebe"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Excluir apostador inexistente (99999 -> 404)",
+          "seq": 14,
+          "uid": "140324f8ad4451d686347",
+          "request": {
+            "url": "http://localhost:8080/api/apostadores/99999",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [
+              {
+                "name": "res.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "30757924b1b554878d020"
+              },
+              {
+                "name": "res.body.status",
+                "value": "eq 404",
+                "enabled": true,
+                "uid": "f3a140f848595f8cb2a19"
+              }
+            ],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "environments": [],
+  "brunoConfig": {
+    "version": "1",
+    "name": "Cassino API",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ]
+  }
+}
