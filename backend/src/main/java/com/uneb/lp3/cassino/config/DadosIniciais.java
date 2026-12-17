@@ -1,10 +1,13 @@
 package com.uneb.lp3.cassino.config;
 
+import com.uneb.lp3.cassino.enums.Role;
 import com.uneb.lp3.cassino.enums.StatusEvento;
 import com.uneb.lp3.cassino.model.Apostador;
+import com.uneb.lp3.cassino.model.AppUser;
 import com.uneb.lp3.cassino.model.Evento;
 import com.uneb.lp3.cassino.model.OpcaoAposta;
 import com.uneb.lp3.cassino.repository.ApostadorRepository;
+import com.uneb.lp3.cassino.repository.AppUserRepository;
 import com.uneb.lp3.cassino.repository.EventoRepository;
 import com.uneb.lp3.cassino.repository.OpcaoApostaRepository;
 import java.math.BigDecimal;
@@ -16,6 +19,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 public class DadosIniciais {
@@ -24,7 +28,9 @@ public class DadosIniciais {
     public CommandLineRunner initDatabase(
             EventoRepository eventoRepository,
             OpcaoApostaRepository opcaoApostaRepository,
-            ApostadorRepository apostadorRepository) {
+            ApostadorRepository apostadorRepository,
+            AppUserRepository appUserRepository,
+            PasswordEncoder passwordEncoder) {
         return args -> {
             if (eventoRepository.count() == 0) {
                 LocalDateTime agora = LocalDateTime.now().withSecond(0).withNano(0);
@@ -73,6 +79,35 @@ public class DadosIniciais {
                         new Apostador("Carlos Souza", "carlos.souza@email.com", LocalDate.of(1990, 11, 3), saldoInicial),
                         new Apostador("Lucas Pereira", "lucas.pereira@email.com", hojeDezoitoAnos, saldoInicial)
                 ));
+            }
+
+            if (!appUserRepository.existsByUsernameIgnoreCase("admin")) {
+                appUserRepository.save(new AppUser(
+                        "admin",
+                        passwordEncoder.encode("admin123"),
+                        Role.ADMIN,
+                        null
+                ));
+            }
+
+            List<String> emailsIniciais = List.of(
+                    "maria.silva@email.com",
+                    "joao.santos@email.com",
+                    "ana.oliveira@email.com",
+                    "carlos.souza@email.com",
+                    "lucas.pereira@email.com"
+            );
+            for (Apostador apostador : apostadorRepository.findAll(Sort.by(Sort.Direction.ASC, "id"))) {
+                if (emailsIniciais.contains(apostador.getEmail())
+                        && !appUserRepository.existsByUsernameIgnoreCase(apostador.getEmail())
+                        && !appUserRepository.existsByApostadorId(apostador.getId())) {
+                    appUserRepository.save(new AppUser(
+                            apostador.getEmail(),
+                            passwordEncoder.encode("aposta123"),
+                            Role.USER,
+                            apostador
+                    ));
+                }
             }
         };
     }

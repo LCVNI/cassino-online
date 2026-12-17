@@ -8,6 +8,7 @@ import com.uneb.lp3.cassino.exception.RegistroNaoEncontradoException;
 import com.uneb.lp3.cassino.exception.RegraNegocioException;
 import com.uneb.lp3.cassino.model.Apostador;
 import com.uneb.lp3.cassino.repository.ApostadorRepository;
+import com.uneb.lp3.cassino.repository.AppUserRepository;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.Period;
@@ -27,14 +28,24 @@ public class ApostadorService {
     private final ApostadorRepository apostadorRepository;
     private final ApostadorMapper apostadorMapper;
     private final VerificadorDependenciasApostador verificadorDependenciasApostador;
+    private final AppUserRepository appUserRepository;
     private final Clock clock;
+
+    public ApostadorService(
+            ApostadorRepository apostadorRepository,
+            ApostadorMapper apostadorMapper,
+            VerificadorDependenciasApostador verificadorDependenciasApostador) {
+        this(apostadorRepository, apostadorMapper, verificadorDependenciasApostador, null, Clock.systemDefaultZone());
+    }
 
     @Autowired
     public ApostadorService(
             ApostadorRepository apostadorRepository,
             ApostadorMapper apostadorMapper,
-            VerificadorDependenciasApostador verificadorDependenciasApostador) {
-        this(apostadorRepository, apostadorMapper, verificadorDependenciasApostador, Clock.systemDefaultZone());
+            VerificadorDependenciasApostador verificadorDependenciasApostador,
+            AppUserRepository appUserRepository) {
+        this(apostadorRepository, apostadorMapper, verificadorDependenciasApostador, appUserRepository,
+                Clock.systemDefaultZone());
     }
 
     ApostadorService(
@@ -42,9 +53,19 @@ public class ApostadorService {
             ApostadorMapper apostadorMapper,
             VerificadorDependenciasApostador verificadorDependenciasApostador,
             Clock clock) {
+        this(apostadorRepository, apostadorMapper, verificadorDependenciasApostador, null, clock);
+    }
+
+    ApostadorService(
+            ApostadorRepository apostadorRepository,
+            ApostadorMapper apostadorMapper,
+            VerificadorDependenciasApostador verificadorDependenciasApostador,
+            AppUserRepository appUserRepository,
+            Clock clock) {
         this.apostadorRepository = apostadorRepository;
         this.apostadorMapper = apostadorMapper;
         this.verificadorDependenciasApostador = verificadorDependenciasApostador;
+        this.appUserRepository = appUserRepository;
         this.clock = clock;
     }
 
@@ -159,6 +180,10 @@ public class ApostadorService {
         if (verificadorDependenciasApostador.possuiDependencias(id)) {
             throw new RegraNegocioException(
                     "Não é possível excluir um apostador que possui apostas ou transações vinculadas");
+        }
+
+        if (appUserRepository != null) {
+            appUserRepository.findByApostadorId(id).ifPresent(appUserRepository::delete);
         }
 
         apostadorRepository.delete(apostador);
