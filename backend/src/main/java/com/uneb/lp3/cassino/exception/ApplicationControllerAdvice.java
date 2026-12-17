@@ -3,9 +3,11 @@ package com.uneb.lp3.cassino.exception;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
 import java.util.List;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.ErrorResponseException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -27,6 +29,32 @@ public class ApplicationControllerAdvice {
     @ExceptionHandler(RegraNegocioException.class)
     public ResponseEntity<ErroResposta> tratarRegraNegocio(RegraNegocioException ex) {
         ErroResposta erro = new ErroResposta(HttpStatus.CONFLICT.value(), ex.getMessage(), List.of());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(erro);
+    }
+
+    @ExceptionHandler(DadoInvalidoException.class)
+    public ResponseEntity<ErroResposta> tratarDadoInvalido(DadoInvalidoException ex) {
+        ErroResposta erro = new ErroResposta(HttpStatus.BAD_REQUEST.value(), ex.getMessage(), List.of());
+        return ResponseEntity.badRequest().body(erro);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErroResposta> tratarIntegridadeDados(DataIntegrityViolationException ex) {
+        ErroResposta erro = new ErroResposta(
+                HttpStatus.CONFLICT.value(),
+                "Conflito de integridade nos dados: registro duplicado ou com dependências vinculadas",
+                List.of()
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(erro);
+    }
+
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    public ResponseEntity<ErroResposta> tratarConflitoConcorrencia(ObjectOptimisticLockingFailureException ex) {
+        ErroResposta erro = new ErroResposta(
+                HttpStatus.CONFLICT.value(),
+                "Conflito de concorrência ao atualizar o registro. Tente novamente.",
+                List.of()
+        );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(erro);
     }
 

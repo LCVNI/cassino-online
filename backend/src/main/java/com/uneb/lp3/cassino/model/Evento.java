@@ -1,6 +1,7 @@
 package com.uneb.lp3.cassino.model;
 
 import com.uneb.lp3.cassino.enums.StatusEvento;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -8,8 +9,11 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "evento")
@@ -31,6 +35,9 @@ public class Evento {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 15)
     private StatusEvento status;
+
+    @OneToMany(mappedBy = "evento", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<OpcaoAposta> opcoes = new ArrayList<>();
 
     public Evento() {
     }
@@ -80,5 +87,18 @@ public class Evento {
 
     public void setStatus(StatusEvento status) {
         this.status = status;
+    }
+
+    public List<OpcaoAposta> getOpcoes() {
+        return opcoes;
+    }
+
+    public void adicionarOpcao(OpcaoAposta opcao) {
+        this.opcoes.add(opcao);
+        opcao.setEvento(this);
+    }
+
+    public void removerOpcao(OpcaoAposta opcao) {
+        this.opcoes.remove(opcao);
     }
 }
