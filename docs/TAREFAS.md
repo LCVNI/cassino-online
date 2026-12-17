@@ -53,17 +53,17 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 
 ### 1.2 Model, enums e DTOs
 - [ ] Criar entidade `Apostador`
-- [ ] Criar entidade `Evento`
+- [✅] Criar entidade `Evento`
 - [ ] Criar entidade `OpcaoAposta`
 - [ ] Criar entidade `Aposta`
 - [ ] Criar entidade `Transacao`
-- [ ] Criar os enums `StatusEvento`, `StatusAposta`, `TipoTransacao` com o texto exibido ("Aberto", "Ganha"...), `getValue()` e `toString()` (RNF09) 📘 301
+- [⏳] Criar os enums `StatusEvento`, `StatusAposta`, `TipoTransacao` com o texto exibido ("Aberto", "Ganha"...), `getValue()` e `toString()` (RNF09) 📘 301
 - [ ] Criar um `AttributeConverter` por enum (`@Converter(autoApply = true)`) e usar `@Convert` nas entidades 📘 301
 - [ ] Criar a anotação `@ValueOfEnum` e o `ValueOfEnumValidator` para validar enums nos DTOs, com mensagem em português 📘 301
-- [ ] Criar DTOs como `record`, com Bean Validation nos campos (RNF04, RNF17) 📘 301
-- [ ] Criar `PageDTO` por listagem principal (lista + `totalElements` + `totalPages`) 📘 301
-- [ ] Criar os `Mapper` (`@Component`) com `toDTO` e `toEntity` 📘 301
-- [ ] No `toEntity`/atualização, não copiar campos controlados pelo sistema (id, saldo, status, totais) vindos do cliente (RNF27)
+- [⏳] Criar DTOs como `record`, com Bean Validation nos campos (RNF04, RNF17) 📘 301
+- [✅] Criar `PageDTO` por listagem principal (lista + `totalElements` + `totalPages`) 📘 301
+- [⏳] Criar os `Mapper` (`@Component`) com `toDTO` e `toEntity` 📘 301
+- [⏳] No `toEntity`/atualização, não copiar campos controlados pelo sistema (id, saldo, status, totais) vindos do cliente (RNF27)
 
 ### 1.3 Relacionamentos e persistência (RNF07)
 - [ ] Mapear Evento 1:N OpcaoAposta com `@OneToMany(cascade = ALL, orphanRemoval = true, mappedBy = ...)` 📘 301
@@ -75,15 +75,15 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 - [ ] Verificar o efeito da exclusão lógica nos relacionamentos (registro inativo some das consultas)
 
 ### 1.4 Repositories
-- [ ] Criar repositories (`JpaRepository`) das 5 entidades, somente acesso a dados (RNF03) 📘 301
-- [ ] Criar consultas no banco para buscas e filtros (métodos derivados do Spring Data ou JPQL), sem `findAll()` + filtro em memória (RNF14)
-- [ ] Usar `Pageable`/`PageRequest` na listagem principal (RNF14) 📘 301
+- [⏳] Criar repositories (`JpaRepository`) das 5 entidades, somente acesso a dados (RNF03) 📘 301
+- [⏳] Criar consultas no banco para buscas e filtros (métodos derivados do Spring Data ou JPQL), sem `findAll()` + filtro em memória (RNF14)
+- [✅] Usar `Pageable`/`PageRequest` na listagem principal (RNF14) 📘 301
 
 ### 1.5 Services e regras de negócio (E1)
-- [ ] Construir os services com injeção por construtor e `@Validated` 📘 301
-- [ ] `findById` com `orElseThrow(RecordNotFoundException)` 📘 301
+- [⏳] Construir os services com injeção por construtor e `@Validated` 📘 301
+- [⏳] `findById` com `orElseThrow(RecordNotFoundException)` 📘 301
 - [ ] **RF01** – CRUD de apostadores
-- [ ] **RF02** – CRUD de eventos
+- [✅] **RF02** – CRUD de eventos
 - [ ] **RF03** – Manter opções de aposta com odd
 - [ ] **RF04** – Registrar aposta com cálculo do retorno potencial
 - [ ] **RF05** – Encerrar evento e liquidar apostas automaticamente
@@ -94,33 +94,33 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 - [ ] **RN03** – Bloquear aposta em evento não Aberto ou já iniciado
 - [ ] **RN04** – Liquidação (Ganha, Perdida, Anulada/estorno) sem liquidar duas vezes
 - [ ] **RN05** – Validar faixa do valor da aposta e odd > 1,00
-- [ ] Usar `BigDecimal` nos valores e `LocalDate`/`LocalDateTime` nas datas (RNF10)
+- [⏳] Usar `BigDecimal` nos valores e `LocalDate`/`LocalDateTime` nas datas (RNF10)
 - [ ] Garantir que registro de aposta e liquidação sejam transacionais (`@Transactional`)
-- [ ] Comentar as regras de negócio não óbvias nos services (D3)
+- [⏳] Comentar as regras de negócio não óbvias nos services (D3)
 
 ### 1.6 Controllers e API REST (C1, D2)
-- [ ] Criar `@RestController` + `@RequestMapping("/api/...")` em substantivos no plural, sem verbos na URL (RNF12)
-- [ ] Usar GET, POST, PUT e DELETE conforme a semântica
-- [ ] Usar `@ResponseStatus` para 201 (criação) e 204 (exclusão) (RNF13) 📘 301
-- [ ] Listagem com `@RequestParam page` (`@PositiveOrZero`) e `pageSize` (`@Positive @Max(100)`), retornando `PageDTO` 📘 301
+- [⏳] Criar `@RestController` + `@RequestMapping("/api/...")` em substantivos no plural, sem verbos na URL (RNF12)
+- [✅] Usar GET, POST, PUT e DELETE conforme a semântica
+- [⏳] Usar `@ResponseStatus` para 201 (criação) e 204 (exclusão) (RNF13) 📘 301
+- [⏳] Listagem com `@RequestParam page` (`@PositiveOrZero`) e `pageSize` (`@Positive @Max(100)`), retornando `PageDTO` 📘 301
 - [ ] Configurar `spring.data.web.pageable.*` no `application.properties`, se necessário 📘 301
-- [ ] Validar o id com `@PathVariable @NotNull @Positive` e o corpo com `@RequestBody @Valid`, usando `@Validated` na classe (RNF17) 📘 301
-- [ ] Garantir que controllers não acessem repository nem tenham regra de negócio (RNF02)
+- [⏳] Validar o id com `@PathVariable @NotNull @Positive` e o corpo com `@RequestBody @Valid`, usando `@Validated` na classe (RNF17) 📘 301
+- [✅] Garantir que controllers não acessem repository nem tenham regra de negócio (RNF02)
 - [ ] Criar o endpoint de encerramento de evento (ex.: `POST /api/eventos/{id}/encerramento`) sem verbo na URL
 
 ### 1.7 Validação e tratamento de erros (E3)
-- [ ] Criar `RecordNotFoundException` (404) 📘 301
-- [ ] Criar exceção de regra de negócio (409) (RNF13)
-- [ ] Criar `@RestControllerAdvice` global (`ApplicationControllerAdvice`) e mantê-lo no pacote `exception` (RNF18) 📘 301
-- [ ] Tratar `MethodArgumentNotValidException` (corpo inválido) 📘 301
-- [ ] Tratar `ConstraintViolationException` (id e parâmetros inválidos) 📘 301
-- [ ] Tratar `MethodArgumentTypeMismatchException` (id "abc") **com mensagem em português** (a da aula está em inglês) 📘 301
-- [ ] Traduzir as mensagens padrão do Bean Validation e do `@ValueOfEnum` para português (RNF19)
-- [ ] Testar via API: id inexistente (404), id inválido (400), campo vazio (400) e RN violada (409)
+- [✅] Criar `RecordNotFoundException` (404) 📘 301
+- [✅] Criar exceção de regra de negócio (409) (RNF13)
+- [✅] Criar `@RestControllerAdvice` global (`ApplicationControllerAdvice`) e mantê-lo no pacote `exception` (RNF18) 📘 301
+- [✅] Tratar `MethodArgumentNotValidException` (corpo inválido) 📘 301
+- [✅] Tratar `ConstraintViolationException` (id e parâmetros inválidos) 📘 301
+- [✅] Tratar `MethodArgumentTypeMismatchException` (id "abc") **com mensagem em português** (a da aula está em inglês) 📘 301
+- [⏳] Traduzir as mensagens padrão do Bean Validation e do `@ValueOfEnum` para português (RNF19)
+- [✅] Testar via API: id inexistente (404), id inválido (400), campo vazio (400) e RN violada (409)
 
 ### 1.8 Segurança (F3)
-- [ ] Verificar que não há SQL montado por concatenação (RNF26)
-- [ ] Impedir que o cliente defina id, saldo e status via JSON (RNF27)
+- [✅] Verificar que não há SQL montado por concatenação (RNF26)
+- [⏳] Impedir que o cliente defina id, saldo e status via JSON (RNF27)
 
 ### 1.9 Desejáveis
 - [ ] **RF08** – Limite diário de valor apostado
@@ -131,13 +131,13 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 
 ## 🗄️ 2. BANCO DE DADOS (JPA/Hibernate)
 
-- [ ] Escolher o banco (H2 em memória ou relacional) (RNF06)
+- [✅] Escolher o banco (H2 em memória ou relacional) (RNF06)
 - [ ] Mapear relacionamentos com `@OneToMany` e `@ManyToOne`, sem ids soltos (RNF07)
-- [ ] Definir restrições de coluna (`nullable`, `length`, `unique`) coerentes com as RN (RNF09) 📘 301
-- [ ] Usar `BigDecimal` para valores monetários e `LocalDate`/`LocalDateTime` para datas (RNF10)
-- [ ] Criar a carga inicial com `CommandLineRunner` (bean `initDatabase`), com 5 ou mais registros por entidade (RNF08) 📘 301
+- [⏳] Definir restrições de coluna (`nullable`, `length`, `unique`) coerentes com as RN (RNF09) 📘 301
+- [⏳] Usar `BigDecimal` para valores monetários e `LocalDate`/`LocalDateTime` para datas (RNF10)
+- [⏳] Criar a carga inicial com `CommandLineRunner` (bean `initDatabase`), com 5 ou mais registros por entidade (RNF08) 📘 301
 - [ ] Na carga, salvar o Evento junto com suas opções (cascade), como a aula faz com Course e Lesson 📘 301
-- [ ] Incluir na carga casos de violação: saldo baixo, menor de idade, evento encerrado, evento cancelado
+- [⏳] Incluir na carga casos de violação: saldo baixo, menor de idade, evento encerrado, evento cancelado
 - [ ] Testar exclusão de registro com dependentes (bloqueio com mensagem, cascata ou exclusão lógica) (F2)
 - [ ] Conferir no console do banco o resultado do CRUD 📘 301
 
@@ -200,7 +200,7 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 ## 📦 4. DOCUMENTAÇÃO E ENTREGA (D3)
 
 - [ ] Completar o README (integrantes, versões, passo a passo, dados de teste, endpoints com JSON) (RNF28)
-- [ ] Montar a coleção do Thunder Client cobrindo todos os endpoints (RNF29) 📘 301
+- [⏳] Montar a coleção do Thunder Client cobrindo todos os endpoints (RNF29) 📘 301
 - [ ] Conferir que todos os integrantes têm commits no Git (RNF30)
 - [ ] Executar o projeto do zero seguindo o README
 - [ ] Ensaiar a apresentação: fluxo principal, testes de RN pela API e os 3 casos de erro

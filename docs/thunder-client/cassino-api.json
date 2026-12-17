@@ -1,0 +1,491 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "Cassino API",
+    "collectionId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+    "dateExported": "2026-12-17T03:45:00.000Z",
+    "version": "1.2",
+    "folders": [
+        {
+            "_id": "f0000000-0000-4000-8000-000000000001",
+            "name": "Fase 0 — Esqueleto",
+            "containerId": "",
+            "created": "2026-12-17T03:30:00.000Z",
+            "sortNum": 10000
+        },
+        {
+            "_id": "f0000000-0000-4000-8000-000000000002",
+            "name": "Fase 1 — Eventos (Sucesso)",
+            "containerId": "",
+            "created": "2026-12-17T03:45:00.000Z",
+            "sortNum": 20000
+        },
+        {
+            "_id": "f0000000-0000-4000-8000-000000000003",
+            "name": "Fase 1 — Eventos (Erros 400 / 404 / 409)",
+            "containerId": "",
+            "created": "2026-12-17T03:45:00.000Z",
+            "sortNum": 30000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "r0000000-0000-4000-8000-000000000001",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000001",
+            "name": "Listar eventos (Fase 0)",
+            "url": "http://localhost:8080/api/eventos",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-17T03:30:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000101",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000002",
+            "name": "Listar eventos paginados",
+            "url": "http://localhost:8080/api/eventos?page=0&size=2",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "page",
+                    "value": "0",
+                    "isPath": false
+                },
+                {
+                    "name": "size",
+                    "value": "2",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000102",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000002",
+            "name": "Filtrar eventos por status e modalidade",
+            "url": "http://localhost:8080/api/eventos?status=ABERTO&modalidade=Futebol",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "status",
+                    "value": "ABERTO",
+                    "isPath": false
+                },
+                {
+                    "name": "modalidade",
+                    "value": "Futebol",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000103",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000002",
+            "name": "Buscar evento por id",
+            "url": "http://localhost:8080/api/eventos/1",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000104",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000002",
+            "name": "Criar evento",
+            "url": "http://localhost:8080/api/eventos",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"participantes\": \"Grêmio x Internacional\",\n  \"modalidade\": \"Futebol\",\n  \"dataHoraInicio\": \"2027-03-15T19:00:00\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "ABERTO"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000105",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000002",
+            "name": "Criar evento enviando status (ignorado)",
+            "url": "http://localhost:8080/api/eventos",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"participantes\": \"Sinner x Medvedev\",\n  \"modalidade\": \"Tênis\",\n  \"dataHoraInicio\": \"2027-04-10T15:30:00\",\n  \"status\": \"ENCERRADO\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "ABERTO"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000106",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000002",
+            "name": "Atualizar evento aberto",
+            "url": "http://localhost:8080/api/eventos/1",
+            "method": "PUT",
+            "sortNum": 60000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"participantes\": \"Bahia x Vitória (Clássico Ba-Vi)\",\n  \"modalidade\": \"Futebol\",\n  \"dataHoraInicio\": \"2027-05-01T18:00:00\",\n  \"status\": \"ENCERRADO\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "ABERTO"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000107",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000002",
+            "name": "Excluir evento aberto",
+            "url": "http://localhost:8080/api/eventos/2",
+            "method": "DELETE",
+            "sortNum": 70000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "204"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000201",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000003",
+            "name": "Buscar evento com id inválido (abc -> 400)",
+            "url": "http://localhost:8080/api/eventos/abc",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000202",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000003",
+            "name": "Buscar evento com id negativo (-1 -> 404)",
+            "url": "http://localhost:8080/api/eventos/-1",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000203",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000003",
+            "name": "Buscar evento inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/eventos/99999",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000204",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000003",
+            "name": "Listar com paginação inválida (400)",
+            "url": "http://localhost:8080/api/eventos?page=-1&size=0",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "page",
+                    "value": "-1",
+                    "isPath": false
+                },
+                {
+                    "name": "size",
+                    "value": "0",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000205",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000003",
+            "name": "Criar evento com campos vazios/inválidos (400)",
+            "url": "http://localhost:8080/api/eventos",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"participantes\": \"\",\n  \"modalidade\": \"   \",\n  \"dataHoraInicio\": null\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000206",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000003",
+            "name": "Atualizar evento ENCERRADO (409)",
+            "url": "http://localhost:8080/api/eventos/5",
+            "method": "PUT",
+            "sortNum": 60000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"participantes\": \"Djokovic x Alcaraz (Editado)\",\n  \"modalidade\": \"Tênis\",\n  \"dataHoraInicio\": \"2027-06-01T14:00:00\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000207",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000003",
+            "name": "Excluir evento ENCERRADO (409)",
+            "url": "http://localhost:8080/api/eventos/5",
+            "method": "DELETE",
+            "sortNum": 70000,
+            "created": "2026-12-17T03:45:00.000Z",
+            "modified": "2026-12-17T03:45:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        }
+    ],
+    "ref": "cassino-api"
+}

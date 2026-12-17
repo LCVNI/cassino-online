@@ -26,11 +26,11 @@
 
 **Objetivo:** provar que backend, banco e H2 console funcionam e expor o primeiro endpoint para o Frontend. *(Ver tarefas conjuntas da Fase 0 em `roteiro_implementacao.md`.)*
 
-- [ ] **[B] Spring Initializr:** Spring Web, Spring Data JPA, Validation e H2. Deixe Spring Security para a Fase 4. Versões do JDK/Maven conforme o material 301.
-- [ ] **[B] `application.properties`:** H2 em memória com console, `spring.jpa.show-sql=true`, `server.error.include-stacktrace=never`, `server.error.include-message=never`.
-- [ ] **[B]** Pacotes conforme `estilos.md` §2.2; `ErroResposta` (record) e `ApplicationControllerAdvice` vazio.
-- [ ] **[D][B] Esqueleto:** entidade `Evento` mínima, um `GET /api/eventos` e uma linha criada por `CommandLineRunner`.
-- [ ] **[T]** Primeira requisição salva no Thunder Client.
+- [✅] **[B] Spring Initializr:** Spring Web, Spring Data JPA, Validation e H2. Deixe Spring Security para a Fase 4. Versões do JDK/Maven conforme o material 301.
+- [✅] **[B] `application.properties`:** H2 em memória com console, `spring.jpa.show-sql=true`, `server.error.include-stacktrace=never`, `server.error.include-message=never`.
+- [✅] **[B]** Pacotes conforme `estilos.md` §2.2; `ErroResposta` (record) e `ApplicationControllerAdvice` vazio.
+- [✅] **[D][B] Esqueleto:** entidade `Evento` mínima, um `GET /api/eventos` e uma linha criada por `CommandLineRunner`.
+- [✅] **[T]** Primeira requisição salva no Thunder Client.
 
 **Pronto (Back):** `GET /api/eventos` retorna 200 com o registro criado pelo `CommandLineRunner`, confirmado no H2 console.
 
@@ -40,10 +40,10 @@
 
 **Cobre:** RF02 · RNF01–RNF03, RNF12, RNF14, RNF17–RNF19 · barema A1, C1, D1, E3, F2.
 
-- [ ] **[D]** `Evento` completo (participantes, modalidade, `dataHoraInicio`, `status` como enum `StatusEvento`).
-- [ ] **[B]** `EventoRepository` com busca por status e modalidade (método derivado/JPQL); `EventoService` (listar paginado, `buscarPorId`, criar com status `ABERTO`, atualizar só campos editáveis, excluir); `EventoController`; `EventoRequestDTO`/`EventoResponseDTO`/`EventoMapper`.
-- [ ] **[B]** Exceções: `RegistroNaoEncontradoException` (404) e tratamento de validação e de id inválido (400) no advice.
-- [ ] **[T]** Criar, listar, buscar, editar, excluir; id `abc`, id `-1`, id inexistente (404); campo vazio (400); tentar enviar `status` no JSON e ver que é ignorado.
+- [✅] **[D]** `Evento` completo (participantes, modalidade, `dataHoraInicio`, `status` como enum `StatusEvento`).
+- [✅] **[B]** `EventoRepository` com busca por status e modalidade (método derivado/JPQL); `EventoService` (listar paginado, `buscarPorId`, criar com status `ABERTO`, atualizar só campos editáveis, excluir); `EventoController`; `EventoRequestDTO`/`EventoResponseDTO`/`EventoMapper`.
+- [✅] **[B]** Exceções: `RegistroNaoEncontradoException` (404) e tratamento de validação e de id inválido (400) no advice.
+- [✅] **[T]** Criar, listar, buscar, editar, excluir; id `abc`, id `-1`, id inexistente (404); campo vazio (400); tentar enviar `status` no JSON e ver que é ignorado.
 
 **Pronto (Back):** CRUD completo passando no Thunder Client com `PageDTO` e erros padronizados em português.
 
