@@ -13,10 +13,13 @@ import com.uneb.lp3.cassino.dto.ApostadorRequestDTO;
 import com.uneb.lp3.cassino.dto.ApostadorResponseDTO;
 import com.uneb.lp3.cassino.dto.PageDTO;
 import com.uneb.lp3.cassino.dto.mapper.ApostadorMapper;
+import com.uneb.lp3.cassino.enums.Role;
 import com.uneb.lp3.cassino.exception.RegistroNaoEncontradoException;
 import com.uneb.lp3.cassino.exception.RegraNegocioException;
 import com.uneb.lp3.cassino.model.Apostador;
+import com.uneb.lp3.cassino.model.AppUser;
 import com.uneb.lp3.cassino.repository.ApostadorRepository;
+import com.uneb.lp3.cassino.repository.AppUserRepository;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
@@ -45,6 +48,9 @@ class ApostadorServiceTest {
     @Mock
     private VerificadorDependenciasApostador verificadorDependenciasApostador;
 
+    @Mock
+    private AppUserRepository appUserRepository;
+
     private Clock clockFixo;
     private ApostadorService apostadorService;
 
@@ -55,6 +61,7 @@ class ApostadorServiceTest {
                 apostadorRepository,
                 new ApostadorMapper(),
                 verificadorDependenciasApostador,
+                appUserRepository,
                 clockFixo
         );
     }
@@ -282,10 +289,29 @@ class ApostadorServiceTest {
                 30L, "Marcos", "marcos@cassino.com", LocalDate.of(1994, 6, 12), new BigDecimal("0.00"), 0L);
         when(apostadorRepository.findById(30L)).thenReturn(Optional.of(existente));
         when(verificadorDependenciasApostador.possuiDependencias(30L)).thenReturn(false);
+        when(appUserRepository.findByApostadorId(30L)).thenReturn(Optional.empty());
 
         apostadorService.excluir(30L);
 
         verify(verificadorDependenciasApostador).possuiDependencias(30L);
+        verify(appUserRepository).findByApostadorId(30L);
+        verify(appUserRepository, never()).delete(any(AppUser.class));
+        verify(apostadorRepository).delete(existente);
+    }
+
+    @Test
+    void deveExcluirAppUserVinculadoAntesDeExcluirApostador() {
+        Apostador existente = criarApostadorEntidade(
+                32L, "Beatriz", "beatriz@cassino.com", LocalDate.of(1993, 4, 18), new BigDecimal("0.00"), 0L);
+        AppUser usuarioVinculado = new AppUser("beatriz@cassino.com", "hash", Role.USER, existente);
+        usuarioVinculado.setId(99L);
+        when(apostadorRepository.findById(32L)).thenReturn(Optional.of(existente));
+        when(verificadorDependenciasApostador.possuiDependencias(32L)).thenReturn(false);
+        when(appUserRepository.findByApostadorId(32L)).thenReturn(Optional.of(usuarioVinculado));
+
+        apostadorService.excluir(32L);
+
+        verify(appUserRepository).delete(usuarioVinculado);
         verify(apostadorRepository).delete(existente);
     }
 
@@ -298,6 +324,7 @@ class ApostadorServiceTest {
                 .hasMessage("Registro não encontrado com o id: 888");
 
         verify(verificadorDependenciasApostador, never()).possuiDependencias(anyLong());
+        verify(appUserRepository, never()).findByApostadorId(anyLong());
         verify(apostadorRepository, never()).delete(any(Apostador.class));
     }
 
@@ -312,6 +339,7 @@ class ApostadorServiceTest {
                 .isInstanceOf(RegraNegocioException.class)
                 .hasMessage("Não é possível excluir um apostador que possui apostas ou transações vinculadas");
 
+        verify(appUserRepository, never()).findByApostadorId(anyLong());
         verify(apostadorRepository, never()).delete(any(Apostador.class));
     }
 

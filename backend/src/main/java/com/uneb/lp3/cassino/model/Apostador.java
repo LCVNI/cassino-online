@@ -5,11 +5,14 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "apostador")
@@ -34,6 +37,9 @@ public class Apostador {
     @Version
     @Column(nullable = false)
     private Long versao;
+
+    @OneToMany(mappedBy = "apostador")
+    private List<Transacao> transacoes = new ArrayList<>();
 
     public Apostador() {
     }
@@ -93,5 +99,13 @@ public class Apostador {
 
     public void setVersao(Long versao) {
         this.versao = versao;
+    }
+
+    public List<Transacao> getTransacoes() {
+        return transacoes;
+    }
+
+    public void setTransacoes(List<Transacao> transacoes) {
+        this.transacoes = transacoes;
     }
 }

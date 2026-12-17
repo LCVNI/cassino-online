@@ -4,6 +4,7 @@ import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -24,12 +25,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@WithMockUser(username = "admin", roles = {"ADMIN"})
 class EventoBoundaryRegressionTest {
 
     @Autowired
@@ -62,6 +65,7 @@ class EventoBoundaryRegressionTest {
                 LocalDateTime.of(2027, 2, 10, 18, 0));
 
         MvcResult result = mockMvc.perform(post("/api/eventos")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isCreated())
@@ -84,6 +88,7 @@ class EventoBoundaryRegressionTest {
                 LocalDateTime.of(2027, 2, 10, 18, 0));
 
         mockMvc.perform(post("/api/eventos")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isBadRequest())
@@ -106,13 +111,14 @@ class EventoBoundaryRegressionTest {
                 .andExpect(jsonPath("$.campos", empty()));
 
         mockMvc.perform(put("/api/eventos/0")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(payload)))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status", is(404)))
                 .andExpect(jsonPath("$.mensagem", is("Registro não encontrado com o id: 0")));
 
-        mockMvc.perform(delete("/api/eventos/0"))
+        mockMvc.perform(delete("/api/eventos/0").with(csrf()))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status", is(404)))
                 .andExpect(jsonPath("$.mensagem", is("Registro não encontrado com o id: 0")));
@@ -150,6 +156,7 @@ class EventoBoundaryRegressionTest {
                 """;
 
         MvcResult postResult = mockMvc.perform(post("/api/eventos")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(postComExtras))
                 .andExpect(status().isCreated())
@@ -172,6 +179,7 @@ class EventoBoundaryRegressionTest {
                 """;
 
         mockMvc.perform(put("/api/eventos/{id}", criado.id())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(putComExtras))
                 .andExpect(status().isOk())

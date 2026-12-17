@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,6 +35,7 @@ public class OpcaoApostaController {
     }
 
     @PostMapping("/eventos/{eventoId}/opcoes")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<OpcaoApostaResponseDTO> criar(
             @PathVariable Long eventoId,
             @Valid @RequestBody OpcaoApostaRequestDTO dto) {
@@ -41,6 +43,7 @@ public class OpcaoApostaController {
     }
 
     @PutMapping("/opcoes/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<OpcaoApostaResponseDTO> atualizar(
             @PathVariable Long id,
             @Valid @RequestBody OpcaoApostaRequestDTO dto) {
@@ -48,6 +51,7 @@ public class OpcaoApostaController {
     }
 
     @DeleteMapping("/opcoes/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         opcaoApostaService.excluir(id);
         return ResponseEntity.noContent().build();

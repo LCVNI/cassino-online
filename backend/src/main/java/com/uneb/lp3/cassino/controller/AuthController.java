@@ -1,0 +1,68 @@
+package com.uneb.lp3.cassino.controller;
+
+import com.uneb.lp3.cassino.dto.AuthUserResponseDTO;
+import com.uneb.lp3.cassino.dto.CsrfResponseDTO;
+import com.uneb.lp3.cassino.enums.Role;
+import com.uneb.lp3.cassino.repository.AppUserRepository;
+import com.uneb.lp3.cassino.security.AppUserPrincipal;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
+
+    private final AppUserRepository appUserRepository;
+
+    public AuthController(AppUserRepository appUserRepository) {
+        this.appUserRepository = appUserRepository;
+    }
+
+    @GetMapping("/csrf")
+    public ResponseEntity<CsrfResponseDTO> csrf(CsrfToken csrfToken) {
+        return ResponseEntity.ok(new CsrfResponseDTO(
+                csrfToken.getToken(),
+                csrfToken.getHeaderName(),
+                csrfToken.getParameterName()
+        ));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<AuthUserResponseDTO> me(Authentication authentication) {
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || authentication instanceof AnonymousAuthenticationToken) {
+            return ResponseEntity.ok(new AuthUserResponseDTO(false, null, null, null));
+        }
+
+        if (authentication.getPrincipal() instanceof AppUserPrincipal principal) {
+            return ResponseEntity.ok(new AuthUserResponseDTO(
+                    true,
+                    principal.getUsername(),
+                    principal.getRole(),
+                    principal.getApostadorId()
+            ));
+        }
+
+        return appUserRepository.buscarPorUsernameComApostador(authentication.getName())
+                .map(user -> new AuthUserResponseDTO(
+                        true,
+                        user.getUsername(),
+                        user.getRole(),
+                        user.getApostador() != null ? user.getApostador().getId() : null
+                ))
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> {
+                    Role role = authentication.getAuthorities().stream()
+                            .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()))
+                            ? Role.ADMIN
+                            : Role.USER;
+                    return ResponseEntity.ok(new AuthUserResponseDTO(true, authentication.getName(), role, null));
+                });
+    }
+}

@@ -10,6 +10,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,6 +34,7 @@ public class ApostadorController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<PageDTO<ApostadorResponseDTO>> listar(
             @RequestParam(required = false) String nome,
             @RequestParam(defaultValue = "0")
@@ -44,16 +46,19 @@ public class ApostadorController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN') or @authz.isProprioApostador(#id, authentication)")
     public ResponseEntity<ApostadorResponseDTO> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(apostadorService.buscarPorId(id));
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApostadorResponseDTO> criar(@Valid @RequestBody ApostadorRequestDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(apostadorService.criar(dto));
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN') or @authz.isProprioApostador(#id, authentication)")
     public ResponseEntity<ApostadorResponseDTO> atualizar(
             @PathVariable Long id,
             @Valid @RequestBody ApostadorRequestDTO dto) {
@@ -61,6 +66,7 @@ public class ApostadorController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         apostadorService.excluir(id);
         return ResponseEntity.noContent().build();
