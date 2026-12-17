@@ -2,7 +2,7 @@
     "clientName": "Thunder Client",
     "collectionName": "Cassino API",
     "collectionId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
-    "dateExported": "2026-12-17T03:45:00.000Z",
+    "dateExported": "2026-12-17T05:10:00.000Z",
     "version": "1.2",
     "folders": [
         {
@@ -25,6 +25,34 @@
             "containerId": "",
             "created": "2026-12-17T03:45:00.000Z",
             "sortNum": 30000
+        },
+        {
+            "_id": "f0000000-0000-4000-8000-000000000004",
+            "name": "Fase 2 — Opções de Aposta (Sucesso)",
+            "containerId": "",
+            "created": "2026-12-17T05:10:00.000Z",
+            "sortNum": 40000
+        },
+        {
+            "_id": "f0000000-0000-4000-8000-000000000005",
+            "name": "Fase 2 — Opções de Aposta (Erros 400 / 404 / 409)",
+            "containerId": "",
+            "created": "2026-12-17T05:10:00.000Z",
+            "sortNum": 50000
+        },
+        {
+            "_id": "f0000000-0000-4000-8000-000000000006",
+            "name": "Fase 3 — Apostadores (Sucesso)",
+            "containerId": "",
+            "created": "2026-12-17T05:10:00.000Z",
+            "sortNum": 60000
+        },
+        {
+            "_id": "f0000000-0000-4000-8000-000000000007",
+            "name": "Fase 3 — Apostadores (Erros 400 / 404 / 409)",
+            "containerId": "",
+            "created": "2026-12-17T05:10:00.000Z",
+            "sortNum": 70000
         }
     ],
     "requests": [
@@ -483,6 +511,1403 @@
                     "custom": "json.status",
                     "action": "equal",
                     "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000301",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000004",
+            "name": "Listar opções do evento 1 (ABERTO)",
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000302",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000004",
+            "name": "Listar opções do evento 3 (ABERTO)",
+            "url": "http://localhost:8080/api/eventos/3/opcoes",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000303",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000004",
+            "name": "Criar opção de aposta no evento 1",
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Ambas marcam\",\n  \"odd\": 1.85\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.eventoId",
+                    "action": "equal",
+                    "value": "1"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000304",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000004",
+            "name": "Criar opção dedicada no evento 3 (para editar/excluir)",
+            "url": "http://localhost:8080/api/eventos/3/opcoes",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Mais de 210,5 pontos\",\n  \"odd\": 1.92\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.eventoId",
+                    "action": "equal",
+                    "value": "3"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000305",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000004",
+            "name": "Atualizar opção recém-criada (id 13)",
+            "url": "http://localhost:8080/api/opcoes/13",
+            "method": "PUT",
+            "sortNum": 50000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Mais de 212,5 pontos\",\n  \"odd\": 2.05\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.descricao",
+                    "action": "equal",
+                    "value": "Mais de 212,5 pontos"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000306",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000004",
+            "name": "Excluir opção recém-criada (id 13)",
+            "url": "http://localhost:8080/api/opcoes/13",
+            "method": "DELETE",
+            "sortNum": 60000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "204"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000401",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Listar opções com eventoId inválido (abc -> 400)",
+            "url": "http://localhost:8080/api/eventos/abc/opcoes",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000402",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Listar opções de evento inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/eventos/99999/opcoes",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000403",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Criar opção em evento inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/eventos/99999/opcoes",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Placar exato 2x1\",\n  \"odd\": 7.50\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000404",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Criar opção com odd igual a 1.00 (400)",
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Odd mínima inválida\",\n  \"odd\": 1.00\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000405",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Criar opção com odd igual a 0.50 (400)",
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Odd menor que 1\",\n  \"odd\": 0.50\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000406",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Criar opção com corpo inválido (400)",
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"   \",\n  \"odd\": null\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000407",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Criar opção duplicada no mesmo evento (409)",
+            "url": "http://localhost:8080/api/eventos/1/opcoes",
+            "method": "POST",
+            "sortNum": 70000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Empate\",\n  \"odd\": 3.10\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000408",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Criar opção em evento ENCERRADO (409)",
+            "url": "http://localhost:8080/api/eventos/5/opcoes",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Mais de 3 sets\",\n  \"odd\": 2.15\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000409",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Atualizar opção com id inválido (abc -> 400)",
+            "url": "http://localhost:8080/api/opcoes/abc",
+            "method": "PUT",
+            "sortNum": 90000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Vitória Bahia\",\n  \"odd\": 2.15\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000410",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Atualizar opção inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/opcoes/99999",
+            "method": "PUT",
+            "sortNum": 100000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Inexistente\",\n  \"odd\": 2.10\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000411",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Atualizar opção com odd igual a 1.00 (400)",
+            "url": "http://localhost:8080/api/opcoes/1",
+            "method": "PUT",
+            "sortNum": 110000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Vitória Bahia\",\n  \"odd\": 1.00\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000412",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Atualizar opção com descrição duplicada (409)",
+            "url": "http://localhost:8080/api/opcoes/1",
+            "method": "PUT",
+            "sortNum": 120000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Empate\",\n  \"odd\": 2.50\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000413",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Atualizar opção de evento ENCERRADO (409)",
+            "url": "http://localhost:8080/api/opcoes/10",
+            "method": "PUT",
+            "sortNum": 130000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Vitória Djokovic (Editada)\",\n  \"odd\": 2.10\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000414",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Excluir opção com id inválido (abc -> 400)",
+            "url": "http://localhost:8080/api/opcoes/abc",
+            "method": "DELETE",
+            "sortNum": 140000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000415",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Excluir opção inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/opcoes/99999",
+            "method": "DELETE",
+            "sortNum": 150000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000416",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000005",
+            "name": "Excluir opção de evento ENCERRADO (409)",
+            "url": "http://localhost:8080/api/opcoes/10",
+            "method": "DELETE",
+            "sortNum": 160000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000501",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000006",
+            "name": "Listar apostadores paginados",
+            "url": "http://localhost:8080/api/apostadores?page=0&size=3",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "page",
+                    "value": "0",
+                    "isPath": false
+                },
+                {
+                    "name": "size",
+                    "value": "3",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000502",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000006",
+            "name": "Filtrar apostadores por nome",
+            "url": "http://localhost:8080/api/apostadores?nome=Maria",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "nome",
+                    "value": "Maria",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000503",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000006",
+            "name": "Buscar apostador por id",
+            "url": "http://localhost:8080/api/apostadores/1",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000504",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000006",
+            "name": "Criar apostador (UC02/UC03)",
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"nome\": \"Fernanda Lima\",\n  \"email\": \"fernanda.lima@email.com\",\n  \"dataNascimento\": \"1997-07-20\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.saldo",
+                    "action": "equal",
+                    "value": "0"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000505",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000006",
+            "name": "Criar apostador enviando saldo 999999 (ignorado -> 0.00)",
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"nome\": \"Ricardo Alves\",\n  \"email\": \"ricardo.alves@email.com\",\n  \"dataNascimento\": \"1994-03-11\",\n  \"saldo\": 999999\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.saldo",
+                    "action": "equal",
+                    "value": "0"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000506",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000006",
+            "name": "Atualizar apostador enviando saldo 999999 (ignorado)",
+            "url": "http://localhost:8080/api/apostadores/1",
+            "method": "PUT",
+            "sortNum": 60000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"nome\": \"Maria Silva Santos\",\n  \"email\": \"maria.silva@email.com\",\n  \"dataNascimento\": \"1998-05-14\",\n  \"saldo\": 999999\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.saldo",
+                    "action": "equal",
+                    "value": "0"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000507",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000006",
+            "name": "Excluir apostador recém-criado (id 7)",
+            "url": "http://localhost:8080/api/apostadores/7",
+            "method": "DELETE",
+            "sortNum": 70000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "204"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000601",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Buscar apostador com id inválido (abc -> 400)",
+            "url": "http://localhost:8080/api/apostadores/abc",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000602",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Buscar apostador com id negativo (-1 -> 404)",
+            "url": "http://localhost:8080/api/apostadores/-1",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000603",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Buscar apostador inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/apostadores/99999",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000604",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Listar apostadores com paginação inválida (400)",
+            "url": "http://localhost:8080/api/apostadores?page=-1&size=0",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "page",
+                    "value": "-1",
+                    "isPath": false
+                },
+                {
+                    "name": "size",
+                    "value": "0",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000605",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Criar apostador com campos inválidos (400)",
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"nome\": \"   \",\n  \"email\": \"email-invalido\",\n  \"dataNascimento\": null\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000606",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Criar apostador com data de nascimento futura (400)",
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"nome\": \"Futuro Teste\",\n  \"email\": \"futuro.teste@email.com\",\n  \"dataNascimento\": \"2099-01-01\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000607",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Criar apostador menor de 18 anos (409)",
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "sortNum": 70000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"nome\": \"Menor Teste\",\n  \"email\": \"menor.teste@email.com\",\n  \"dataNascimento\": \"2015-05-10\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000608",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Criar apostador com e-mail duplicado (409)",
+            "url": "http://localhost:8080/api/apostadores",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"nome\": \"Outro João\",\n  \"email\": \"joao.santos@email.com\",\n  \"dataNascimento\": \"1993-08-19\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000609",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Atualizar apostador com id inválido (abc -> 400)",
+            "url": "http://localhost:8080/api/apostadores/abc",
+            "method": "PUT",
+            "sortNum": 90000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"nome\": \"João Santos\",\n  \"email\": \"joao.santos@email.com\",\n  \"dataNascimento\": \"1995-09-22\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000610",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Atualizar apostador inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/apostadores/99999",
+            "method": "PUT",
+            "sortNum": 100000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"nome\": \"Inexistente\",\n  \"email\": \"inexistente@email.com\",\n  \"dataNascimento\": \"1990-01-01\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000611",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Atualizar apostador para menor de 18 anos (409)",
+            "url": "http://localhost:8080/api/apostadores/2",
+            "method": "PUT",
+            "sortNum": 110000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"nome\": \"João Santos\",\n  \"email\": \"joao.santos@email.com\",\n  \"dataNascimento\": \"2015-05-10\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000612",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Atualizar apostador com e-mail duplicado (409)",
+            "url": "http://localhost:8080/api/apostadores/2",
+            "method": "PUT",
+            "sortNum": 120000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"nome\": \"João Santos\",\n  \"email\": \"ana.oliveira@email.com\",\n  \"dataNascimento\": \"1995-09-22\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000613",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Excluir apostador com id inválido (abc -> 400)",
+            "url": "http://localhost:8080/api/apostadores/abc",
+            "method": "DELETE",
+            "sortNum": 130000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000614",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-000000000007",
+            "name": "Excluir apostador inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/apostadores/99999",
+            "method": "DELETE",
+            "sortNum": 140000,
+            "created": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T05:10:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
                 }
             ]
         }

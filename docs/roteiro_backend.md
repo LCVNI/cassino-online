@@ -55,9 +55,9 @@
 
 **Cobre:** RF03 · RN05 · RNF07, RNF10 · barema E1, F1.
 
-- [ ] **[D]** `OpcaoAposta` (`evento_id`, `descricao`, `odd` em `BigDecimal`); `@ManyToOne` para `Evento`, `@OneToMany(mappedBy)` no evento; restrição única (`evento_id`, `descricao`).
-- [ ] **[B]** `OpcaoApostaService`: odd maior que 1,00 (RN05); só altera/remove com evento `ABERTO`; não remove opção com apostas. Endpoints `GET/POST /api/eventos/{eventoId}/opcoes` e `PUT/DELETE /api/opcoes/{id}`.
-- [ ] **[T]** Odd `1,00` e `0,50` → 400; evento `ENCERRADO` → 409; evento inexistente → 404.
+- [✅] **[D]** `OpcaoAposta` (`evento_id`, `descricao`, `odd` em `BigDecimal`); `@ManyToOne` para `Evento`, `@OneToMany(mappedBy)` no evento; restrição única (`evento_id`, `descricao`).
+- [✅] **[B]** `OpcaoApostaService`: odd maior que 1,00 (RN05); só altera/remove com evento `ABERTO`; não remove opção com apostas. Endpoints `GET/POST /api/eventos/{eventoId}/opcoes` e `PUT/DELETE /api/opcoes/{id}`.
+- [✅] **[T]** Odd `1,00` e `0,50` → 400; evento `ENCERRADO` → 409; evento inexistente → 404.
 
 **Pronto (Back):** endpoints aninhados e diretos funcionando e rejeitando odd inválida, evento encerrado e exclusão com apostas.
 
@@ -67,9 +67,9 @@
 
 **Cobre:** RF01 · RN01 · RNF17, RNF27 · barema F2 (segundo CRUD), E1.
 
-- [ ] **[D]** `Apostador` (nome, e-mail único, `dataNascimento`, `saldo`, `versao` com `@Version`).
-- [ ] **[B]** `ApostadorService`: idade de 18 anos ou mais (RN01, com `LocalDate` e `Period`); e-mail único (409); saldo definido pelo sistema e ignorado se vier no JSON (RNF27); exclusão com dependentes bloqueada (409) ou exclusão lógica.
-- [ ] **[T]** Menor de 18 → 409; e-mail duplicado → 409; `saldo: 999999` no corpo → ignorado; excluir apostador com apostas → 409.
+- [✅] **[D]** `Apostador` (nome, e-mail único, `dataNascimento`, `saldo`, `versao` com `@Version`).
+- [✅] **[B]** `ApostadorService`: idade de 18 anos ou mais (RN01, com `LocalDate` e `Period`); e-mail único (409); saldo definido pelo sistema e ignorado se vier no JSON (RNF27); exclusão com dependentes bloqueada (409) ou exclusão lógica.
+- [✅] **[T]** Menor de 18 → 409; e-mail duplicado → 409; `saldo: 999999` no corpo → ignorado; excluir apostador com apostas → 409.
 
 **Checkpoint (marco):** junto com o Frontend, Evento e Apostador com CRUD completo = **RNF11 e F2 cobertos**.
 

@@ -52,9 +52,9 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 - [✅] Decidir sobre Lombok (`@Data`) ou getters, setters e `toString` manuais (a aula 301 termina sem Lombok) 📘 301
 
 ### 1.2 Model, enums e DTOs
-- [ ] Criar entidade `Apostador`
+- [✅] Criar entidade `Apostador`
 - [✅] Criar entidade `Evento`
-- [ ] Criar entidade `OpcaoAposta`
+- [✅] Criar entidade `OpcaoAposta`
 - [ ] Criar entidade `Aposta`
 - [ ] Criar entidade `Transacao`
 - [⏳] Criar os enums `StatusEvento`, `StatusAposta`, `TipoTransacao` com o texto exibido ("Aberto", "Ganha"...), `getValue()` e `toString()` (RNF09) 📘 301
@@ -66,12 +66,12 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 - [⏳] No `toEntity`/atualização, não copiar campos controlados pelo sistema (id, saldo, status, totais) vindos do cliente (RNF27)
 
 ### 1.3 Relacionamentos e persistência (RNF07)
-- [ ] Mapear Evento 1:N OpcaoAposta com `@OneToMany(cascade = ALL, orphanRemoval = true, mappedBy = ...)` 📘 301
-- [ ] Mapear o lado dono com `@ManyToOne(fetch = LAZY, optional = false)` e `@JoinColumn(nullable = false)` 📘 301
+- [✅] Mapear Evento 1:N OpcaoAposta com `@OneToMany(cascade = ALL, orphanRemoval = true, mappedBy = ...)` 📘 301
+- [✅] Mapear o lado dono com `@ManyToOne(fetch = LAZY, optional = false)` e `@JoinColumn(nullable = false)` 📘 301
 - [ ] Mapear Apostador 1:N Aposta, OpcaoAposta 1:N Aposta e Apostador 1:N Transacao
-- [ ] Evitar expor a referência de volta ao pai no JSON (usar DTOs em vez de `@JsonProperty(WRITE_ONLY)` nas entidades) 📘 301
+- [✅] Evitar expor a referência de volta ao pai no JSON (usar DTOs em vez de `@JsonProperty(WRITE_ONLY)` nas entidades) 📘 301
 - [ ] Na atualização de Evento, sincronizar a lista de opções (limpar e readicionar, como na aula) e tratar opção que já possui apostas (bloquear com 409)
-- [ ] Aplicar exclusão lógica (`@SQLDelete` + `@SQLRestriction`, status Ativo/Inativo) onde houver dependentes, ex.: Apostador 📘 301
+- [ ] Aplicar exclusão lógica (`@SQLDelete` + `@SQLRestriction`, status Ativo/Inativo) onde houver dependentes, ex.: Apostador 📘 301 *(decisão do projeto: exclusão física bloqueada com HTTP 409 quando houver dependentes)*
 - [ ] Verificar o efeito da exclusão lógica nos relacionamentos (registro inativo some das consultas)
 
 ### 1.4 Repositories
@@ -82,18 +82,18 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 ### 1.5 Services e regras de negócio (E1)
 - [⏳] Construir os services com injeção por construtor e `@Validated` 📘 301
 - [⏳] `findById` com `orElseThrow(RecordNotFoundException)` 📘 301
-- [ ] **RF01** – CRUD de apostadores
+- [✅] **RF01** – CRUD de apostadores
 - [✅] **RF02** – CRUD de eventos
-- [ ] **RF03** – Manter opções de aposta com odd
+- [✅] **RF03** – Manter opções de aposta com odd
 - [ ] **RF04** – Registrar aposta com cálculo do retorno potencial
 - [ ] **RF05** – Encerrar evento e liquidar apostas automaticamente
 - [ ] **RF06** – Depósito de créditos e extrato da carteira
 - [ ] **RF07** – Histórico de apostas por apostador
-- [ ] **RN01** – Validar idade mínima de 18 anos no cadastro
+- [✅] **RN01** – Validar idade mínima de 18 anos no cadastro
 - [ ] **RN02** – Validar saldo, debitar valor e gerar transação
 - [ ] **RN03** – Bloquear aposta em evento não Aberto ou já iniciado
 - [ ] **RN04** – Liquidação (Ganha, Perdida, Anulada/estorno) sem liquidar duas vezes
-- [ ] **RN05** – Validar faixa do valor da aposta e odd > 1,00
+- [⏳] **RN05** – Validar faixa do valor da aposta e odd > 1,00 *(odd > 1,00 implementada na Fase 2; faixa do valor pertence à Fase 6)*
 - [⏳] Usar `BigDecimal` nos valores e `LocalDate`/`LocalDateTime` nas datas (RNF10)
 - [ ] Garantir que registro de aposta e liquidação sejam transacionais (`@Transactional`)
 - [⏳] Comentar as regras de negócio não óbvias nos services (D3)
@@ -132,13 +132,13 @@ Substitua o espaço dentro dos colchetes conforme o andamento:
 ## 🗄️ 2. BANCO DE DADOS (JPA/Hibernate)
 
 - [✅] Escolher o banco (H2 em memória ou relacional) (RNF06)
-- [ ] Mapear relacionamentos com `@OneToMany` e `@ManyToOne`, sem ids soltos (RNF07)
+- [✅] Mapear relacionamentos com `@OneToMany` e `@ManyToOne`, sem ids soltos (RNF07)
 - [⏳] Definir restrições de coluna (`nullable`, `length`, `unique`) coerentes com as RN (RNF09) 📘 301
 - [⏳] Usar `BigDecimal` para valores monetários e `LocalDate`/`LocalDateTime` para datas (RNF10)
 - [⏳] Criar a carga inicial com `CommandLineRunner` (bean `initDatabase`), com 5 ou mais registros por entidade (RNF08) 📘 301
 - [ ] Na carga, salvar o Evento junto com suas opções (cascade), como a aula faz com Course e Lesson 📘 301
 - [⏳] Incluir na carga casos de violação: saldo baixo, menor de idade, evento encerrado, evento cancelado
-- [ ] Testar exclusão de registro com dependentes (bloqueio com mensagem, cascata ou exclusão lógica) (F2)
+- [✅] Testar exclusão de registro com dependentes (bloqueio com mensagem, cascata ou exclusão lógica) (F2)
 - [ ] Conferir no console do banco o resultado do CRUD 📘 301
 
 ---

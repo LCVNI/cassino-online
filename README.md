@@ -193,66 +193,157 @@ npm run start            # sobe o ng serve com --proxy-config proxy.conf.js
 
 ## 10. Dados de teste
 
-A carga inicial roda automaticamente ao iniciar a aplicação (`CommandLineRunner`, mínimo de 5 registros por entidade principal) e inclui casos que violam regras para a demonstração.
+A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` / `CommandLineRunner`), preservando registros já existentes e garantindo pelo menos 5 registros por entidade principal já implementada:
+
+- **Eventos (6 registros):** 3 eventos `ABERTO` futuros (`Bahia x Vitória`, `Flamengo x Palmeiras`, `Lakers x Celtics`), 1 evento `ABERTO` já iniciado (`FURIA x MIBR`), 1 evento `ENCERRADO` (`Djokovic x Alcaraz`) e 1 evento `CANCELADO` (`Verstappen x Hamilton`).
+- **Opções de Aposta (11 registros):** 3 opções no evento 1 (`Vitória Bahia` 2.10, `Empate` 3.25, `Vitória Vitória` 3.40), 2 no evento 2, 2 no evento 3, 2 no evento 4 e 2 no evento 5 (`ENCERRADO`, permitindo testar bloqueio `409` em `PUT/DELETE /api/opcoes/{id}`).
+- **Apostadores (5 registros):** 5 apostadores maiores de idade — incluindo `Lucas Pereira`, que completa 18 anos na data atual (`LocalDate.now().minusYears(18)`) — todos inicializados com `saldo = 0.00` (decisão D1).
 
 | Cenário | Dado | Regra demonstrada |
 |---|---|---|
-| Apostador com saldo baixo | _a definir_ | RN02 |
-| Apostador menor de 18 anos | _a definir_ | RN01 |
-| Evento já encerrado | _a definir_ | RN03 |
-| Evento já iniciado | _a definir_ | RN03 |
-| Evento cancelado | _a definir_ | RN04 |
+| Cadastro com saldo inicial zerado | Todos os 5 apostadores iniciais com `saldo = 0.00` | Decisão D1 / RNF27 |
+| Limite de maioridade (18 anos hoje) | `Lucas Pereira` (`LocalDate.now().minusYears(18)`) | RN01 |
+| Evento já encerrado | Evento `5` (`Djokovic x Alcaraz`, `ENCERRADO`) e opções `10`/`11` | RN03 / UC04 / UC05 (`409` em alteração/exclusão) |
+| Evento já iniciado | Evento `4` (`FURIA x MIBR`, início há 2 horas) | RN03 (preparo para Fase 6) |
+| Evento cancelado | Evento `6` (`Verstappen x Hamilton`, `CANCELADO`) | RN04 (preparo para Fase 7) |
+| Menor de 18 anos / odd ≤ 1,00 | Testados via requisições `POST`/`PUT` na coleção Thunder Client | RN01 (`409`) / RN05 (`400`) |
+| Apostador com saldo baixo | Todos iniciam com `saldo = 0.00` (depósitos entram na Fase 5) | RN02 (preparo para Fases 5–6) |
 
 ## 11. Endpoints
 
-> Preencher com exemplos de JSON reais. Estrutura sugerida (substantivos no plural, sem verbos na URL):
+### Fases 1–3 (implementados)
+
+| Recurso | Método | Endpoint | Descrição | Status de sucesso |
+|---|---|---|---|---|
+| **Eventos** | `GET` | `/api/eventos?status=&modalidade=&page=0&size=10` | Lista paginada com filtros opcionais | `200` |
+| **Eventos** | `GET` | `/api/eventos/{id}` | Busca evento por id | `200` |
+| **Eventos** | `POST` | `/api/eventos` | Cria evento com `status = ABERTO` (ignora `status` no corpo) | `201` |
+| **Eventos** | `PUT` | `/api/eventos/{id}` | Atualiza evento `ABERTO` (retorna `409` se não estiver aberto) | `200` |
+| **Eventos** | `DELETE` | `/api/eventos/{id}` | Exclusão física de evento `ABERTO` (`409` se não estiver aberto) | `204` |
+| **Opções de Aposta** | `GET` | `/api/eventos/{eventoId}/opcoes` | Lista opções do evento ordenadas por `id` | `200` |
+| **Opções de Aposta** | `POST` | `/api/eventos/{eventoId}/opcoes` | Cria opção em evento `ABERTO` (`odd > 1.00`, descrição única no evento) | `201` |
+| **Opções de Aposta** | `PUT` | `/api/opcoes/{id}` | Atualiza opção de evento `ABERTO` (`409` se encerrado/cancelado ou duplicada) | `200` |
+| **Opções de Aposta** | `DELETE` | `/api/opcoes/{id}` | Exclui opção de evento `ABERTO` sem apostas vinculadas (`409` caso contrário) | `204` |
+| **Apostadores** | `GET` | `/api/apostadores?nome=&page=0&size=10` | Lista paginada com filtro opcional por nome | `200` |
+| **Apostadores** | `GET` | `/api/apostadores/{id}` | Busca apostador por id | `200` |
+| **Apostadores** | `POST` | `/api/apostadores` | Cadastra apostador (`≥ 18` anos, e-mail único, `saldo = 0.00` pelo sistema) | `201` |
+| **Apostadores** | `PUT` | `/api/apostadores/{id}` | Atualiza dados cadastrais (`≥ 18` anos, e-mail único; `saldo` no JSON é ignorado) | `200` |
+| **Apostadores** | `DELETE` | `/api/apostadores/{id}` | Exclusão física bloqueada com `409` quando houver dependentes | `204` |
+
+### Fases 5–7 (planejados)
 
 | Método | Endpoint | Descrição | Status de sucesso |
 |---|---|---|---|
-| GET | `/api/apostadores?page=0&pageSize=10` | Lista paginada | 200 |
-| GET | `/api/apostadores/{id}` | Busca por id | 200 |
-| POST | `/api/apostadores` | Cria apostador | 201 (a aula 301 usa 202) |
-| PUT | `/api/apostadores/{id}` | Atualiza apostador | 200 |
-| DELETE | `/api/apostadores/{id}` | Exclui (ou inativa) apostador | 204 |
-| GET/POST/PUT/DELETE | `/api/eventos` | CRUD de eventos, com opções de aposta | 200/201/200/204 |
-| POST | `/api/eventos/{id}/encerramento` | Encerra evento e liquida apostas | 200 |
-| POST | `/api/apostas` | Registra aposta | 201 |
-| GET | `/api/apostas` | Histórico de apostas | 200 |
-| POST | `/api/transacoes` | Depósito de créditos | 201 |
-| GET | `/api/transacoes` | Extrato da carteira | 200 |
+| `POST` | `/api/apostadores/{id}/depositos` | Depósito de créditos fictícios | `201` |
+| `GET` | `/api/apostadores/{id}/transacoes` | Extrato da carteira | `200` |
+| `POST` | `/api/apostas` | Registra aposta | `201` |
+| `GET` | `/api/apostas` | Histórico de apostas | `200` |
+| `POST` | `/api/eventos/{id}/encerramento` | Encerra evento e liquida apostas | `200` |
+| `POST` | `/api/eventos/{id}/cancelamento` | Cancela evento e estorna apostas | `200` |
 
-**Formato da lista paginada** (padrão `CoursePageDTO` da aula 301):
+### Formato da lista paginada (`PageDTO`)
 
 ```json
 {
-  "apostadores": [ { "id": 1, "nome": "Maria", "email": "maria@email.com" } ],
-  "totalElements": 20,
-  "totalPages": 2
+  "content": [
+    {
+      "id": 1,
+      "nome": "Maria Silva",
+      "email": "maria.silva@email.com",
+      "dataNascimento": "1998-05-14",
+      "saldo": 0.00
+    }
+  ],
+  "totalElements": 5,
+  "totalPages": 1
 }
 ```
 
-**Exemplo de JSON de aposta (a completar para cada endpoint):**
+### Exemplos de JSON (Eventos, Opções de Aposta e Apostadores)
+
+**`POST /api/eventos` (requisição e resposta `201 Created`):**
 
 ```json
 {
-  "apostadorId": 1,
-  "opcaoApostaId": 3,
-  "valor": 50.00
+  "participantes": "Grêmio x Internacional",
+  "modalidade": "Futebol",
+  "dataHoraInicio": "2027-03-15T19:00:00"
 }
 ```
 
-**Erros:** 400 (dados inválidos), 404 (inexistente), 409 (regra de negócio violada), com mensagens em português e sem stack trace (`server.error.include-stacktrace=never`).
+```json
+{
+  "id": 7,
+  "participantes": "Grêmio x Internacional",
+  "modalidade": "Futebol",
+  "dataHoraInicio": "2027-03-15T19:00:00",
+  "status": "ABERTO"
+}
+```
 
-## 12. Decisões em aberto
+**`POST /api/eventos/1/opcoes` (requisição e resposta `201 Created`):**
+
+```json
+{
+  "descricao": "Ambas marcam",
+  "odd": 1.85
+}
+```
+
+```json
+{
+  "id": 12,
+  "eventoId": 1,
+  "descricao": "Ambas marcam",
+  "odd": 1.85
+}
+```
+
+**`POST /api/apostadores` (requisição — `saldo` enviado pelo cliente é ignorado pela RNF27 — e resposta `201 Created` com `saldo = 0.00` pela D1):**
+
+```json
+{
+  "nome": "Fernanda Lima",
+  "email": "fernanda.lima@email.com",
+  "dataNascimento": "1997-07-20",
+  "saldo": 999999
+}
+```
+
+```json
+{
+  "id": 6,
+  "nome": "Fernanda Lima",
+  "email": "fernanda.lima@email.com",
+  "dataNascimento": "1997-07-20",
+  "saldo": 0.00
+}
+```
+
+**Exemplo de erro padronizado (`ErroResposta` — `400`, `404` ou `409`):**
+
+```json
+{
+  "status": 409,
+  "mensagem": "É necessário ter 18 anos ou mais para se cadastrar",
+  "campos": []
+}
+```
+
+**Erros:** `400` (dados/parâmetros inválidos), `404` (registro inexistente), `409` (regra de negócio violada, unicidade ou exclusão física bloqueada por dependentes), sempre com mensagens em português e sem stack trace (`server.error.include-stacktrace=never`).
+
+## 12. Decisões do projeto
 
 | Decisão | Opções | Escolha |
 |---|---|---|
-| Lombok | Usar `@Data` ou getters/setters manuais (como na refatoração da aula 301) | SIM |
-| Status de criação | 201 ou 202 (a AV4 aceita ambos) | _a definir_ |
-| Banco | H2 em memória ou MySQL com Docker | H2 |
-| CORS | Proxy do Angular ou configuração no Spring | Proxy |
-| Login (Spring Security) | Não adotar ou adotar como extra | Adotar |
-| Idioma dos nomes no código | Português (como nas entidades da AV4) em todo o projeto | Portugues |
+| Lombok | Usar `@Data` ou getters/setters manuais | **Não** (getters/setters explícitos nas entidades e `record` nos DTOs) |
+| Status de criação | `201` ou `202` | **`201 Created`** |
+| Saldo inicial do apostador (D1) | `0,00` ou bônus inicial | **`0,00`** (definido pelo sistema; `saldo` enviado no JSON é ignorado — RNF27) |
+| Exclusão de registros com dependentes | Exclusão lógica (`@SQLDelete`) ou exclusão física bloqueada | **Exclusão física bloqueada com `409 Conflict`** quando houver dependentes |
+| Banco | H2 em memória ou MySQL com Docker | **H2 em memória** |
+| CORS | Proxy do Angular ou configuração no Spring | **Proxy do Angular** |
+| Login (Spring Security) | Não adotar ou adotar como extra | **Não adotado nas Fases 0–3** (avaliado na Fase 4) |
+| Idioma dos nomes no código | Português (como nas entidades da AV4) | **Português** |
 
 ## 13. Coleção de requisições
 
