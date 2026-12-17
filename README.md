@@ -45,7 +45,7 @@ A **base conceitual** do projeto é o material da aula *301 – Instalando e Con
 | Ferramentas | VS Code + extensões (Angular Extension Pack, Oracle Java, Java + Spring Extension Pack, Spring Boot Extension Pack) | sim | — |
 | Testes de API | Thunder Client (extensão do VS Code) | sim | _a definir_ |
 | Controle de versão | Git | — | _a definir_ |
-| Opcionais | Spring Security (login/sessão), Docker + MySQL | sim | _se adotados_ |
+| Opcionais | Spring Security (login/sessão), Docker + MySQL | sim | **Spring Security adotado (Fase 4)** |
 
 ## 4. Funcionalidades
 
@@ -106,11 +106,11 @@ A **base conceitual** do projeto é o material da aula *301 – Instalando e Con
 | `Category` / `Status` (enums) | `StatusEvento`, `StatusAposta`, `TipoTransacao` |
 | Status Ativo/Inativo (soft delete) | Apostador inativado |
 | `CoursePageDTO` | `EventoPageDTO`, `ApostadorPageDTO` |
-| `AppUser` + login com sessão | Opcional (não exigido pela AV4) |
+| `AppUser` + login com sessão | **Adotado na Fase 4** (`AppUser`, `Role`, sessão HTTP + CSRF) |
 
 ## 7. Modelo de dados
 
-**Entidades:** `Apostador`, `Evento`, `OpcaoAposta`, `Aposta`, `Transacao`
+**Entidades:** `Apostador`, `AppUser`, `Evento`, `OpcaoAposta`, `Aposta`, `Transacao`
 
 **Relacionamentos:**
 
@@ -138,7 +138,7 @@ backend/
     │   │   └── mapper/               # conversão entidade <-> DTO
     │   ├── enums/                    # enums + converters/ + validation/ (@ValueOfEnum)
     │   ├── exception/                # exceções de domínio + @RestControllerAdvice
-    │   └── security/                 # opcional (Spring Security)
+    │   └── security/                 # Spring Security (SecurityConfig, AppUserPrincipal, AppUserDetailsService, AutorizacaoService)
     └── resources/application.properties
 
 frontend/
@@ -198,6 +198,16 @@ A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` /
 - **Eventos (6 registros):** 3 eventos `ABERTO` futuros (`Bahia x Vitória`, `Flamengo x Palmeiras`, `Lakers x Celtics`), 1 evento `ABERTO` já iniciado (`FURIA x MIBR`), 1 evento `ENCERRADO` (`Djokovic x Alcaraz`) e 1 evento `CANCELADO` (`Verstappen x Hamilton`).
 - **Opções de Aposta (11 registros):** 3 opções no evento 1 (`Vitória Bahia` 2.10, `Empate` 3.25, `Vitória Vitória` 3.40), 2 no evento 2, 2 no evento 3, 2 no evento 4 e 2 no evento 5 (`ENCERRADO`, permitindo testar bloqueio `409` em `PUT/DELETE /api/opcoes/{id}`).
 - **Apostadores (5 registros):** 5 apostadores maiores de idade — incluindo `Lucas Pereira`, que completa 18 anos na data atual (`LocalDate.now().minusYears(18)`) — todos inicializados com `saldo = 0.00` (decisão D1).
+- **Usuários de acesso (`AppUser`, Fase 4):** 1 administrador (`admin` / `admin123`, papel `ADMIN`) e 5 apostadores de teste vinculados aos apostadores iniciais (`maria.silva@email.com` até `lucas.pereira@email.com`, senha `aposta123`, papel `USER`), todos persistidos com hash **BCrypt**.
+
+| Usuário (`username`) | Senha | Papel | `apostadorId` |
+|---|---|---|---|
+| `admin` | `admin123` | `ADMIN` | `null` |
+| `maria.silva@email.com` | `aposta123` | `USER` | `1` |
+| `joao.santos@email.com` | `aposta123` | `USER` | `2` |
+| `ana.oliveira@email.com` | `aposta123` | `USER` | `3` |
+| `carlos.souza@email.com` | `aposta123` | `USER` | `4` |
+| `lucas.pereira@email.com` | `aposta123` | `USER` | `5` |
 
 | Cenário | Dado | Regra demonstrada |
 |---|---|---|
@@ -210,6 +220,24 @@ A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` /
 | Apostador com saldo baixo | Todos iniciam com `saldo = 0.00` (depósitos entram na Fase 5) | RN02 (preparo para Fases 5–6) |
 
 ## 11. Endpoints
+
+### Fase 4 — Autenticação e Segurança (implementado)
+
+A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSIONID`, tempo limite de **30 minutos**), senhas com hash **BCrypt** e proteção **CSRF para SPA** (`CookieCsrfTokenRepository.withHttpOnlyFalse()` + `CsrfTokenRequestAttributeHandler`), usando o cookie `XSRF-TOKEN` e o header `X-XSRF-TOKEN` em requisições mutáveis (`POST`, `PUT`, `DELETE`).
+
+- **Rotas públicas:** `/api/auth/csrf`, `/api/auth/login`, `/api/auth/me`, `/api/auth/logout` e `/h2-console/**` (quando habilitado).
+- **Demais rotas `/api/**`:** exigem sessão autenticada (retornam HTTP `401` em JSON sem redirecionamento para tela de login).
+- **Controle de acesso por papel (`@PreAuthorize`):**
+  - `GET /api/eventos`, `GET /api/eventos/{id}`, `GET /api/eventos/{eventoId}/opcoes`: qualquer usuário autenticado (`ADMIN` ou `USER`).
+  - `POST/PUT/DELETE` em `/api/eventos` e `/api/opcoes`, além de `GET /api/apostadores`, `POST /api/apostadores` e `DELETE /api/apostadores/{id}`: apenas `ADMIN` (`403` para `USER`).
+  - `GET /api/apostadores/{id}` e `PUT /api/apostadores/{id}`: `ADMIN` ou o próprio apostador autenticado (`403` ao acessar outro apostador).
+
+| Recurso | Método | Endpoint | Descrição | Status de sucesso |
+|---|---|---|---|---|
+| **Auth** | `GET` | `/api/auth/csrf` | Emite o cookie `XSRF-TOKEN` e retorna o token/header CSRF | `200` |
+| **Auth** | `POST` | `/api/auth/login` | Autentica via `application/x-www-form-urlencoded` (`username`, `password`) | `200` (`401` se inválido) |
+| **Auth** | `GET` | `/api/auth/me` | Retorna o estado da sessão atual (`autenticado`, `username`, `role`, `apostadorId`) | `200` |
+| **Auth** | `POST` | `/api/auth/logout` | Encerra a sessão (`JSESSIONID`) e rotaciona o CSRF | `204` |
 
 ### Fases 1–3 (implementados)
 
@@ -259,7 +287,39 @@ A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` /
 }
 ```
 
-### Exemplos de JSON (Eventos, Opções de Aposta e Apostadores)
+### Exemplos de JSON (Autenticação, Eventos, Opções de Aposta e Apostadores)
+
+**`GET /api/auth/csrf` (`200 OK`):**
+
+```json
+{
+  "token": "b6d0d5f1-...",
+  "headerName": "X-XSRF-TOKEN",
+  "parameterName": "_csrf"
+}
+```
+
+**`POST /api/auth/login` (`application/x-www-form-urlencoded`: `username=maria.silva@email.com&password=aposta123` + header `X-XSRF-TOKEN`) — resposta `200 OK`:**
+
+```json
+{
+  "autenticado": true,
+  "username": "maria.silva@email.com",
+  "role": "USER",
+  "apostadorId": 1
+}
+```
+
+**`GET /api/auth/me` sem sessão (`200 OK`):**
+
+```json
+{
+  "autenticado": false,
+  "username": null,
+  "role": null,
+  "apostadorId": null
+}
+```
 
 **`POST /api/eventos` (requisição e resposta `201 Created`):**
 
@@ -330,7 +390,7 @@ A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` /
 }
 ```
 
-**Erros:** `400` (dados/parâmetros inválidos), `404` (registro inexistente), `409` (regra de negócio violada, unicidade ou exclusão física bloqueada por dependentes), sempre com mensagens em português e sem stack trace (`server.error.include-stacktrace=never`).
+**Erros:** `400` (dados/parâmetros inválidos), `401` (autenticação necessária ou credenciais inválidas), `403` (acesso negado por papel ou recurso de outro apostador), `404` (registro inexistente), `409` (regra de negócio violada, unicidade ou exclusão física bloqueada por dependentes), sempre com mensagens em português e sem stack trace (`server.error.include-stacktrace=never`).
 
 ## 12. Decisões do projeto
 
@@ -342,7 +402,7 @@ A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` /
 | Exclusão de registros com dependentes | Exclusão lógica (`@SQLDelete`) ou exclusão física bloqueada | **Exclusão física bloqueada com `409 Conflict`** quando houver dependentes |
 | Banco | H2 em memória ou MySQL com Docker | **H2 em memória** |
 | CORS | Proxy do Angular ou configuração no Spring | **Proxy do Angular** |
-| Login (Spring Security) | Não adotar ou adotar como extra | **Não adotado nas Fases 0–3** (avaliado na Fase 4) |
+| Login (Spring Security) | Não adotar ou adotar como extra | **Adotado na Fase 4 (decisão D2 = sim)**: `formLogin` em `/api/auth/login`, BCrypt, sessão de 30 min, 401 JSON sem redirecionamento e CSRF SPA |
 | Idioma dos nomes no código | Português (como nas entidades da AV4) | **Português** |
 
 ## 13. Coleção de requisições

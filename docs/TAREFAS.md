@@ -228,12 +228,12 @@ A aula é a base, mas alguns trechos dos slides precisam de correção antes de 
 ## 🚀 6. Extras opcionais (fora do barema)
 
 ### 6.1 Login com Spring Security (📘 301)
-> Não é exigido pela AV4. Sessão + CSRF exigem token e cookie nas chamadas do Thunder Client, o que complica a verificação da API pelo avaliador. Só adotar se o resto estiver concluído.
-- [ ] Entidade `AppUser`, `AppUserRepository` e `AppUserDetailsService`
-- [ ] `SecurityConfig` (formLogin, logout, CSRF SPA, sessão, `PasswordEncoder`)
-- [ ] `AuthController` (`/api/auth/csrf`, `/api/auth/me`)
+> Adotado na Fase 4 (decisão D2 = sim). Sessão (`JSESSIONID`) + CSRF (`XSRF-TOKEN` / `X-XSRF-TOKEN`) configurados na coleção do Thunder Client.
+- [✅] Entidade `AppUser`, `AppUserRepository` e `AppUserDetailsService`
+- [✅] `SecurityConfig` (formLogin, logout, CSRF SPA, sessão, `PasswordEncoder`)
+- [✅] `AuthController` (`/api/auth/csrf`, `/api/auth/me`)
 - [ ] Frontend: tela de login, `AuthService` (signals), `authGuard` e `authInterceptor` (401)
-- [ ] Liberar `/h2-console` só em desenvolvimento
+- [✅] Liberar `/h2-console` só em desenvolvimento
 
 ### 6.2 Docker e MySQL (📘 301)
 - [ ] `compose.yaml` com MySQL e `spring-boot-docker-compose`
