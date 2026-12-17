@@ -17,7 +17,8 @@ public class ApostadorMapper {
                 apostador.getNome(),
                 apostador.getEmail(),
                 apostador.getDataNascimento(),
-                apostador.getSaldo()
+                apostador.getSaldo(),
+                apostador.getLimiteDiario()
         );
     }
 

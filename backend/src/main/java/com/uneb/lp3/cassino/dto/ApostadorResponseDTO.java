@@ -8,5 +8,6 @@ public record ApostadorResponseDTO(
         String nome,
         String email,
         LocalDate dataNascimento,
-        BigDecimal saldo) {
+        BigDecimal saldo,
+        BigDecimal limiteDiario) {
 }
