@@ -2,6 +2,7 @@ package com.uneb.lp3.cassino.security;
 
 import com.uneb.lp3.cassino.dto.AuthUserResponseDTO;
 import com.uneb.lp3.cassino.exception.ErroResposta;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -40,6 +41,9 @@ public class SecurityConfig {
             ObjectMapper objectMapper,
             @Value("${spring.h2.console.enabled:false}") boolean h2ConsoleEnabled) throws Exception {
         CookieCsrfTokenRepository csrfRepo = CookieCsrfTokenRepository.withHttpOnlyFalse();
+        csrfRepo.setCookieName("XSRF-TOKEN");
+        csrfRepo.setHeaderName("X-XSRF-TOKEN");
+        csrfRepo.setParameterName("_csrf");
         CsrfTokenRequestAttributeHandler requestHandler = new CsrfTokenRequestAttributeHandler();
 
         http
@@ -74,7 +78,7 @@ public class SecurityConfig {
                         .successHandler((request, response, authentication) -> {
                             CsrfToken csrfToken = (CsrfToken) request.getAttribute(CsrfToken.class.getName());
                             if (csrfToken != null) {
-                                csrfToken.getToken();
+                                adicionarCookieCsrf(response, csrfToken.getToken());
                             }
                             if (authentication.getPrincipal() instanceof AppUserPrincipal principal) {
                                 AuthUserResponseDTO body = new AuthUserResponseDTO(
@@ -110,7 +114,7 @@ public class SecurityConfig {
                         .logoutSuccessHandler((request, response, authentication) -> {
                             CsrfToken csrfToken = (CsrfToken) request.getAttribute(CsrfToken.class.getName());
                             if (csrfToken != null) {
-                                csrfToken.getToken();
+                                adicionarCookieCsrf(response, csrfToken.getToken());
                             }
                             response.setStatus(HttpStatus.NO_CONTENT.value());
                         }))
@@ -144,5 +148,12 @@ public class SecurityConfig {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
         response.getWriter().write(objectMapper.writeValueAsString(body));
+    }
+
+    private void adicionarCookieCsrf(HttpServletResponse response, String token) {
+        Cookie cookie = new Cookie("XSRF-TOKEN", token);
+        cookie.setHttpOnly(false);
+        cookie.setPath("/");
+        response.addCookie(cookie);
     }
 }

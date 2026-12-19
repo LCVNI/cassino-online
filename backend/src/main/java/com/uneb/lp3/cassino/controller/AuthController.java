@@ -5,6 +5,8 @@ import com.uneb.lp3.cassino.dto.CsrfResponseDTO;
 import com.uneb.lp3.cassino.enums.Role;
 import com.uneb.lp3.cassino.repository.AppUserRepository;
 import com.uneb.lp3.cassino.security.AppUserPrincipal;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -24,12 +26,21 @@ public class AuthController {
     }
 
     @GetMapping("/csrf")
-    public ResponseEntity<CsrfResponseDTO> csrf(CsrfToken csrfToken) {
+    public ResponseEntity<CsrfResponseDTO> csrf(CsrfToken csrfToken, HttpServletResponse response) {
+        String token = csrfToken.getToken();
+        adicionarCookieCsrf(response, token);
         return ResponseEntity.ok(new CsrfResponseDTO(
-                csrfToken.getToken(),
-                csrfToken.getHeaderName(),
-                csrfToken.getParameterName()
+                token,
+                "X-XSRF-TOKEN",
+                "_csrf"
         ));
+    }
+
+    private void adicionarCookieCsrf(HttpServletResponse response, String token) {
+        Cookie cookie = new Cookie("XSRF-TOKEN", token);
+        cookie.setHttpOnly(false);
+        cookie.setPath("/");
+        response.addCookie(cookie);
     }
 
     @GetMapping("/me")
