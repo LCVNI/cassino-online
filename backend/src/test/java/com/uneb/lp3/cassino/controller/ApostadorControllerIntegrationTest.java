@@ -9,6 +9,7 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
+import static org.hamcrest.Matchers.nullValue;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.when;
@@ -157,10 +158,12 @@ class ApostadorControllerIntegrationTest {
                 .andExpect(jsonPath("$.nome", is("Mariana Costa")))
                 .andExpect(jsonPath("$.email", is(email)))
                 .andExpect(jsonPath("$.dataNascimento", is("1996-07-14")))
+                .andExpect(jsonPath("$.limiteDiario", nullValue()))
                 .andReturn();
 
         ApostadorResponseDTO encontrado = lerResposta(result);
         assertThat(encontrado.saldo()).isEqualByComparingTo("0.00");
+        assertThat(encontrado.limiteDiario()).isNull();
     }
 
     @ParameterizedTest
@@ -192,6 +195,7 @@ class ApostadorControllerIntegrationTest {
                   "email": "%s",
                   "dataNascimento": "1995-08-22",
                   "saldo": 999999,
+                  "limiteDiario": 5000.00,
                   "versao": 5
                 }
                 """.formatted(email.toUpperCase());
@@ -214,10 +218,12 @@ class ApostadorControllerIntegrationTest {
 
         assertThat(criado.saldo()).isEqualByComparingTo("0.00");
         assertThat(criado.saldo().scale()).isEqualTo(2);
+        assertThat(criado.limiteDiario()).isNull();
         assertThat(body).contains("\"saldo\":0.00");
 
         Apostador persistido = apostadorRepository.findById(criado.id()).orElseThrow();
         assertThat(persistido.getSaldo()).isEqualByComparingTo("0.00");
+        assertThat(persistido.getLimiteDiario()).isNull();
     }
 
     @Test
@@ -327,11 +333,13 @@ class ApostadorControllerIntegrationTest {
     @Test
     void deveAtualizarApostadorPreservandoSaldoOriginalEIgnorandoSaldoEnviado() throws Exception {
         String emailOriginal = emailUnico("orig");
-        Apostador existente = apostadorRepository.save(new Apostador(
+        Apostador apostadorInicial = new Apostador(
                 "Nome Antigo",
                 emailOriginal,
                 LocalDate.of(1990, 1, 10),
-                new BigDecimal("50.00")));
+                new BigDecimal("50.00"));
+        apostadorInicial.setLimiteDiario(new BigDecimal("200.00"));
+        Apostador existente = apostadorRepository.save(apostadorInicial);
         idsCriados.add(existente.getId());
 
         String novoEmail = emailUnico("novo");
@@ -340,7 +348,8 @@ class ApostadorControllerIntegrationTest {
                   "nome": "  Nome Atualizado  ",
                   "email": "%s",
                   "dataNascimento": "1991-02-20",
-                  "saldo": 999999
+                  "saldo": 999999,
+                  "limiteDiario": 999999
                 }
                 """.formatted(novoEmail.toUpperCase());
 
@@ -357,9 +366,11 @@ class ApostadorControllerIntegrationTest {
 
         ApostadorResponseDTO atualizado = lerResposta(result);
         assertThat(atualizado.saldo()).isEqualByComparingTo("50.00");
+        assertThat(atualizado.limiteDiario()).isEqualByComparingTo("200.00");
 
         Apostador noBanco = apostadorRepository.findById(existente.getId()).orElseThrow();
         assertThat(noBanco.getSaldo()).isEqualByComparingTo("50.00");
+        assertThat(noBanco.getLimiteDiario()).isEqualByComparingTo("200.00");
         assertThat(noBanco.getNome()).isEqualTo("Nome Atualizado");
         assertThat(noBanco.getEmail()).isEqualTo(novoEmail);
     }

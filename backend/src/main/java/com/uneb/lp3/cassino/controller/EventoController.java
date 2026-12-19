@@ -1,10 +1,14 @@
 package com.uneb.lp3.cassino.controller;
 
+import com.uneb.lp3.cassino.dto.CancelamentoResumoResponseDTO;
+import com.uneb.lp3.cassino.dto.EncerramentoEventoRequestDTO;
 import com.uneb.lp3.cassino.dto.EventoRequestDTO;
 import com.uneb.lp3.cassino.dto.EventoResponseDTO;
+import com.uneb.lp3.cassino.dto.LiquidacaoResumoResponseDTO;
 import com.uneb.lp3.cassino.dto.PageDTO;
 import com.uneb.lp3.cassino.enums.StatusEvento;
 import com.uneb.lp3.cassino.service.EventoService;
+import com.uneb.lp3.cassino.service.LiquidacaoService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Positive;
@@ -29,9 +33,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class EventoController {
 
     private final EventoService eventoService;
+    private final LiquidacaoService liquidacaoService;
 
-    public EventoController(EventoService eventoService) {
+    public EventoController(EventoService eventoService, LiquidacaoService liquidacaoService) {
         this.eventoService = eventoService;
+        this.liquidacaoService = liquidacaoService;
     }
 
     @GetMapping
@@ -70,5 +76,19 @@ public class EventoController {
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         eventoService.excluir(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{id}/encerramento")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<LiquidacaoResumoResponseDTO> encerrar(
+            @PathVariable Long id,
+            @Valid @RequestBody EncerramentoEventoRequestDTO dto) {
+        return ResponseEntity.ok(liquidacaoService.encerrar(id, dto.opcaoVencedoraId()));
+    }
+
+    @PostMapping("/{id}/cancelamento")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<CancelamentoResumoResponseDTO> cancelar(@PathVariable Long id) {
+        return ResponseEntity.ok(liquidacaoService.cancelar(id));
     }
 }

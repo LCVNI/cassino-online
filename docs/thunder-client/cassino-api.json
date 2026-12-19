@@ -2,7 +2,7 @@
     "clientName": "Thunder Client",
     "collectionName": "Cassino API",
     "collectionId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
-    "dateExported": "2026-12-17T06:15:00.000Z",
+    "dateExported": "2026-12-17T23:05:00.000Z",
     "version": "1.2",
     "folders": [
         {
@@ -74,6 +74,27 @@
             "containerId": "",
             "created": "2026-12-17T06:15:00.000Z",
             "sortNum": 90000
+        },
+        {
+            "_id": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Fase 6 — Apostas Simples (UC06, UC15)",
+            "containerId": "",
+            "created": "2026-12-17T23:05:00.000Z",
+            "sortNum": 100000
+        },
+        {
+            "_id": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Fase 7 — Liquidação e Cancelamento (UC07, UC08)",
+            "containerId": "",
+            "created": "2026-12-17T23:05:00.000Z",
+            "sortNum": 110000
+        },
+        {
+            "_id": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Fase 8 — Histórico, Limite Diário, Ranking e Múltipla (UC11–UC14)",
+            "containerId": "",
+            "created": "2026-12-17T23:05:00.000Z",
+            "sortNum": 120000
         }
     ],
     "requests": [
@@ -802,6 +823,12 @@
                     "custom": "json.eventoId",
                     "action": "equal",
                     "value": "3"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{opcaoCriadaId}}"
                 }
             ]
         },
@@ -809,12 +836,12 @@
             "_id": "r0000000-0000-4000-8000-000000000305",
             "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
             "containerId": "f0000000-0000-4000-8000-000000000004",
-            "name": "Atualizar opção recém-criada (id 13)",
-            "url": "http://localhost:8080/api/opcoes/13",
+            "name": "Atualizar opção recém-criada ({{opcaoCriadaId}})",
+            "url": "http://localhost:8080/api/opcoes/{{opcaoCriadaId}}",
             "method": "PUT",
             "sortNum": 50000,
             "created": "2026-12-17T05:10:00.000Z",
-            "modified": "2026-12-17T05:10:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
             "headers": [
                 {
                     "name": "Content-Type",
@@ -850,8 +877,8 @@
             "_id": "r0000000-0000-4000-8000-000000000306",
             "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
             "containerId": "f0000000-0000-4000-8000-000000000004",
-            "name": "Excluir opção recém-criada (id 13)",
-            "url": "http://localhost:8080/api/opcoes/13",
+            "name": "Excluir opção recém-criada ({{opcaoCriadaId}})",
+            "url": "http://localhost:8080/api/opcoes/{{opcaoCriadaId}}",
             "method": "DELETE",
             "sortNum": 60000,
             "created": "2026-12-17T05:10:00.000Z",
@@ -1632,6 +1659,12 @@
                     "custom": "json.saldo",
                     "action": "equal",
                     "value": "0"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{apostadorCriadoId}}"
                 }
             ]
         },
@@ -1680,8 +1713,8 @@
             "_id": "r0000000-0000-4000-8000-000000000507",
             "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
             "containerId": "f0000000-0000-4000-8000-000000000006",
-            "name": "Excluir apostador recém-criado (id 7)",
-            "url": "http://localhost:8080/api/apostadores/7",
+            "name": "Excluir apostador recém-criado ({{apostadorCriadoId}})",
+            "url": "http://localhost:8080/api/apostadores/{{apostadorCriadoId}}",
             "method": "DELETE",
             "sortNum": 70000,
             "created": "2026-12-17T05:10:00.000Z",
@@ -3473,6 +3506,4131 @@
                     "custom": "json.status",
                     "action": "equal",
                     "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000901",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Obter CSRF antes do login Carlos Souza (Fase 6)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000902",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Login como carlos.souza@email.com (USER, saldo 590.00)",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "carlos.souza@email.com"
+                    },
+                    {
+                        "name": "password",
+                        "value": "aposta123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "USER"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.apostadorId",
+                    "action": "equal",
+                    "value": "4"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000903",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Atualizar CSRF pós-login Carlos Souza (Fase 6)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000904",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Registrar aposta simples válida (POST /api/apostas -> 201)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 1,\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.apostadorId",
+                    "action": "equal",
+                    "value": "4"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.opcaoId",
+                    "action": "equal",
+                    "value": "1"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.oddRegistrada",
+                    "action": "equal",
+                    "value": "2.1"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.retornoPotencial",
+                    "action": "equal",
+                    "value": "21"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "PENDENTE"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.multipla",
+                    "action": "equal",
+                    "value": "false"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000905",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Registrar aposta sem token CSRF (403)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 1,\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000906",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Registrar aposta com valor abaixo do mínimo (0.50 -> 400)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 1,\n  \"valor\": 0.5\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000907",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Registrar aposta com valor acima do máximo (1000.01 -> 400)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 70000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 1,\n  \"valor\": 1000.01\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000908",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Registrar aposta com mais de 2 casas decimais (1.001 -> 400)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 1,\n  \"valor\": 1.001\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000909",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Registrar aposta sem opcaoId (opcaoId null -> 400)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 90000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": null,\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000910",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Registrar aposta com opção inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 100000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 99999,\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000911",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Registrar aposta em evento ENCERRADO (opção 10 -> 409)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 110000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 10,\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000912",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Registrar aposta em evento CANCELADO (opção 12 -> 409)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 120000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 12,\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000913",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Registrar aposta em evento já iniciado (opção 8 -> 409)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 130000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 8,\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000914",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Obter CSRF antes do login Lucas Pereira (Fase 6)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 140000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000915",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Login como lucas.pereira@email.com (USER, saldo 0.50)",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 150000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "lucas.pereira@email.com"
+                    },
+                    {
+                        "name": "password",
+                        "value": "aposta123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "USER"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.apostadorId",
+                    "action": "equal",
+                    "value": "5"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000916",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Atualizar CSRF pós-login Lucas Pereira (Fase 6)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 160000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000917",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Registrar aposta com saldo insuficiente (Lucas 0.50 < 10.00 -> 409)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 170000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 1,\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000918",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Obter CSRF antes de reautenticar admin (Fase 6)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 180000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000919",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Login como admin para validar bloqueio 403 (Fase 6)",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 190000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "admin"
+                    },
+                    {
+                        "name": "password",
+                        "value": "admin123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "ADMIN"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000920",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Atualizar CSRF pós-login admin (Fase 6)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 200000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000000921",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000a",
+            "name": "Tentar registrar aposta autenticado como ADMIN (403)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 210000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 1,\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001001",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Encerrar evento 7 com opção de outro evento (409)",
+            "url": "http://localhost:8080/api/eventos/7/encerramento",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoVencedoraId\": 1\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001002",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Encerrar evento 8 com opção inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/eventos/8/encerramento",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoVencedoraId\": 99999\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001003",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Encerrar evento 7 com opção vencedora 14 (200)",
+            "url": "http://localhost:8080/api/eventos/7/encerramento",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoVencedoraId\": 14\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.eventoId",
+                    "action": "equal",
+                    "value": "7"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.statusEvento",
+                    "action": "equal",
+                    "value": "ENCERRADO"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.opcaoVencedoraId",
+                    "action": "equal",
+                    "value": "14"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001004",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Tentar dupla liquidação do evento 7 (409)",
+            "url": "http://localhost:8080/api/eventos/7/encerramento",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoVencedoraId\": 14\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001005",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Tentar encerrar evento 6 já CANCELADO (409)",
+            "url": "http://localhost:8080/api/eventos/6/encerramento",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoVencedoraId\": 12\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001006",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Encerrar evento com id inválido (abc -> 400)",
+            "url": "http://localhost:8080/api/eventos/abc/encerramento",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoVencedoraId\": 14\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001007",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Encerrar evento com opcaoVencedoraId null (400)",
+            "url": "http://localhost:8080/api/eventos/7/encerramento",
+            "method": "POST",
+            "sortNum": 70000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoVencedoraId\": null\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001008",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Encerrar evento inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/eventos/99999/encerramento",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoVencedoraId\": 14\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001009",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Cancelar evento 8 aberto (200)",
+            "url": "http://localhost:8080/api/eventos/8/cancelamento",
+            "method": "POST",
+            "sortNum": 90000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.eventoId",
+                    "action": "equal",
+                    "value": "8"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.statusEvento",
+                    "action": "equal",
+                    "value": "CANCELADO"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001010",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Tentar cancelar evento 7 já ENCERRADO (409)",
+            "url": "http://localhost:8080/api/eventos/7/cancelamento",
+            "method": "POST",
+            "sortNum": 100000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001011",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Tentar cancelar evento 8 já CANCELADO (409)",
+            "url": "http://localhost:8080/api/eventos/8/cancelamento",
+            "method": "POST",
+            "sortNum": 110000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001012",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Cancelar evento inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/eventos/99999/cancelamento",
+            "method": "POST",
+            "sortNum": 120000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001013",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Cancelar evento com id inválido (abc -> 400)",
+            "url": "http://localhost:8080/api/eventos/abc/cancelamento",
+            "method": "POST",
+            "sortNum": 130000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001014",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Obter CSRF antes do login USER (Fase 7)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 140000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001015",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Login como maria.silva@email.com (USER, Fase 7)",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 150000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "maria.silva@email.com"
+                    },
+                    {
+                        "name": "password",
+                        "value": "aposta123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "USER"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.apostadorId",
+                    "action": "equal",
+                    "value": "1"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001016",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Atualizar CSRF pós-login USER (Fase 7)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 160000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001017",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Tentar encerrar evento como USER (403)",
+            "url": "http://localhost:8080/api/eventos/3/encerramento",
+            "method": "POST",
+            "sortNum": 170000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoVencedoraId\": 6\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001018",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Tentar cancelar evento como USER (403)",
+            "url": "http://localhost:8080/api/eventos/3/cancelamento",
+            "method": "POST",
+            "sortNum": 180000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001019",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Obter CSRF antes de reautenticar admin (Fase 7)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 190000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001020",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Reautenticar como admin (Fase 7)",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 200000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "admin"
+                    },
+                    {
+                        "name": "password",
+                        "value": "admin123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "ADMIN"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001021",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000b",
+            "name": "Atualizar CSRF da sessão admin (Fase 7)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 210000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001101",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Obter CSRF antes do login João Santos (UC11)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001102",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Login como joao.santos@email.com (USER)",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "joao.santos@email.com"
+                    },
+                    {
+                        "name": "password",
+                        "value": "aposta123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "USER"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.apostadorId",
+                    "action": "equal",
+                    "value": "2"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001103",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Atualizar CSRF pós-login João Santos (UC11)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001104",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Consultar histórico paginado de apostas (GET /api/apostas -> 200)",
+            "url": "http://localhost:8080/api/apostas?page=0&size=10",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "page",
+                    "value": "0",
+                    "isPath": false
+                },
+                {
+                    "name": "size",
+                    "value": "10",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.totalElements",
+                    "action": ">=",
+                    "value": "4"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].apostadorId",
+                    "action": "equal",
+                    "value": "2"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001105",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Filtrar histórico por status=PENDENTE (200)",
+            "url": "http://localhost:8080/api/apostas?status=PENDENTE",
+            "method": "GET",
+            "sortNum": 50000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "status",
+                    "value": "PENDENTE",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.totalElements",
+                    "action": ">=",
+                    "value": "2"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].status",
+                    "action": "equal",
+                    "value": "PENDENTE"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001106",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Filtrar histórico por status=GANHA (200)",
+            "url": "http://localhost:8080/api/apostas?status=GANHA",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "status",
+                    "value": "GANHA",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.totalElements",
+                    "action": ">=",
+                    "value": "1"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].status",
+                    "action": "equal",
+                    "value": "GANHA"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001107",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Consultar histórico com status inválido (INVALIDO -> 400)",
+            "url": "http://localhost:8080/api/apostas?status=INVALIDO",
+            "method": "GET",
+            "sortNum": 70000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "status",
+                    "value": "INVALIDO",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001108",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Consultar histórico com página negativa (page=-1 -> 400)",
+            "url": "http://localhost:8080/api/apostas?page=-1",
+            "method": "GET",
+            "sortNum": 80000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "page",
+                    "value": "-1",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001109",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Obter CSRF antes do login Carlos Souza (UC12)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 90000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001110",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Login como carlos.souza@email.com (USER)",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 100000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "carlos.souza@email.com"
+                    },
+                    {
+                        "name": "password",
+                        "value": "aposta123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "USER"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.apostadorId",
+                    "action": "equal",
+                    "value": "4"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001111",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Atualizar CSRF pós-login Carlos Souza (UC12)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 110000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001112",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Definir limite diário de R$ 50,00 para Carlos (PUT -> 200)",
+            "url": "http://localhost:8080/api/apostadores/4/limite-diario",
+            "method": "PUT",
+            "sortNum": 120000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": 50.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.id",
+                    "action": "equal",
+                    "value": "4"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.limiteDiario",
+                    "action": "equal",
+                    "value": "50"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001113",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Tentar apostar R$ 60,00 excedendo limite diário (409)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 130000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoId\": 1,\n  \"valor\": 60.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001114",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Remover limite diário enviando valor null (PUT -> 200)",
+            "url": "http://localhost:8080/api/apostadores/4/limite-diario",
+            "method": "PUT",
+            "sortNum": 140000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": null\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.id",
+                    "action": "equal",
+                    "value": "4"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001115",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Definir limite diário com valor 0 (400)",
+            "url": "http://localhost:8080/api/apostadores/4/limite-diario",
+            "method": "PUT",
+            "sortNum": 150000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": 0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001116",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Definir limite diário com valor negativo -10 (400)",
+            "url": "http://localhost:8080/api/apostadores/4/limite-diario",
+            "method": "PUT",
+            "sortNum": 160000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": -10\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001117",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Definir limite diário com id inválido (abc -> 400)",
+            "url": "http://localhost:8080/api/apostadores/abc/limite-diario",
+            "method": "PUT",
+            "sortNum": 170000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": 100.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001118",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Tentar definir limite diário de outro apostador como USER (/2 -> 403)",
+            "url": "http://localhost:8080/api/apostadores/2/limite-diario",
+            "method": "PUT",
+            "sortNum": 180000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": 100.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001119",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Consultar ranking padrão do mês corrente (GET /api/ranking -> 200)",
+            "url": "http://localhost:8080/api/ranking",
+            "method": "GET",
+            "sortNum": 190000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.totalElements",
+                    "action": ">=",
+                    "value": "3"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].posicao",
+                    "action": "equal",
+                    "value": "1"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].apostadorId",
+                    "action": "equal",
+                    "value": "4"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].lucro",
+                    "action": "equal",
+                    "value": "90"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001120",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Consultar ranking com período explícito e paginação (200)",
+            "url": "http://localhost:8080/api/ranking?inicio=2020-01-01&fim=2030-12-31&page=0&size=5",
+            "method": "GET",
+            "sortNum": 200000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "inicio",
+                    "value": "2020-01-01",
+                    "isPath": false
+                },
+                {
+                    "name": "fim",
+                    "value": "2030-12-31",
+                    "isPath": false
+                },
+                {
+                    "name": "page",
+                    "value": "0",
+                    "isPath": false
+                },
+                {
+                    "name": "size",
+                    "value": "5",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.totalElements",
+                    "action": ">=",
+                    "value": "3"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001121",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Consultar ranking com período invertido (inicio > fim -> 400)",
+            "url": "http://localhost:8080/api/ranking?inicio=2026-12-31&fim=2026-01-01",
+            "method": "GET",
+            "sortNum": 210000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "inicio",
+                    "value": "2026-12-31",
+                    "isPath": false
+                },
+                {
+                    "name": "fim",
+                    "value": "2026-01-01",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001122",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Consultar ranking com página negativa (page=-1 -> 400)",
+            "url": "http://localhost:8080/api/ranking?page=-1",
+            "method": "GET",
+            "sortNum": 220000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "page",
+                    "value": "-1",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001123",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Obter CSRF antes do login admin (UC13)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 230000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001124",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Login como admin para criar eventos dedicados e validar 404",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 240000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "admin"
+                    },
+                    {
+                        "name": "password",
+                        "value": "admin123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "ADMIN"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001125",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Atualizar CSRF pós-login admin (UC13)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 250000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001126",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Definir limite diário de apostador inexistente como ADMIN (99999 -> 404)",
+            "url": "http://localhost:8080/api/apostadores/99999/limite-diario",
+            "method": "PUT",
+            "sortNum": 260000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"valor\": 100.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001127",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Criar Evento A dedicado para aposta múltipla (201)",
+            "url": "http://localhost:8080/api/eventos",
+            "method": "POST",
+            "sortNum": 270000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"participantes\": \"Milan x Inter\",\n  \"modalidade\": \"Futebol\",\n  \"dataHoraInicio\": \"2027-08-01T20:00:00\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{eventoMultiAId}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001128",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Criar Opção A1 no Evento A (odd 2.00 -> 201)",
+            "url": "http://localhost:8080/api/eventos/{{eventoMultiAId}}/opcoes",
+            "method": "POST",
+            "sortNum": 280000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Vitória Milan\",\n  \"odd\": 2.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{opcaoMultiA1Id}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001129",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Criar Opção A2 no Evento A (odd 3.00 -> 201)",
+            "url": "http://localhost:8080/api/eventos/{{eventoMultiAId}}/opcoes",
+            "method": "POST",
+            "sortNum": 290000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Vitória Inter\",\n  \"odd\": 3.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{opcaoMultiA2Id}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001130",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Criar Evento B dedicado para aposta múltipla (201)",
+            "url": "http://localhost:8080/api/eventos",
+            "method": "POST",
+            "sortNum": 300000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"participantes\": \"Arsenal x Chelsea\",\n  \"modalidade\": \"Futebol\",\n  \"dataHoraInicio\": \"2027-08-02T20:00:00\"\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{eventoMultiBId}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001131",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Criar Opção B1 no Evento B (odd 2.50 -> 201)",
+            "url": "http://localhost:8080/api/eventos/{{eventoMultiBId}}/opcoes",
+            "method": "POST",
+            "sortNum": 310000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"descricao\": \"Vitória Arsenal\",\n  \"odd\": 2.5\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{opcaoMultiB1Id}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001132",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Obter CSRF antes do login Carlos Souza (UC13)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 320000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001133",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Login como carlos.souza@email.com para apostas múltiplas",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 330000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "carlos.souza@email.com"
+                    },
+                    {
+                        "name": "password",
+                        "value": "aposta123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "USER"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.apostadorId",
+                    "action": "equal",
+                    "value": "4"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001134",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Atualizar CSRF pós-login Carlos Souza (UC13)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 340000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001135",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Registrar aposta múltipla 1 (A1 + B1, odd 5.00 -> 201)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 350000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoIds\": [\n    {{opcaoMultiA1Id}},\n    {{opcaoMultiB1Id}}\n  ],\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.multipla",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.oddRegistrada",
+                    "action": "equal",
+                    "value": "5"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.retornoPotencial",
+                    "action": "equal",
+                    "value": "50"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "PENDENTE"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.selecoes[0].status",
+                    "action": "equal",
+                    "value": "PENDENTE"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.selecoes[1].status",
+                    "action": "equal",
+                    "value": "PENDENTE"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{apostaMulti1Id}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001136",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Registrar aposta múltipla 2 (opt 1 + A1 + B1, odd 10.50 -> 201)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 360000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoIds\": [\n    1,\n    {{opcaoMultiA1Id}},\n    {{opcaoMultiB1Id}}\n  ],\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.multipla",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.oddRegistrada",
+                    "action": "equal",
+                    "value": "10.5"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.retornoPotencial",
+                    "action": "equal",
+                    "value": "105"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "PENDENTE"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001137",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Registrar aposta múltipla com apenas 1 seleção (400)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 370000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoIds\": [\n    {{opcaoMultiA1Id}}\n  ],\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001138",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Registrar aposta múltipla com 2 seleções do mesmo evento (409)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 380000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoIds\": [\n    {{opcaoMultiA1Id}},\n    {{opcaoMultiA2Id}}\n  ],\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001139",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Registrar aposta múltipla com evento encerrado (409)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 390000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoIds\": [\n    {{opcaoMultiA1Id}},\n    10\n  ],\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001140",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Registrar aposta múltipla com opção inexistente (99999 -> 404)",
+            "url": "http://localhost:8080/api/apostas",
+            "method": "POST",
+            "sortNum": 400000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"opcaoIds\": [\n    {{opcaoMultiA1Id}},\n    99999\n  ],\n  \"valor\": 10.0\n}",
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.status",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001141",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Obter CSRF antes do login admin para cancelar Evento A",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 410000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001142",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Login como admin para cancelar Evento A",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 420000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "admin"
+                    },
+                    {
+                        "name": "password",
+                        "value": "admin123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "ADMIN"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001143",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Atualizar CSRF pós-login admin (cancelar Evento A)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 430000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001144",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Cancelar Evento A (recalcula odds das múltiplas -> 200)",
+            "url": "http://localhost:8080/api/eventos/{{eventoMultiAId}}/cancelamento",
+            "method": "POST",
+            "sortNum": 440000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.statusEvento",
+                    "action": "equal",
+                    "value": "CANCELADO"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.anuladas",
+                    "action": "equal",
+                    "value": "0"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001145",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Obter CSRF antes do login Carlos para conferir recálculo",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 450000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001146",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Login como carlos.souza@email.com para conferir recálculo",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 460000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "carlos.souza@email.com"
+                    },
+                    {
+                        "name": "password",
+                        "value": "aposta123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "USER"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.apostadorId",
+                    "action": "equal",
+                    "value": "4"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001147",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Atualizar CSRF pós-login Carlos (conferir recálculo)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 470000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001148",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Conferir múltiplas PENDENTE com oddRegistrada recalculada (GET /api/apostas -> 200)",
+            "url": "http://localhost:8080/api/apostas?status=PENDENTE&page=0&size=5",
+            "method": "GET",
+            "sortNum": 480000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "status",
+                    "value": "PENDENTE",
+                    "isPath": false
+                },
+                {
+                    "name": "page",
+                    "value": "0",
+                    "isPath": false
+                },
+                {
+                    "name": "size",
+                    "value": "5",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].multipla",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].status",
+                    "action": "equal",
+                    "value": "PENDENTE"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].oddRegistrada",
+                    "action": "equal",
+                    "value": "5.25"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[1].status",
+                    "action": "equal",
+                    "value": "PENDENTE"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[1].oddRegistrada",
+                    "action": "equal",
+                    "value": "2.5"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001149",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Obter CSRF antes do login admin para cancelar Evento B",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 490000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001150",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Login como admin para cancelar Evento B",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 500000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "admin"
+                    },
+                    {
+                        "name": "password",
+                        "value": "admin123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "ADMIN"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001151",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Atualizar CSRF pós-login admin (cancelar Evento B)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 510000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001152",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Cancelar Evento B (anula múltipla 1 com ESTORNO -> 200)",
+            "url": "http://localhost:8080/api/eventos/{{eventoMultiBId}}/cancelamento",
+            "method": "POST",
+            "sortNum": 520000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.statusEvento",
+                    "action": "equal",
+                    "value": "CANCELADO"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.anuladas",
+                    "action": "equal",
+                    "value": "1"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.totalEstornado",
+                    "action": "equal",
+                    "value": "10"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001153",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Obter CSRF antes do login Carlos para conferir ANULADA e ESTORNO",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 530000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001154",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Login como carlos.souza@email.com para conferir ANULADA e ESTORNO",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 540000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "carlos.souza@email.com"
+                    },
+                    {
+                        "name": "password",
+                        "value": "aposta123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "USER"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.apostadorId",
+                    "action": "equal",
+                    "value": "4"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001155",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Atualizar CSRF pós-login Carlos (conferir ANULADA)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 550000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001156",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Conferir aposta múltipla 1 com status ANULADA (200)",
+            "url": "http://localhost:8080/api/apostas?status=ANULADA&page=0&size=5",
+            "method": "GET",
+            "sortNum": 560000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "status",
+                    "value": "ANULADA",
+                    "isPath": false
+                },
+                {
+                    "name": "page",
+                    "value": "0",
+                    "isPath": false
+                },
+                {
+                    "name": "size",
+                    "value": "5",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.totalElements",
+                    "action": ">=",
+                    "value": "1"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].multipla",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].status",
+                    "action": "equal",
+                    "value": "ANULADA"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001157",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Conferir transação ESTORNO na carteira de Carlos (200)",
+            "url": "http://localhost:8080/api/apostadores/4/transacoes?tipo=ESTORNO",
+            "method": "GET",
+            "sortNum": 570000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "tipo",
+                    "value": "ESTORNO",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.totalElements",
+                    "action": ">=",
+                    "value": "1"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].tipo",
+                    "action": "equal",
+                    "value": "ESTORNO"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.content[0].valor",
+                    "action": "equal",
+                    "value": "10"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001158",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Obter CSRF antes da reautenticação admin final",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 580000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001159",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Reautenticar como admin ao final (Fase 8)",
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "sortNum": 590000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/x-www-form-urlencoded"
+                },
+                {
+                    "name": "X-XSRF-TOKEN",
+                    "value": "{{csrfToken}}"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "formencoded",
+                "raw": "",
+                "form": [
+                    {
+                        "name": "username",
+                        "value": "admin"
+                    },
+                    {
+                        "name": "password",
+                        "value": "admin123"
+                    }
+                ]
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autenticado",
+                    "action": "equal",
+                    "value": "true"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "ADMIN"
+                }
+            ]
+        },
+        {
+            "_id": "r0000000-0000-4000-8000-000000001160",
+            "colId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "containerId": "f0000000-0000-4000-8000-00000000000c",
+            "name": "Atualizar CSRF da sessão admin final (Fase 8)",
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "sortNum": 600000,
+            "created": "2026-12-17T23:05:00.000Z",
+            "modified": "2026-12-17T23:05:00.000Z",
+            "headers": [],
+            "params": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{csrfToken}}"
                 }
             ]
         }

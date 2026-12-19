@@ -34,12 +34,18 @@ public class Apostador {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal saldo = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
 
+    @Column(name = "limite_diario", precision = 12, scale = 2)
+    private BigDecimal limiteDiario;
+
     @Version
     @Column(nullable = false)
     private Long versao;
 
     @OneToMany(mappedBy = "apostador")
     private List<Transacao> transacoes = new ArrayList<>();
+
+    @OneToMany(mappedBy = "apostador")
+    private List<Aposta> apostas = new ArrayList<>();
 
     public Apostador() {
     }
@@ -93,6 +99,14 @@ public class Apostador {
         this.saldo = saldo;
     }
 
+    public BigDecimal getLimiteDiario() {
+        return limiteDiario;
+    }
+
+    public void setLimiteDiario(BigDecimal limiteDiario) {
+        this.limiteDiario = limiteDiario;
+    }
+
     public Long getVersao() {
         return versao;
     }
@@ -107,5 +121,13 @@ public class Apostador {
 
     public void setTransacoes(List<Transacao> transacoes) {
         this.transacoes = transacoes;
+    }
+
+    public List<Aposta> getApostas() {
+        return apostas;
+    }
+
+    public void setApostas(List<Aposta> apostas) {
+        this.apostas = apostas;
     }
 }

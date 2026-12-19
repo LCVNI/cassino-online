@@ -1,0 +1,60 @@
+{
+  "id": "e0000000-0000-4000-8000-000000000001",
+  "name": "Local",
+  "values": [
+    {
+      "key": "csrfToken",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "opcaoCriadaId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "apostadorCriadoId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "eventoMultiAId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "opcaoMultiA1Id",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "opcaoMultiA2Id",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "eventoMultiBId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "opcaoMultiB1Id",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "apostaMulti1Id",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    }
+  ]
+}

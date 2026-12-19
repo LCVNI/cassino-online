@@ -24,22 +24,35 @@ public class AutorizacaoService {
      */
     @Transactional(readOnly = true)
     public boolean isProprioApostador(Long apostadorId, Authentication authentication) {
-        if (apostadorId == null
-                || authentication == null
-                || !authentication.isAuthenticated()
-                || authentication instanceof AnonymousAuthenticationToken) {
+        if (apostadorId == null) {
             return false;
         }
+        return apostadorId.equals(obterApostadorIdAutenticado(authentication));
+    }
 
-        Long idAutenticado = null;
+    /**
+     * Obtém o identificador do apostador vinculado ao usuário autenticado na sessão atual (UC06).
+     *
+     * @param authentication contexto de autenticação atual
+     * @return identificador do apostador vinculado, ou {@code null} se não autenticado ou sem vínculo
+     */
+    @Transactional(readOnly = true)
+    public Long obterApostadorIdAutenticado(Authentication authentication) {
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || authentication instanceof AnonymousAuthenticationToken) {
+            return null;
+        }
+
         if (authentication.getPrincipal() instanceof AppUserPrincipal principal) {
-            idAutenticado = principal.getApostadorId();
-        } else if (authentication.getName() != null) {
-            idAutenticado = appUserRepository.buscarPorUsernameComApostador(authentication.getName().trim())
+            return principal.getApostadorId();
+        }
+        if (authentication.getName() != null) {
+            return appUserRepository.buscarPorUsernameComApostador(authentication.getName().trim())
                     .map(user -> user.getApostador() != null ? user.getApostador().getId() : null)
                     .orElse(null);
         }
 
-        return apostadorId.equals(idAutenticado);
+        return null;
     }
 }

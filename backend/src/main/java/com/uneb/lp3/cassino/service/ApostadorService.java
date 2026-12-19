@@ -2,13 +2,17 @@ package com.uneb.lp3.cassino.service;
 
 import com.uneb.lp3.cassino.dto.ApostadorRequestDTO;
 import com.uneb.lp3.cassino.dto.ApostadorResponseDTO;
+import com.uneb.lp3.cassino.dto.LimiteDiarioRequestDTO;
 import com.uneb.lp3.cassino.dto.PageDTO;
 import com.uneb.lp3.cassino.dto.mapper.ApostadorMapper;
+import com.uneb.lp3.cassino.exception.DadoInvalidoException;
 import com.uneb.lp3.cassino.exception.RegistroNaoEncontradoException;
 import com.uneb.lp3.cassino.exception.RegraNegocioException;
 import com.uneb.lp3.cassino.model.Apostador;
 import com.uneb.lp3.cassino.repository.ApostadorRepository;
 import com.uneb.lp3.cassino.repository.AppUserRepository;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.Period;
@@ -24,6 +28,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ApostadorService {
+
+    private static final BigDecimal MAX_LIMITE_DIARIO = new BigDecimal("9999999999.99");
 
     private final ApostadorRepository apostadorRepository;
     private final ApostadorMapper apostadorMapper;
@@ -160,6 +166,45 @@ public class ApostadorService {
         }
 
         apostadorMapper.atualizarEntidade(apostador, dto);
+        Apostador atualizado = apostadorRepository.save(apostador);
+        return apostadorMapper.toDTO(atualizado);
+    }
+
+    /**
+     * Define ou remove o limite diário de apostas de um apostador (UC12).
+     * RF08: quando {@code valor} é informado, limita a soma apostada no dia;
+     * fluxo alternativo A1: quando {@code valor} é {@code null}, remove o limite ativo.
+     *
+     * @param id identificador do apostador
+     * @param dto dados do limite diário (ou {@code valor == null} para remover)
+     * @return DTO atualizado do apostador com o novo {@code limiteDiario}
+     * @throws DadoInvalidoException se o corpo for nulo ou o valor violar precisão/positividade
+     * @throws RegistroNaoEncontradoException se não existir apostador com o id informado
+     */
+    @Transactional
+    public ApostadorResponseDTO definirLimiteDiario(Long id, LimiteDiarioRequestDTO dto) {
+        if (dto == null) {
+            throw new DadoInvalidoException("Os dados do limite diário são obrigatórios");
+        }
+
+        BigDecimal limiteNormalizado = null;
+        if (dto.valor() != null) {
+            if (dto.valor().stripTrailingZeros().scale() > 2) {
+                throw new DadoInvalidoException("O limite diário deve ter no máximo 2 casas decimais");
+            }
+            if (dto.valor().compareTo(BigDecimal.ZERO) <= 0) {
+                throw new DadoInvalidoException("O limite diário deve ser maior que zero");
+            }
+            if (dto.valor().compareTo(MAX_LIMITE_DIARIO) > 0) {
+                throw new DadoInvalidoException("O limite diário excede o valor máximo permitido");
+            }
+            limiteNormalizado = dto.valor().setScale(2, RoundingMode.HALF_UP);
+        }
+
+        Apostador apostador = apostadorRepository.findById(id)
+                .orElseThrow(() -> new RegistroNaoEncontradoException(id));
+
+        apostador.setLimiteDiario(limiteNormalizado);
         Apostador atualizado = apostadorRepository.save(apostador);
         return apostadorMapper.toDTO(atualizado);
     }

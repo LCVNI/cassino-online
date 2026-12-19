@@ -11,9 +11,11 @@ import static org.mockito.Mockito.when;
 
 import com.uneb.lp3.cassino.dto.ApostadorRequestDTO;
 import com.uneb.lp3.cassino.dto.ApostadorResponseDTO;
+import com.uneb.lp3.cassino.dto.LimiteDiarioRequestDTO;
 import com.uneb.lp3.cassino.dto.PageDTO;
 import com.uneb.lp3.cassino.dto.mapper.ApostadorMapper;
 import com.uneb.lp3.cassino.enums.Role;
+import com.uneb.lp3.cassino.exception.DadoInvalidoException;
 import com.uneb.lp3.cassino.exception.RegistroNaoEncontradoException;
 import com.uneb.lp3.cassino.exception.RegraNegocioException;
 import com.uneb.lp3.cassino.model.Apostador;
@@ -237,6 +239,76 @@ class ApostadorServiceTest {
         assertThat(resposta.email()).isEqualTo("novo@cassino.com");
         assertThat(resposta.dataNascimento()).isEqualTo(novaData);
         assertThat(resposta.saldo()).isEqualByComparingTo("250.75");
+        assertThat(resposta.limiteDiario()).isNull();
+    }
+
+    @Test
+    void deveDefinirLimiteDiarioNormalizandoDuasCasasDecimais() {
+        Apostador existente = criarApostadorEntidade(
+                40L, "Renata Lima", "renata@cassino.com", LocalDate.of(1995, 2, 10), new BigDecimal("100.00"), 1L);
+        when(apostadorRepository.findById(40L)).thenReturn(Optional.of(existente));
+        when(apostadorRepository.save(any(Apostador.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        ApostadorResponseDTO resposta = apostadorService.definirLimiteDiario(
+                40L, new LimiteDiarioRequestDTO(new BigDecimal("350")));
+
+        verify(apostadorRepository).save(existente);
+        assertThat(existente.getLimiteDiario()).isEqualByComparingTo("350.00");
+        assertThat(existente.getLimiteDiario().scale()).isEqualTo(2);
+        assertThat(resposta.limiteDiario()).isEqualByComparingTo("350.00");
+        assertThat(resposta.limiteDiario().scale()).isEqualTo(2);
+    }
+
+    @Test
+    void deveRemoverLimiteDiarioQuandoValorForNulo() {
+        Apostador existente = criarApostadorEntidade(
+                41L, "Renata Lima", "renata@cassino.com", LocalDate.of(1995, 2, 10), new BigDecimal("100.00"), 1L);
+        existente.setLimiteDiario(new BigDecimal("200.00"));
+        when(apostadorRepository.findById(41L)).thenReturn(Optional.of(existente));
+        when(apostadorRepository.save(any(Apostador.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        ApostadorResponseDTO resposta = apostadorService.definirLimiteDiario(41L, new LimiteDiarioRequestDTO(null));
+
+        verify(apostadorRepository).save(existente);
+        assertThat(existente.getLimiteDiario()).isNull();
+        assertThat(resposta.limiteDiario()).isNull();
+    }
+
+    @Test
+    void deveLancarRegistroNaoEncontradoAoDefinirLimiteDeApostadorInexistente() {
+        when(apostadorRepository.findById(404L)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> apostadorService.definirLimiteDiario(
+                404L, new LimiteDiarioRequestDTO(new BigDecimal("100.00"))))
+                .isInstanceOf(RegistroNaoEncontradoException.class)
+                .hasMessage("Registro não encontrado com o id: 404");
+
+        verify(apostadorRepository, never()).save(any(Apostador.class));
+    }
+
+    @Test
+    void deveLancarDadoInvalidoAoDefinirLimiteDiarioInvalido() {
+        assertThatThrownBy(() -> apostadorService.definirLimiteDiario(40L, null))
+                .isInstanceOf(DadoInvalidoException.class)
+                .hasMessage("Os dados do limite diário são obrigatórios");
+
+        assertThatThrownBy(() -> apostadorService.definirLimiteDiario(
+                40L, new LimiteDiarioRequestDTO(new BigDecimal("0.00"))))
+                .isInstanceOf(DadoInvalidoException.class)
+                .hasMessage("O limite diário deve ser maior que zero");
+
+        assertThatThrownBy(() -> apostadorService.definirLimiteDiario(
+                40L, new LimiteDiarioRequestDTO(new BigDecimal("-50.00"))))
+                .isInstanceOf(DadoInvalidoException.class)
+                .hasMessage("O limite diário deve ser maior que zero");
+
+        assertThatThrownBy(() -> apostadorService.definirLimiteDiario(
+                40L, new LimiteDiarioRequestDTO(new BigDecimal("10.123"))))
+                .isInstanceOf(DadoInvalidoException.class)
+                .hasMessage("O limite diário deve ter no máximo 2 casas decimais");
+
+        verify(apostadorRepository, never()).findById(anyLong());
+        verify(apostadorRepository, never()).save(any(Apostador.class));
     }
 
     @Test
