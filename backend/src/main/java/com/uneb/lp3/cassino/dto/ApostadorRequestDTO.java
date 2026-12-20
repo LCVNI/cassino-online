@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
@@ -20,6 +20,6 @@ public record ApostadorRequestDTO(
         String email,
 
         @NotNull(message = "A data de nascimento é obrigatória")
-        @PastOrPresent(message = "A data de nascimento não pode ser futura")
+        @Past(message = "A data de nascimento deve estar no passado")
         LocalDate dataNascimento) {
 }

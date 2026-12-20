@@ -6,6 +6,9 @@ import { AuthService } from '../auth/auth.service';
 import { CassinoService } from '../cassino.service';
 import { BilheteService } from '../shared/bilhete.service';
 import { ConfirmDialogService } from '../shared/confirm-dialog.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
   extrairErroMensagem,
   formatCountdown,
@@ -16,7 +19,7 @@ import { ToastService } from '../shared/toast.service';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, DatePipe, DecimalPipe, ReactiveFormsModule],
+  imports: [CommonModule, DatePipe, DecimalPipe, ReactiveFormsModule, MatProgressSpinnerModule, MatPaginatorModule],
   templateUrl: './eventos.component.html',
   styleUrl: './eventos.component.scss',
 })
@@ -28,16 +31,19 @@ export class EventosComponent implements OnInit {
   private readonly confirm = inject(ConfirmDialogService);
   private readonly fb = inject(FormBuilder);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly route = inject(ActivatedRoute);
+  protected readonly router = inject(Router);
 
   eventos: Evento[] = [];
   opcoesPorEvento = new Map<number, Opcao[]>();
   carregandoOpcoesIds = new Set<number>();
+  opcoesErroIds = new Set<number>();
 
   status = '';
   modalidade = '';
   busca = '';
   page = 0;
-  readonly pageSize = 12;
+  pageSize = 12;
   totalElements = 0;
   totalPages = 0;
 
@@ -65,8 +71,8 @@ export class EventosComponent implements OnInit {
   ];
 
   readonly eventoForm = this.fb.nonNullable.group({
-    participantes: ['', [Validators.required, Validators.maxLength(150)]],
-    modalidade: ['Futebol', [Validators.required, Validators.maxLength(60)]],
+    participantes: ['', [Validators.required, Validators.maxLength(200)]],
+    modalidade: ['Futebol', [Validators.required, Validators.maxLength(50)]],
     dataHoraInicio: ['', Validators.required],
   });
 
@@ -81,6 +87,14 @@ export class EventosComponent implements OnInit {
 
   ngOnInit(): void {
     this.carregar();
+    this.route.data.subscribe((data) => {
+      const evento = data['evento'] as Evento | null;
+      if (evento) {
+        this.abrirEditarEvento(evento);
+      } else if (this.route.snapshot.url.some((segment) => segment.path === 'new')) {
+        this.abrirNovoEvento();
+      }
+    });
   }
 
   get eventosFiltrados(): Evento[] {
@@ -146,6 +160,12 @@ export class EventosComponent implements OnInit {
     this.carregar();
   }
 
+  onPageChange(event: PageEvent): void {
+    this.page = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.carregar();
+  }
+
   carregar(): void {
     this.carregando = true;
     this.erro = '';
@@ -168,6 +188,7 @@ export class EventosComponent implements OnInit {
 
   carregarOpcoesEvento(eventoId: number): void {
     this.carregandoOpcoesIds.add(eventoId);
+    this.opcoesErroIds.delete(eventoId);
     this.cassino.listarOpcoes(eventoId).subscribe({
       next: (opcoes) => {
         this.opcoesPorEvento.set(eventoId, opcoes);
@@ -176,6 +197,8 @@ export class EventosComponent implements OnInit {
       },
       error: () => {
         this.carregandoOpcoesIds.delete(eventoId);
+        this.opcoesErroIds.add(eventoId);
+        this.toast.error('Erro ao carregar opções', 'Tente atualizar o evento.');
         this.cdr.markForCheck();
       },
     });
@@ -269,6 +292,13 @@ export class EventosComponent implements OnInit {
     this.modalEventoAberto = true;
   }
 
+  fecharModalEvento(): void {
+    this.modalEventoAberto = false;
+    if (this.route.snapshot.url.some((segment) => segment.path === 'new' || segment.path === 'edit')) {
+      void this.router.navigate(['/eventos']);
+    }
+  }
+
   salvarEvento(): void {
     if (this.eventoForm.invalid) return;
     const payload = this.eventoForm.getRawValue();
@@ -281,6 +311,9 @@ export class EventosComponent implements OnInit {
         this.modalEventoAberto = false;
         this.toast.success(this.eventoEditando ? 'Evento atualizado!' : 'Evento criado!');
         this.carregar();
+        if (this.route.snapshot.url.length) {
+          void this.router.navigate(['/eventos']);
+        }
         this.cdr.markForCheck();
       },
       error: (error) => {

@@ -1,4 +1,7 @@
-import { Routes } from '@angular/router';
+import { ActivatedRouteSnapshot, Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { of } from 'rxjs';
+import { CassinoService } from './cassino.service';
 import { authGuard } from './auth/auth.guard';
 
 export const routes: Routes = [
@@ -9,8 +12,31 @@ export const routes: Routes = [
   },
   {
     path: 'eventos',
+    pathMatch: 'full',
     canActivate: [authGuard],
     loadComponent: () => import('./eventos/eventos.component').then((m) => m.EventosComponent),
+    resolve: {
+      evento: () => of(null),
+    },
+  },
+  {
+    path: 'eventos/new',
+    canActivate: [authGuard],
+    loadComponent: () => import('./eventos/eventos.component').then((m) => m.EventosComponent),
+    resolve: {
+      evento: () => of(null),
+    },
+  },
+  {
+    path: 'eventos/edit/:id',
+    canActivate: [authGuard],
+    loadComponent: () => import('./eventos/eventos.component').then((m) => m.EventosComponent),
+    resolve: {
+      evento: (route: ActivatedRouteSnapshot) => {
+        const id = Number(route.paramMap.get('id'));
+        return id > 0 ? inject(CassinoService).buscarEvento(id) : of(null);
+      },
+    },
   },
   {
     path: 'apostas',
