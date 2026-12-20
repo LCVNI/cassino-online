@@ -323,6 +323,117 @@ class SecurityIntegrationTest {
         }
     }
 
+    @Test
+    void deveRegistrarNovoApostadorPublicamenteEPermitirLogin() throws Exception {
+        CsrfState csrf = obterCsrf(null);
+        String email = "novo." + UUID.randomUUID() + "@cassino.com";
+        String body = """
+                {
+                  "nome": "Novo Apostador",
+                  "email": "%s",
+                  "dataNascimento": "1999-03-15",
+                  "password": "senha123"
+                }
+                """.formatted(email);
+
+        MvcResult result = mockMvc.perform(post("/api/auth/registro")
+                        .cookie(csrf.cookie())
+                        .header(csrf.headerName(), csrf.token())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.autenticado", is(false)))
+                .andExpect(jsonPath("$.username", is(email)))
+                .andExpect(jsonPath("$.role", is("USER")))
+                .andExpect(jsonPath("$.apostadorId", not(nullValue())))
+                .andReturn();
+
+        AuthUserResponseDTO registrado = objectMapper.readValue(
+                result.getResponse().getContentAsString(), AuthUserResponseDTO.class);
+        apostadoresTemporarios.add(registrado.apostadorId());
+
+        Apostador apostadorSalvo = apostadorRepository.findById(registrado.apostadorId()).orElseThrow();
+        assertThat(apostadorSalvo.getSaldo()).isEqualByComparingTo("0.00");
+
+        SessaoAutenticada sessao = autenticar(email, "senha123");
+        assertThat(sessao.usuario().autenticado()).isTrue();
+        assertThat(sessao.usuario().role()).isEqualTo(Role.USER);
+        assertThat(sessao.usuario().apostadorId()).isEqualTo(registrado.apostadorId());
+    }
+
+    @Test
+    void deveRejeitarRegistroPublicoDeMenorDeIdadeOuEmailDuplicado() throws Exception {
+        CsrfState csrf = obterCsrf(null);
+        String menorJson = """
+                {
+                  "nome": "Menor Teste",
+                  "email": "menor.%s@cassino.com",
+                  "dataNascimento": "%s",
+                  "password": "senha123"
+                }
+                """.formatted(UUID.randomUUID(), LocalDate.now().minusYears(17));
+
+        mockMvc.perform(post("/api/auth/registro")
+                        .cookie(csrf.cookie())
+                        .header(csrf.headerName(), csrf.token())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(menorJson))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.mensagem", is("É necessário ter 18 anos ou mais para se cadastrar")));
+
+        String duplicadoJson = """
+                {
+                  "nome": "Maria Duplicada",
+                  "email": "maria.silva@email.com",
+                  "dataNascimento": "1998-05-14",
+                  "password": "senha123"
+                }
+                """;
+
+        mockMvc.perform(post("/api/auth/registro")
+                        .cookie(csrf.cookie())
+                        .header(csrf.headerName(), csrf.token())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(duplicadoJson))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.mensagem", is("E-mail já cadastrado")));
+    }
+
+    @Test
+    void deveExigirCsrfEValidarCamposNoRegistroPublico() throws Exception {
+        String bodyValido = """
+                {
+                  "nome": "Sem Csrf",
+                  "email": "sem.csrf@cassino.com",
+                  "dataNascimento": "1998-05-14",
+                  "password": "senha123"
+                }
+                """;
+
+        mockMvc.perform(post("/api/auth/registro")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(bodyValido))
+                .andExpect(status().isForbidden());
+
+        CsrfState csrf = obterCsrf(null);
+        String bodyInvalido = """
+                {
+                  "nome": "",
+                  "email": "invalido",
+                  "dataNascimento": null,
+                  "password": "123"
+                }
+                """;
+
+        mockMvc.perform(post("/api/auth/registro")
+                        .cookie(csrf.cookie())
+                        .header(csrf.headerName(), csrf.token())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(bodyInvalido))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.campos", not(empty())));
+    }
+
     private MockHttpServletRequestBuilder comAutenticacaoECsrf(
             MockHttpServletRequestBuilder builder,
             SessaoAutenticada sessao) {

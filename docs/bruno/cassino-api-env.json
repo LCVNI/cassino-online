@@ -55,6 +55,12 @@
       "value": "",
       "type": "default",
       "enabled": true
+    },
+    {
+      "key": "registroEmail",
+      "value": "",
+      "type": "default",
+      "enabled": true
     }
   ]
 }
