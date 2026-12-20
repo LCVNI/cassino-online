@@ -2714,6 +2714,320 @@
           }
         }
       ]
+    },
+    {
+      "type": "folder",
+      "name": "Fase 9 — Cadastro Público (Auth)",
+      "uid": "e3c988ce39464f76809b6",
+      "seq": 8,
+      "items": [
+        {
+          "type": "http-request",
+          "name": "Obter token CSRF (Cadastro Público)",
+          "seq": 1,
+          "uid": "d3823b5caa2b4b2e8ea05",
+          "request": {
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "const jsonData = res.getBody();\ntest(\"Status code is 200\", function () {\n    expect(res.getStatus()).to.equal(200);\n});\nbru.setEnvVar(\"csrfToken\", jsonData.token);",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Registrar novo usuário com sucesso (201)",
+          "seq": 2,
+          "uid": "de411380f5b645ae9e56a",
+          "request": {
+            "url": "http://localhost:8080/api/auth/registro",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              },
+              {
+                "name": "X-XSRF-TOKEN",
+                "value": "{{csrfToken}}",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"Novo Apostador Bruno\",\n  \"email\": \"{{registroEmail}}\",\n  \"dataNascimento\": \"1999-03-15\",\n  \"password\": \"senha123\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {
+              "req": "bru.setEnvVar(\"registroEmail\", `cadastro.${Date.now()}@cassino.com`);"
+            },
+            "vars": {},
+            "assertions": [],
+            "tests": "const jsonData = res.getBody();\nconst emailEsperado = bru.getEnvVar(\"registroEmail\");\ntest(\"Status code is 201\", function () {\n    expect(res.getStatus()).to.equal(201);\n});\ntest(\"json.autenticado equal false\", function () {\n    expect(jsonData.autenticado).to.eql(false);\n});\ntest(\"json.username equal registroEmail\", function () {\n    expect(jsonData.username).to.eql(emailEsperado);\n});\ntest(\"json.role equal USER\", function () {\n    expect(jsonData.role).to.eql(\"USER\");\n});\ntest(\"json.apostadorId is present\", function () {\n    expect(jsonData.apostadorId).to.be.a(\"number\");\n});",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Login com usuário recém-cadastrado (200)",
+          "seq": 3,
+          "uid": "af4de5a22f04417ab0446",
+          "request": {
+            "url": "http://localhost:8080/api/auth/login",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "enabled": true
+              },
+              {
+                "name": "X-XSRF-TOKEN",
+                "value": "{{csrfToken}}",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "formUrlEncoded",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": [
+                {
+                  "name": "username",
+                  "value": "{{registroEmail}}",
+                  "enabled": true
+                },
+                {
+                  "name": "password",
+                  "value": "senha123",
+                  "enabled": true
+                }
+              ]
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "const jsonData = res.getBody();\nconst emailEsperado = bru.getEnvVar(\"registroEmail\");\ntest(\"Status code is 200\", function () {\n    expect(res.getStatus()).to.equal(200);\n});\ntest(\"json.autenticado equal true\", function () {\n    expect(jsonData.autenticado).to.eql(true);\n});\ntest(\"json.username equal registroEmail\", function () {\n    expect(jsonData.username).to.eql(emailEsperado);\n});\ntest(\"json.role equal USER\", function () {\n    expect(jsonData.role).to.eql(\"USER\");\n});",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Atualizar token CSRF pós-login (Cadastro Público)",
+          "seq": 4,
+          "uid": "19d74cdc10ce41e488b5b",
+          "request": {
+            "url": "http://localhost:8080/api/auth/csrf",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "const jsonData = res.getBody();\ntest(\"Status code is 200\", function () {\n    expect(res.getStatus()).to.equal(200);\n});\nbru.setEnvVar(\"csrfToken\", jsonData.token);",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Erro - Registrar sem CSRF (403)",
+          "seq": 5,
+          "uid": "37951a99d54e450baab7b",
+          "request": {
+            "url": "http://localhost:8080/api/auth/registro",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"Sem Csrf\",\n  \"email\": \"sem.csrf@cassino.com\",\n  \"dataNascimento\": \"1998-05-14\",\n  \"password\": \"senha123\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "const jsonData = res.getBody();\ntest(\"Status code is 403\", function () {\n    expect(res.getStatus()).to.equal(403);\n});\ntest(\"json.status equal 403\", function () {\n    expect(jsonData.status).to.eql(403);\n});",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Erro - Registrar menor de 18 anos (409)",
+          "seq": 6,
+          "uid": "cc589b5b71a74d93aff50",
+          "request": {
+            "url": "http://localhost:8080/api/auth/registro",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              },
+              {
+                "name": "X-XSRF-TOKEN",
+                "value": "{{csrfToken}}",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"Menor Teste\",\n  \"email\": \"menor.teste@cassino.com\",\n  \"dataNascimento\": \"2012-01-01\",\n  \"password\": \"senha123\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "const jsonData = res.getBody();\ntest(\"Status code is 409\", function () {\n    expect(res.getStatus()).to.equal(409);\n});\ntest(\"json.status equal 409\", function () {\n    expect(jsonData.status).to.eql(409);\n});\ntest(\"json.mensagem valida maioridade\", function () {\n    expect(jsonData.mensagem).to.include(\"18 anos\");\n});",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Erro - Registrar com e-mail já cadastrado (409)",
+          "seq": 7,
+          "uid": "61e4f401917c423385a6f",
+          "request": {
+            "url": "http://localhost:8080/api/auth/registro",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              },
+              {
+                "name": "X-XSRF-TOKEN",
+                "value": "{{csrfToken}}",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"Maria Duplicada\",\n  \"email\": \"maria.silva@email.com\",\n  \"dataNascimento\": \"1998-05-14\",\n  \"password\": \"senha123\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "const jsonData = res.getBody();\ntest(\"Status code is 409\", function () {\n    expect(res.getStatus()).to.equal(409);\n});\ntest(\"json.status equal 409\", function () {\n    expect(jsonData.status).to.eql(409);\n});\ntest(\"json.mensagem indica e-mail duplicado\", function () {\n    expect(jsonData.mensagem).to.eql(\"E-mail já cadastrado\");\n});",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Erro - Registrar com campos inválidos (400)",
+          "seq": 8,
+          "uid": "756259a3fbe44a2d950cd",
+          "request": {
+            "url": "http://localhost:8080/api/auth/registro",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              },
+              {
+                "name": "X-XSRF-TOKEN",
+                "value": "{{csrfToken}}",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"nome\": \"\",\n  \"email\": \"email-invalido\",\n  \"dataNascimento\": null,\n  \"password\": \"123\"\n}",
+              "text": null,
+              "xml": null,
+              "sparql": null,
+              "multipartForm": [],
+              "formUrlEncoded": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "const jsonData = res.getBody();\ntest(\"Status code is 400\", function () {\n    expect(res.getStatus()).to.equal(400);\n});\ntest(\"json.status equal 400\", function () {\n    expect(jsonData.status).to.eql(400);\n});\ntest(\"json.campos is not empty\", function () {\n    expect(jsonData.campos).to.be.an(\"array\").that.is.not.empty;\n});",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        }
+      ]
     }
   ],
   "environments": [],
