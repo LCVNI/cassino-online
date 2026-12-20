@@ -52,7 +52,13 @@ public class DadosIniciais {
                         new Evento("Djokovic x Alcaraz", "Tênis", agora.minusDays(1), StatusEvento.ENCERRADO),
                         new Evento("Verstappen x Hamilton", "Automobilismo", agora.plusDays(1), StatusEvento.CANCELADO),
                         new Evento("Brasil x Argentina", "Futebol", agora.plusDays(4), StatusEvento.ABERTO),
-                        new Evento("Real Madrid x Barcelona", "Futebol", agora.plusDays(6), StatusEvento.ABERTO)
+                        new Evento("Real Madrid x Barcelona", "Futebol", agora.plusDays(6), StatusEvento.ABERTO),
+                        new Evento("Pereira x Ankalaev", "MMA", agora.plusDays(1).plusHours(5), StatusEvento.ABERTO),
+                        new Evento("Brasil x Itália", "Vôlei", agora.plusHours(6), StatusEvento.ABERTO),
+                        new Evento("Warriors x Nuggets", "Basquete", agora.plusDays(2).plusHours(3), StatusEvento.ABERTO),
+                        new Evento("Team Liquid x NAVI", "Esports", agora.plusHours(10), StatusEvento.ABERTO),
+                        new Evento("Sinner x Alcaraz", "Tênis", agora.plusDays(3).plusHours(4), StatusEvento.ABERTO),
+                        new Evento("Norris x Leclerc", "Automobilismo", agora.plusDays(5).plusHours(2), StatusEvento.ABERTO)
                 ));
             }
 
@@ -87,6 +93,32 @@ public class DadosIniciais {
                             new OpcaoAposta(realBarcelona, "Vitória Real Madrid", new BigDecimal("2.15")),
                             new OpcaoAposta(realBarcelona, "Vitória Barcelona", new BigDecimal("2.90"))
                     ));
+
+                    if (eventos.size() >= 14) {
+                        Evento pereiraAnkalaev = eventos.get(8);
+                        Evento brasilItalia = eventos.get(9);
+                        Evento warriorsNuggets = eventos.get(10);
+                        Evento liquidNavi = eventos.get(11);
+                        Evento sinnerAlcaraz = eventos.get(12);
+                        Evento norrisLeclerc = eventos.get(13);
+
+                        opcaoApostaRepository.saveAll(List.of(
+                                new OpcaoAposta(pereiraAnkalaev, "Alex Pereira (KO/TKO)", new BigDecimal("2.35")),
+                                new OpcaoAposta(pereiraAnkalaev, "Magomed Ankalaev", new BigDecimal("1.80")),
+                                new OpcaoAposta(pereiraAnkalaev, "Luta vai à decisão", new BigDecimal("3.10")),
+                                new OpcaoAposta(brasilItalia, "Vitória Brasil", new BigDecimal("1.88")),
+                                new OpcaoAposta(brasilItalia, "Vitória Itália", new BigDecimal("2.02")),
+                                new OpcaoAposta(warriorsNuggets, "Vitória Warriors", new BigDecimal("2.45")),
+                                new OpcaoAposta(warriorsNuggets, "Vitória Nuggets", new BigDecimal("1.65")),
+                                new OpcaoAposta(liquidNavi, "Vitória Team Liquid", new BigDecimal("2.15")),
+                                new OpcaoAposta(liquidNavi, "Vitória NAVI", new BigDecimal("1.75")),
+                                new OpcaoAposta(sinnerAlcaraz, "Vitória Sinner", new BigDecimal("1.92")),
+                                new OpcaoAposta(sinnerAlcaraz, "Vitória Alcaraz", new BigDecimal("1.98")),
+                                new OpcaoAposta(norrisLeclerc, "Vitória Norris", new BigDecimal("2.30")),
+                                new OpcaoAposta(norrisLeclerc, "Vitória Leclerc", new BigDecimal("2.60")),
+                                new OpcaoAposta(norrisLeclerc, "Outro vencedor", new BigDecimal("3.40"))
+                        ));
+                    }
                 }
             }
 

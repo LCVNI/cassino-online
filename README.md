@@ -11,6 +11,60 @@
 
 ---
 
+## 🚀 Como rodar o projeto
+
+### Pré-requisitos
+
+- **Java 25 (JDK 25)** instalado e configurado no `PATH` (`JAVA_HOME`)
+- **Node.js** e **npm** instalados (para o frontend Angular)
+
+> O Maven é opcional, pois o backend já inclui o Maven Wrapper (`mvnw` / `mvnw.cmd`). O banco de dados utilizado é o **H2 em memória**, populado automaticamente na inicialização (`DadosIniciais`).
+
+### 1. Backend (Spring Boot — porta `8080`)
+
+No diretório `backend/`:
+
+```bash
+# Windows (PowerShell ou CMD)
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+```bash
+# Linux / macOS
+cd backend
+./mvnw spring-boot:run
+```
+
+- API disponível em: `http://localhost:8080/api`
+- Console do H2: `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:cassinodb`, usuário: `sa`, senha: `12345678`)
+- Para rodar os testes do backend: `.\mvnw.cmd test` (ou `./mvnw test`)
+
+### 2. Frontend (Angular — porta `4200`)
+
+Em outro terminal, no diretório `frontend/`:
+
+```bash
+cd frontend
+npm install   # apenas na primeira execução
+npm start
+```
+
+- Aplicação disponível em: `http://localhost:4200`
+- O script `npm start` já sobe o `ng serve` com o proxy (`proxy.conf.js`) redirecionando `/api` para `http://localhost:8080`.
+
+### 3. Credenciais iniciais para login
+
+| Perfil | Usuário (`username`) | Senha |
+|---|---|---|
+| Administrador (`ADMIN`) | `admin` | `admin123` |
+| Apostador (`USER`) | `maria.silva@email.com` | `aposta123` |
+| Apostador (`USER`, saldo `590,00`) | `carlos.souza@email.com` | `aposta123` |
+
+> Coleções de requisições para testes manuais estão disponíveis em [`docs/thunder-client/`](docs/thunder-client/) (Thunder Client) e [`docs/bruno/`](docs/bruno/) (Bruno).
+
+---
+
 ## 1. Tema e objetivo
 
 Sistema web de apostas em eventos (esportivos ou similares) com carteira de créditos fictícios, desenvolvido em arquitetura **MVC**, com separação clara entre Model, Controller e View.

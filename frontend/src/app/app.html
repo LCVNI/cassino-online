@@ -1,19 +1,128 @@
 <header class="topbar">
-  <a class="brand" routerLink="/eventos" aria-label="Página inicial">
-    <span class="brand-mark">C</span>
-    <span>Cassino Online</span>
-  </a>
+  <div class="topbar-inner">
+    <a class="brand" routerLink="/eventos" aria-label="Página inicial">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="4"/>
+          <circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>ROYAL<span class="brand-accent">BET</span></strong>
+        <small>Cassino Online</small>
+      </span>
+    </a>
 
-  @if (auth.usuario()?.autenticado) {
-    <div class="account">
-      <span>{{ auth.usuario()?.username }}</span>
-      <button type="button" class="btn-secondary" (click)="logout()">Sair</button>
-    </div>
-  } @else {
-    <a class="btn-secondary" routerLink="/login">Entrar</a>
-  }
+    @if (auth.usuario()?.autenticado) {
+      <nav class="nav" aria-label="Navegação principal">
+        <a routerLink="/eventos" routerLinkActive="active">
+          <span aria-hidden="true">🏟️</span> Lobby
+        </a>
+        @if (auth.usuario()?.role === 'USER') {
+          <a routerLink="/apostas" routerLinkActive="active">
+            <span aria-hidden="true">🎟️</span> Minhas Apostas
+          </a>
+          <a routerLink="/carteira" routerLinkActive="active">
+            <span aria-hidden="true">💳</span> Carteira
+          </a>
+        }
+        <a routerLink="/ranking" routerLinkActive="active">
+          <span aria-hidden="true">🏆</span> Ranking
+        </a>
+        @if (auth.usuario()?.role === 'ADMIN') {
+          <a routerLink="/apostadores" routerLinkActive="active">
+            <span aria-hidden="true">👥</span> Apostadores
+          </a>
+        }
+      </nav>
+
+      <div class="account">
+        @if (auth.usuario()?.role === 'USER' && cassino.saldoAtual() !== null) {
+          <a routerLink="/carteira" class="saldo-pill" title="Abrir carteira e depositar créditos">
+            <span class="saldo-dot" aria-hidden="true"></span>
+            <span class="saldo-valor mono">R$ {{ cassino.saldoAtual()! | number:'1.2-2' }}</span>
+            <span class="saldo-plus" aria-hidden="true">+</span>
+          </a>
+        }
+
+        <div class="user-chip" [title]="auth.usuario()?.username || ''">
+          <span class="avatar" aria-hidden="true">{{ iniciaisUsuario() }}</span>
+          <div class="user-meta">
+            <span class="user-name">{{ cassino.nomeApostador() || auth.usuario()?.username }}</span>
+            <span class="user-role" [class.admin]="auth.usuario()?.role === 'ADMIN'">
+              {{ auth.usuario()?.role === 'ADMIN' ? 'ADMIN' : 'APOSTADOR' }}
+            </span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-ghost btn-sm" (click)="logout()">Sair</button>
+      </div>
+    } @else {
+      <a class="btn btn-primary btn-sm" routerLink="/login">Entrar</a>
+    }
+  </div>
 </header>
 
-<main>
+<main class="main-area">
   <router-outlet />
 </main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>🎲 <strong>RoyalBet · Cassino Online</strong></span>
+    <span>Sistema acadêmico com créditos fictícios. Não envolve dinheiro real. · UNEB LP3 AV4</span>
+  </div>
+</footer>
+
+<!-- Global Toast Stack -->
+@if (toast.toasts().length) {
+  <div class="toast-stack" role="status" aria-live="polite">
+    @for (item of toast.toasts(); track item.id) {
+      <div class="toast" [class]="item.type">
+        <span class="toast-icon" aria-hidden="true">
+          @if (item.type === 'success') { ✓ }
+          @else if (item.type === 'error') { ! }
+          @else if (item.type === 'warning') { ⚠ }
+          @else { i }
+        </span>
+        <div class="toast-body">
+          <strong>{{ item.title }}</strong>
+          @if (item.message) {
+            <p>{{ item.message }}</p>
+          }
+        </div>
+        <button type="button" class="toast-close" aria-label="Fechar aviso" (click)="toast.dismiss(item.id)">×</button>
+      </div>
+    }
+  </div>
+}
+
+<!-- Global Confirm Dialog -->
+@if (confirmDialog.pending(); as modal) {
+  <div class="modal-backdrop" (click)="confirmDialog.answer(false)">
+    <div class="modal-card" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ modal.title }}</h2>
+      </div>
+      <p style="margin: 0; color: var(--text-secondary); line-height: 1.55;">{{ modal.message }}</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" (click)="confirmDialog.answer(false)">
+          {{ modal.cancelLabel }}
+        </button>
+        <button
+          type="button"
+          class="btn"
+          [class.btn-danger]="modal.tone === 'danger'"
+          [class.btn-gold]="modal.tone === 'gold'"
+          [class.btn-primary]="modal.tone === 'primary' || !modal.tone"
+          (click)="confirmDialog.answer(true)">
+          {{ modal.confirmLabel }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
