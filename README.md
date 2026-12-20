@@ -61,9 +61,9 @@ A **base conceitual** do projeto é o material da aula *301 – Instalando e Con
 
 **Desejáveis** (marcar as implementadas)
 
-- [ ] **RF08** – Limite diário de valor apostado (jogo responsável)
-- [ ] **RF09** – Aposta múltipla (odd = produto das odds)
-- [ ] **RF10** – Ranking de apostadores por lucro no período
+- [x] **RF08** – Limite diário de valor apostado (jogo responsável)
+- [x] **RF09** – Aposta múltipla (odd = produto das odds)
+- [x] **RF10** – Ranking de apostadores por lucro no período
 
 ## 5. Regras de negócio
 
@@ -193,12 +193,13 @@ npm run start            # sobe o ng serve com --proxy-config proxy.conf.js
 
 ## 10. Dados de teste
 
-A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` / `CommandLineRunner`), preservando registros já existentes e garantindo pelo menos 5 registros por entidade principal já implementada:
+A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` / `CommandLineRunner`), preservando registros já existentes e garantindo mais de 5 registros por entidade principal:
 
-- **Eventos (6 registros):** 3 eventos `ABERTO` futuros (`Bahia x Vitória`, `Flamengo x Palmeiras`, `Lakers x Celtics`), 1 evento `ABERTO` já iniciado (`FURIA x MIBR`), 1 evento `ENCERRADO` (`Djokovic x Alcaraz`) e 1 evento `CANCELADO` (`Verstappen x Hamilton`).
-- **Opções de Aposta (11 registros):** 3 opções no evento 1 (`Vitória Bahia` 2.10, `Empate` 3.25, `Vitória Vitória` 3.40), 2 no evento 2, 2 no evento 3, 2 no evento 4 e 2 no evento 5 (`ENCERRADO`, permitindo testar bloqueio `409` em `PUT/DELETE /api/opcoes/{id}`).
-- **Apostadores (5 registros):** 5 apostadores maiores de idade — incluindo `Lucas Pereira`, que completa 18 anos na data atual (`LocalDate.now().minusYears(18)`) — todos inicializados com `saldo = 0.00` (decisão D1).
-- **Usuários de acesso (`AppUser`, Fase 4):** 1 administrador (`admin` / `admin123`, papel `ADMIN`) e 5 apostadores de teste vinculados aos apostadores iniciais (`maria.silva@email.com` até `lucas.pereira@email.com`, senha `aposta123`, papel `USER`), todos persistidos com hash **BCrypt**.
+- **Eventos (14 registros):** 11 eventos `ABERTO` futuros (`Bahia x Vitória`, `Flamengo x Palmeiras`, `Lakers x Celtics`, `Brasil x Argentina`, `Real Madrid x Barcelona`, `Pereira x Ankalaev`, `Brasil x Itália`, `Warriors x Nuggets`, `Team Liquid x NAVI`, `Sinner x Alcaraz`, `Norris x Leclerc`), 1 evento `ABERTO` já iniciado (`FURIA x MIBR`), 1 evento `ENCERRADO` (`Djokovic x Alcaraz`) e 1 evento `CANCELADO` (`Verstappen x Hamilton`).
+- **Opções de Aposta (31 registros):** distribuídas entre os 14 eventos com odds variadas (`> 1,00`), incluindo opções no evento `ENCERRADO` (`Djokovic x Alcaraz`, permitindo testar bloqueio `409` em `PUT/DELETE /api/opcoes/{id}`).
+- **Apostadores (6 registros):** `Maria Silva` (saldo `0,00`), `João Santos` (saldo `920,00`, limite diário `500,00`), `Ana Oliveira` (saldo `210,00`), `Carlos Souza` (saldo `590,00`), `Lucas Pereira` (completa 18 anos hoje, saldo `0,50`) e `Rafael Costa` (quase 18 anos, para demonstrar RN01).
+- **Usuários de acesso (`AppUser`, Fase 4):** 1 administrador (`admin` / `admin123`, papel `ADMIN`) e 6 apostadores de teste vinculados aos apostadores iniciais (`maria.silva@email.com` até `rafael.costa@email.com`, senha `aposta123`, papel `USER`), todos persistidos com hash **BCrypt**.
+- **Apostas e Transações (8 apostas, 5 seleções múltiplas, 15 transações):** histórico completo cobrindo `PENDENTE`, `GANHA`, `PERDIDA` e `ANULADA`, simples e múltiplas, além de ranking do mês corrente já populado (`Carlos Souza +90,00`, `João Santos +40,00`, `Ana Oliveira -60,00`).
 
 | Usuário (`username`) | Senha | Papel | `apostadorId` |
 |---|---|---|---|
@@ -225,7 +226,7 @@ A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` /
 
 A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSIONID`, tempo limite de **30 minutos**), senhas com hash **BCrypt** e proteção **CSRF para SPA** (`CookieCsrfTokenRepository.withHttpOnlyFalse()` + `CsrfTokenRequestAttributeHandler`), usando o cookie `XSRF-TOKEN` e o header `X-XSRF-TOKEN` em requisições mutáveis (`POST`, `PUT`, `DELETE`).
 
-- **Rotas públicas:** `/api/auth/csrf`, `/api/auth/login`, `/api/auth/me`, `/api/auth/logout` e `/h2-console/**` (quando habilitado).
+- **Rotas públicas:** `/api/auth/csrf`, `/api/auth/login`, `/api/auth/registro`, `/api/auth/me`, `/api/auth/logout` e `/h2-console/**` (quando habilitado).
 - **Demais rotas `/api/**`:** exigem sessão autenticada (retornam HTTP `401` em JSON sem redirecionamento para tela de login).
 - **Controle de acesso por papel (`@PreAuthorize`):**
   - `GET /api/eventos`, `GET /api/eventos/{id}`, `GET /api/eventos/{eventoId}/opcoes`: qualquer usuário autenticado (`ADMIN` ou `USER`).
@@ -237,6 +238,7 @@ A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSI
 | **Auth** | `GET` | `/api/auth/csrf` | Emite o cookie `XSRF-TOKEN` e retorna o token/header CSRF | `200` |
 | **Auth** | `POST` | `/api/auth/login` | Autentica via `application/x-www-form-urlencoded` (`username`, `password`) | `200` (`401` se inválido) |
 | **Auth** | `GET` | `/api/auth/me` | Retorna o estado da sessão atual (`autenticado`, `username`, `role`, `apostadorId`) | `200` |
+| **Auth** | `POST` | `/api/auth/registro` | Autocadastro público (`nome`, `email`, `dataNascimento`, `senha`), cria `Apostador` + `AppUser` (`USER`, saldo `0.00`, RN01) | `201` |
 | **Auth** | `POST` | `/api/auth/logout` | Encerra a sessão (`JSESSIONID`) e rotaciona o CSRF | `204` |
 
 ### Fases 1–3 e 5 (implementados)
@@ -262,14 +264,17 @@ A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSI
 | **Carteira (Fase 5)** | `POST` | `/api/apostadores/{id}/depositos` | Deposita créditos fictícios (`> 0` até `R$ 10.000,00`) e grava `Transacao` (`DEPOSITO`) em `@Transactional` | `201` |
 | **Carteira (Fase 5)** | `GET` | `/api/apostadores/{id}/transacoes?tipo=&inicio=&fim=&page=0&size=10` | Extrato paginado decrescente com filtros por `TipoTransacao` e período (`YYYY-MM-DD`) | `200` |
 
-### Fases 6–7 (planejados)
+### Fases 6–8 (implementados)
 
-| Método | Endpoint | Descrição | Status de sucesso |
-|---|---|---|---|
-| `POST` | `/api/apostas` | Registra aposta | `201` |
-| `GET` | `/api/apostas` | Histórico de apostas | `200` |
-| `POST` | `/api/eventos/{id}/encerramento` | Encerra evento e liquida apostas | `200` |
-| `POST` | `/api/eventos/{id}/cancelamento` | Cancela evento e estorna apostas | `200` |
+| Recurso | Método | Endpoint | Descrição | Status de sucesso |
+|---|---|---|---|---|
+| **Apostas (RF04/RF09)** | `POST` | `/api/apostas` | Registra aposta simples (`opcaoId`) ou múltipla (`opcaoIds`) debitando saldo na hora | `201` |
+| **Apostas (RF07)** | `GET` | `/api/apostas?status=&page=0&size=10` | Histórico paginado do apostador autenticado com filtro por status | `200` |
+| **Liquidação (RF05)** | `POST` | `/api/eventos/{id}/encerramento` | Encerra evento e liquida apostas simples e múltiplas (`ADMIN`) | `200` |
+| **Cancelamento (RN04)** | `POST` | `/api/eventos/{id}/cancelamento` | Cancela evento e estorna apostas simples / recalcula múltiplas (`ADMIN`) | `200` |
+| **Limite Diário (RF08)** | `GET` | `/api/apostadores/{id}/limite-diario` | Consulta limite configurado, total apostado hoje e valor disponível | `200` |
+| **Limite Diário (RF08)** | `PUT` | `/api/apostadores/{id}/limite-diario` | Define ou remove (`valor: null`) o limite diário de apostas | `200` |
+| **Ranking (RF10)** | `GET` | `/api/ranking?inicio=&fim=&page=0&size=10` | Ranking paginado de apostadores por lucro no período | `200` |
 
 ### Formato da lista paginada (`PageDTO`)
 

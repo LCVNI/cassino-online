@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { Observable, switchMap, tap } from 'rxjs';
+import { Apostador, RegistroPayload } from '../api.models';
 
 export interface AuthUser {
   autenticado: boolean;
@@ -32,6 +33,18 @@ export class AuthService {
           }),
         ),
         tap((usuario) => this.usuario.set(usuario)),
+      );
+  }
+
+  registro(payload: RegistroPayload): Observable<Apostador> {
+    return this.http
+      .get<{ token: string }>('/api/auth/csrf', { withCredentials: true })
+      .pipe(
+        switchMap(() =>
+          this.http.post<Apostador>('/api/auth/registro', payload, {
+            withCredentials: true,
+          }),
+        ),
       );
   }
 

@@ -3,6 +3,7 @@ package com.uneb.lp3.cassino.controller;
 import com.uneb.lp3.cassino.dto.ApostadorRequestDTO;
 import com.uneb.lp3.cassino.dto.ApostadorResponseDTO;
 import com.uneb.lp3.cassino.dto.LimiteDiarioRequestDTO;
+import com.uneb.lp3.cassino.dto.LimiteDiarioResumoResponseDTO;
 import com.uneb.lp3.cassino.dto.PageDTO;
 import com.uneb.lp3.cassino.service.ApostadorService;
 import jakarta.validation.Valid;
@@ -64,6 +65,12 @@ public class ApostadorController {
             @PathVariable Long id,
             @Valid @RequestBody ApostadorRequestDTO dto) {
         return ResponseEntity.ok(apostadorService.atualizar(id, dto));
+    }
+
+    @GetMapping("/{id}/limite-diario")
+    @PreAuthorize("hasRole('ADMIN') or @authz.isProprioApostador(#id, authentication)")
+    public ResponseEntity<LimiteDiarioResumoResponseDTO> consultarLimiteDiario(@PathVariable Long id) {
+        return ResponseEntity.ok(apostadorService.consultarLimiteDiario(id));
     }
 
     @PutMapping("/{id}/limite-diario")

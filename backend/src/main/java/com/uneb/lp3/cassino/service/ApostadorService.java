@@ -3,18 +3,21 @@ package com.uneb.lp3.cassino.service;
 import com.uneb.lp3.cassino.dto.ApostadorRequestDTO;
 import com.uneb.lp3.cassino.dto.ApostadorResponseDTO;
 import com.uneb.lp3.cassino.dto.LimiteDiarioRequestDTO;
+import com.uneb.lp3.cassino.dto.LimiteDiarioResumoResponseDTO;
 import com.uneb.lp3.cassino.dto.PageDTO;
 import com.uneb.lp3.cassino.dto.mapper.ApostadorMapper;
 import com.uneb.lp3.cassino.exception.DadoInvalidoException;
 import com.uneb.lp3.cassino.exception.RegistroNaoEncontradoException;
 import com.uneb.lp3.cassino.exception.RegraNegocioException;
 import com.uneb.lp3.cassino.model.Apostador;
+import com.uneb.lp3.cassino.repository.ApostaRepository;
 import com.uneb.lp3.cassino.repository.ApostadorRepository;
 import com.uneb.lp3.cassino.repository.AppUserRepository;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.Period;
 import java.util.List;
 import java.util.Locale;
@@ -35,13 +38,24 @@ public class ApostadorService {
     private final ApostadorMapper apostadorMapper;
     private final VerificadorDependenciasApostador verificadorDependenciasApostador;
     private final AppUserRepository appUserRepository;
+    private final ApostaRepository apostaRepository;
     private final Clock clock;
 
     public ApostadorService(
             ApostadorRepository apostadorRepository,
             ApostadorMapper apostadorMapper,
             VerificadorDependenciasApostador verificadorDependenciasApostador) {
-        this(apostadorRepository, apostadorMapper, verificadorDependenciasApostador, null, Clock.systemDefaultZone());
+        this(apostadorRepository, apostadorMapper, verificadorDependenciasApostador, null, null,
+                Clock.systemDefaultZone());
+    }
+
+    public ApostadorService(
+            ApostadorRepository apostadorRepository,
+            ApostadorMapper apostadorMapper,
+            VerificadorDependenciasApostador verificadorDependenciasApostador,
+            AppUserRepository appUserRepository) {
+        this(apostadorRepository, apostadorMapper, verificadorDependenciasApostador, appUserRepository, null,
+                Clock.systemDefaultZone());
     }
 
     @Autowired
@@ -49,9 +63,10 @@ public class ApostadorService {
             ApostadorRepository apostadorRepository,
             ApostadorMapper apostadorMapper,
             VerificadorDependenciasApostador verificadorDependenciasApostador,
-            AppUserRepository appUserRepository) {
+            AppUserRepository appUserRepository,
+            ApostaRepository apostaRepository) {
         this(apostadorRepository, apostadorMapper, verificadorDependenciasApostador, appUserRepository,
-                Clock.systemDefaultZone());
+                apostaRepository, Clock.systemDefaultZone());
     }
 
     ApostadorService(
@@ -59,7 +74,7 @@ public class ApostadorService {
             ApostadorMapper apostadorMapper,
             VerificadorDependenciasApostador verificadorDependenciasApostador,
             Clock clock) {
-        this(apostadorRepository, apostadorMapper, verificadorDependenciasApostador, null, clock);
+        this(apostadorRepository, apostadorMapper, verificadorDependenciasApostador, null, null, clock);
     }
 
     ApostadorService(
@@ -68,10 +83,21 @@ public class ApostadorService {
             VerificadorDependenciasApostador verificadorDependenciasApostador,
             AppUserRepository appUserRepository,
             Clock clock) {
+        this(apostadorRepository, apostadorMapper, verificadorDependenciasApostador, appUserRepository, null, clock);
+    }
+
+    ApostadorService(
+            ApostadorRepository apostadorRepository,
+            ApostadorMapper apostadorMapper,
+            VerificadorDependenciasApostador verificadorDependenciasApostador,
+            AppUserRepository appUserRepository,
+            ApostaRepository apostaRepository,
+            Clock clock) {
         this.apostadorRepository = apostadorRepository;
         this.apostadorMapper = apostadorMapper;
         this.verificadorDependenciasApostador = verificadorDependenciasApostador;
         this.appUserRepository = appUserRepository;
+        this.apostaRepository = apostaRepository;
         this.clock = clock;
     }
 
@@ -207,6 +233,41 @@ public class ApostadorService {
         apostador.setLimiteDiario(limiteNormalizado);
         Apostador atualizado = apostadorRepository.save(apostador);
         return apostadorMapper.toDTO(atualizado);
+    }
+
+    /**
+     * Consulta o resumo do limite diário e do total já apostado no dia corrente (UC12 / RF08).
+     *
+     * @param id identificador do apostador
+     * @return resumo contendo limite diário configurado, total apostado hoje e valor ainda disponível
+     * @throws RegistroNaoEncontradoException se não existir apostador com o id informado
+     */
+    @Transactional(readOnly = true)
+    public LimiteDiarioResumoResponseDTO consultarLimiteDiario(Long id) {
+        Apostador apostador = apostadorRepository.findById(id)
+                .orElseThrow(() -> new RegistroNaoEncontradoException(id));
+
+        LocalDate hoje = LocalDate.now(clock);
+        LocalDateTime inicioDia = hoje.atStartOfDay();
+        LocalDateTime fimExclusivoDia = hoje.plusDays(1).atStartOfDay();
+
+        BigDecimal apostadoHoje = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+        if (apostaRepository != null) {
+            BigDecimal soma = apostaRepository.somarValorApostadoNoPeriodo(id, inicioDia, fimExclusivoDia);
+            if (soma != null) {
+                apostadoHoje = soma.setScale(2, RoundingMode.HALF_UP);
+            }
+        }
+
+        BigDecimal limite = apostador.getLimiteDiario() != null
+                ? apostador.getLimiteDiario().setScale(2, RoundingMode.HALF_UP)
+                : null;
+        BigDecimal disponivel = null;
+        if (limite != null) {
+            disponivel = limite.subtract(apostadoHoje).max(BigDecimal.ZERO).setScale(2, RoundingMode.HALF_UP);
+        }
+
+        return new LimiteDiarioResumoResponseDTO(id, limite, apostadoHoje, disponivel);
     }
 
     /**

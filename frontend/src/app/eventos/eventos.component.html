@@ -1,0 +1,447 @@
+<section class="page-shell">
+  <!-- Hero Highlight -->
+  @if (destaque && !carregando) {
+    <article class="hero-card" [style.--sport-color]="sportMeta(destaque.modalidade).color">
+      <div class="hero-left">
+        <div class="hero-tags">
+          <span class="badge" [class.ao-vivo]="isAoVivo(destaque)" [class.aberto]="!isAoVivo(destaque)">
+            <span class="badge-dot"></span>
+            {{ isAoVivo(destaque) ? 'AO VIVO' : 'DESTAQUE' }}
+          </span>
+          <span class="sport-tag">
+            {{ sportMeta(destaque.modalidade).icon }} {{ destaque.modalidade }}
+          </span>
+          <span class="countdown-tag mono">{{ countdown(destaque) }}</span>
+        </div>
+        <h2>{{ destaque.participantes }}</h2>
+        <p class="hero-time">
+          Início: {{ destaque.dataHoraInicio | date:'dd/MM/yyyy · HH:mm' }}
+          @if (isAoVivo(destaque)) {
+            · Apostas bloqueadas após início (RN03)
+          } @else {
+            · Clique em uma odd para montar seu bilhete simples ou múltiplo
+          }
+        </p>
+      </div>
+
+      <div class="hero-odds">
+        @for (op of opcoesDoEvento(destaque.id); track op.id) {
+          <button
+            type="button"
+            class="hero-odd-btn"
+            [class.selected]="bilhete.estaSelecionada(op.id)"
+            [disabled]="!podeApostarNoEvento(destaque) || auth.usuario()?.role !== 'USER'"
+            (click)="onToggleOdd(destaque, op)">
+            <span>{{ op.descricao }}</span>
+            <strong class="mono">{{ op.odd | number:'1.2-2' }}</strong>
+          </button>
+        }
+      </div>
+    </article>
+  }
+
+  <!-- Header & Admin Action -->
+  <div class="page-header">
+    <div>
+      <p class="page-eyebrow">🏟️ Sportsbook & Odds</p>
+      <h1 class="page-title">Lobby de Eventos</h1>
+      <p class="page-subtitle">Selecione uma odd para aposta simples ou combine vários eventos para montar uma múltipla.</p>
+    </div>
+
+    <div class="header-actions">
+      @if (auth.usuario()?.role === 'ADMIN') {
+        <button type="button" class="btn btn-primary" (click)="abrirNovoEvento()">
+          + Novo Evento
+        </button>
+      }
+      @if (auth.usuario()?.role === 'USER' && bilhete.quantidade() > 0) {
+        <button type="button" class="btn btn-violet mobile-slip-btn" (click)="bilhete.abertoMobile.set(true)">
+          🎟️ Bilhete ({{ bilhete.quantidade() }})
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Stats Strip -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Eventos na Página</span>
+      <span class="kpi-value">{{ totalElements }}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Abertos para Aposta</span>
+      <span class="kpi-value emerald">{{ qtdAbertosFuturos }}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Ao Vivo Agora</span>
+      <span class="kpi-value rose">{{ qtdAoVivo }}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">No Bilhete</span>
+      <span class="kpi-value violet">{{ bilhete.quantidade() }}</span>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-panel panel">
+    <div class="pill-bar" role="tablist" aria-label="Filtrar por modalidade">
+      @for (mod of modalidades; track mod.value) {
+        <button
+          type="button"
+          class="pill"
+          [class.active]="modalidade === mod.value"
+          (click)="filtrarModalidade(mod.value)">
+          <span>{{ mod.icon }}</span> {{ mod.label }}
+        </button>
+      }
+    </div>
+
+    <div class="filters-row">
+      <div class="pill-bar" role="tablist" aria-label="Filtrar por status">
+        <button type="button" class="pill" [class.active]="status === ''" (click)="filtrarStatus('')">Todos</button>
+        <button type="button" class="pill" [class.active]="status === 'ABERTO'" (click)="filtrarStatus('ABERTO')">Abertos</button>
+        <button type="button" class="pill" [class.active]="status === 'ENCERRADO'" (click)="filtrarStatus('ENCERRADO')">Encerrados</button>
+        <button type="button" class="pill" [class.active]="status === 'CANCELADO'" (click)="filtrarStatus('CANCELADO')">Cancelados</button>
+      </div>
+
+      <input
+        type="search"
+        class="input search-input"
+        placeholder="Buscar confrontos..."
+        [value]="busca"
+        (input)="busca = $any($event.target).value" />
+    </div>
+  </div>
+
+  <!-- Main Grid + Bet Slip -->
+  <div class="lobby-layout" [class.has-slip]="auth.usuario()?.role === 'USER'">
+    <div class="events-column">
+      @if (carregando) {
+        <div class="events-grid">
+          @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+            <div class="skeleton" style="height: 210px;"></div>
+          }
+        </div>
+      } @else if (erro) {
+        <div class="state-box erro" role="alert">
+          <span class="state-icon">⚠️</span>
+          <h3>Erro ao carregar eventos</h3>
+          <p>{{ erro }}</p>
+          <button type="button" class="btn btn-ghost btn-sm" style="margin-top: 14px;" (click)="carregar()">
+            Tentar novamente
+          </button>
+        </div>
+      } @else if (!eventosFiltrados.length) {
+        <div class="state-box">
+          <span class="state-icon">🎲</span>
+          <h3>Nenhum evento encontrado</h3>
+          <p>Tente alterar os filtros de modalidade, status ou busca.</p>
+        </div>
+      } @else {
+        <div class="events-grid">
+          @for (evento of eventosFiltrados; track evento.id) {
+            <article class="event-card" [style.--sport-color]="sportMeta(evento.modalidade).color">
+              <div class="event-top">
+                <span class="sport-pill">
+                  <span aria-hidden="true">{{ sportMeta(evento.modalidade).icon }}</span>
+                  {{ evento.modalidade }}
+                </span>
+
+                @if (isAoVivo(evento)) {
+                  <span class="badge ao-vivo"><span class="badge-dot"></span> AO VIVO</span>
+                } @else {
+                  <span class="badge" [class]="evento.status.toLowerCase()">
+                    <span class="badge-dot"></span> {{ evento.status }}
+                  </span>
+                }
+              </div>
+
+              <h3 class="event-title">{{ evento.participantes }}</h3>
+
+              <div class="event-meta">
+                <time>{{ evento.dataHoraInicio | date:'dd/MM · HH:mm' }}</time>
+                <span class="event-countdown mono">{{ countdown(evento) }}</span>
+              </div>
+
+              <!-- Inline Odds -->
+              <div class="odds-wrap">
+                @if (carregandoOpcoesIds.has(evento.id)) {
+                  <div class="skeleton" style="height: 44px; grid-column: 1 / -1;"></div>
+                } @else if (!opcoesDoEvento(evento.id).length) {
+                  <p class="no-odds">Nenhuma opção de aposta cadastrada.</p>
+                } @else {
+                  @for (op of opcoesDoEvento(evento.id); track op.id) {
+                    <button
+                      type="button"
+                      class="odd-btn"
+                      [class.selected]="bilhete.estaSelecionada(op.id)"
+                      [disabled]="!podeApostarNoEvento(evento) || auth.usuario()?.role !== 'USER'"
+                      (click)="onToggleOdd(evento, op)"
+                      [title]="podeApostarNoEvento(evento) ? 'Adicionar ao bilhete' : 'Apostas indisponíveis'">
+                      <span class="odd-desc">{{ op.descricao }}</span>
+                      <strong class="odd-val mono">{{ op.odd | number:'1.2-2' }}</strong>
+                    </button>
+                  }
+                }
+              </div>
+
+              @if (auth.usuario()?.role === 'ADMIN') {
+                <div class="admin-bar">
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-sm"
+                    [disabled]="evento.status !== 'ABERTO'"
+                    (click)="abrirEditarEvento(evento)">
+                    ✏️ Editar
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-sm"
+                    [disabled]="evento.status !== 'ABERTO'"
+                    (click)="abrirGerenciarOpcoes(evento)">
+                    ⚙️ Opções
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-gold btn-sm"
+                    [disabled]="evento.status !== 'ABERTO' || !opcoesDoEvento(evento.id).length"
+                    (click)="abrirEncerrar(evento)">
+                    🏁 Encerrar
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    [disabled]="evento.status !== 'ABERTO'"
+                    (click)="confirmarCancelar(evento)">
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    [disabled]="evento.status !== 'ABERTO'"
+                    (click)="confirmarExcluirEvento(evento)">
+                    🗑️
+                  </button>
+                </div>
+              }
+            </article>
+          }
+        </div>
+
+        @if (totalPages > 1) {
+          <div class="pagination">
+            <span>Página <strong>{{ page + 1 }}</strong> de <strong>{{ totalPages }}</strong> · {{ totalElements }} eventos</span>
+            <div class="pagination-controls">
+              <button type="button" class="btn btn-ghost btn-sm" [disabled]="page === 0" (click)="irPagina(page - 1)">Anterior</button>
+              <button type="button" class="btn btn-ghost btn-sm" [disabled]="page + 1 >= totalPages" (click)="irPagina(page + 1)">Próxima</button>
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Bet Slip (USER only) -->
+    @if (auth.usuario()?.role === 'USER') {
+      <aside class="slip-panel panel" [class.mobile-open]="bilhete.abertoMobile()" aria-label="Bilhete de apostas">
+        <div class="slip-header">
+          <div>
+            <strong>🎟️ Bilhete de Apostas</strong>
+            @if (bilhete.quantidade() > 0) {
+              <span class="badge" [class.multipla]="bilhete.isMultipla()" [class.aberto]="!bilhete.isMultipla()">
+                {{ bilhete.isMultipla() ? 'MÚLTIPLA · ' + bilhete.quantidade() : 'SIMPLES' }}
+              </span>
+            }
+          </div>
+          <div class="slip-header-actions">
+            @if (bilhete.quantidade() > 0) {
+              <button type="button" class="btn-link" (click)="bilhete.limpar()">Limpar</button>
+            }
+            <button type="button" class="btn-link mobile-close" (click)="bilhete.abertoMobile.set(false)">Fechar</button>
+          </div>
+        </div>
+
+        @if (bilhete.quantidade() === 0) {
+          <div class="slip-empty">
+            <span>🎯</span>
+            <p>Clique em qualquer odd ao lado para começar seu bilhete.</p>
+            <small>Dica: combine 2 ou mais eventos diferentes para criar uma <strong>aposta múltipla</strong>!</small>
+          </div>
+        } @else {
+          <div class="slip-list">
+            @for (sel of bilhete.selecoes(); track sel.opcaoId) {
+              <div class="slip-item">
+                <div class="slip-item-top">
+                  <small>{{ sportMeta(sel.modalidade).icon }} {{ sel.eventoParticipantes }}</small>
+                  <button type="button" class="remove-sel" aria-label="Remover seleção" (click)="bilhete.removerOpcao(sel.opcaoId)">×</button>
+                </div>
+                <div class="slip-item-bottom">
+                  <strong>{{ sel.opcaoDescricao }}</strong>
+                  <span class="mono odd-badge">{{ sel.odd | number:'1.2-2' }}</span>
+                </div>
+              </div>
+            }
+          </div>
+
+          <form class="slip-footer" [formGroup]="apostaForm" (ngSubmit)="confirmarAposta()">
+            <div class="slip-row">
+              <span>Odd {{ bilhete.isMultipla() ? 'combinada' : 'selecionada' }}</span>
+              <strong class="mono text-gold">{{ bilhete.oddCombinada() | number:'1.2-2' }}</strong>
+            </div>
+
+            <div class="field">
+              <label for="stake-input">Valor da aposta (R$ 1,00 – R$ 1.000,00)</label>
+              <input id="stake-input" class="input mono" type="number" min="1" max="1000" step="0.01" formControlName="valor" />
+            </div>
+
+            <div class="stake-chips">
+              @for (preset of [10, 25, 50, 100, 250]; track preset) {
+                <button type="button" class="stake-chip mono" (click)="setStake(preset)">R$ {{ preset }}</button>
+              }
+              <button type="button" class="stake-chip mono" (click)="setMaxStake()">MAX</button>
+            </div>
+
+            <div class="slip-return">
+              <span>Retorno potencial</span>
+              <strong class="mono text-emerald">R$ {{ retornoPotencial() | number:'1.2-2' }}</strong>
+            </div>
+
+            @if (saldoInsuficiente()) {
+              <p class="slip-warn">Saldo insuficiente para este valor.</p>
+            }
+
+            <button
+              type="submit"
+              class="btn btn-primary submit-slip"
+              [disabled]="enviandoAposta || apostaForm.invalid">
+              @if (enviandoAposta) {
+                Registrando...
+              } @else {
+                Confirmar {{ bilhete.isMultipla() ? 'Múltipla' : 'Aposta' }}
+              }
+            </button>
+          </form>
+        }
+      </aside>
+    }
+  </div>
+</section>
+
+<!-- Modal: Criar / Editar Evento -->
+@if (modalEventoAberto) {
+  <div class="modal-backdrop" (click)="modalEventoAberto = false">
+    <div class="modal-card" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ eventoEditando ? 'Editar Evento' : 'Criar Novo Evento' }}</h2>
+        <button type="button" class="btn btn-ghost btn-sm" (click)="modalEventoAberto = false">×</button>
+      </div>
+      <form [formGroup]="eventoForm" (ngSubmit)="salvarEvento()" style="display: grid; gap: 14px;">
+        <div class="field">
+          <label for="ev-part">Participantes</label>
+          <input id="ev-part" class="input" formControlName="participantes" placeholder="ex.: Brasil x França" />
+        </div>
+        <div class="field">
+          <label for="ev-mod">Modalidade</label>
+          <select id="ev-mod" class="select" formControlName="modalidade">
+            <option value="Futebol">Futebol</option>
+            <option value="Basquete">Basquete</option>
+            <option value="Esports">Esports</option>
+            <option value="Tênis">Tênis</option>
+            <option value="MMA">MMA</option>
+            <option value="Vôlei">Vôlei</option>
+            <option value="Automobilismo">Automobilismo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ev-data">Data e hora de início</label>
+          <input id="ev-data" class="input" type="datetime-local" formControlName="dataHoraInicio" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" (click)="modalEventoAberto = false">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="eventoForm.invalid">
+            {{ eventoEditando ? 'Salvar alterações' : 'Criar evento' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Modal: Gerenciar Opções -->
+@if (eventoOpcoesModal; as ev) {
+  <div class="modal-backdrop" (click)="eventoOpcoesModal = null">
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h2>Opções · {{ ev.participantes }}</h2>
+          <p class="page-subtitle">{{ ev.modalidade }} · Odds devem ser maiores que 1,00 (RN05)</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" (click)="eventoOpcoesModal = null">×</button>
+      </div>
+
+      <form class="add-opcao-form" [formGroup]="opcaoForm" (ngSubmit)="salvarOpcao()">
+        <input class="input" formControlName="descricao" placeholder="Descrição (ex.: Empate, Ambas marcam)" />
+        <input class="input mono" type="number" step="0.01" min="1.01" formControlName="odd" placeholder="Odd" />
+        <button type="submit" class="btn btn-primary" [disabled]="opcaoForm.invalid">
+          {{ opcaoEditando ? 'Atualizar' : '+ Adicionar' }}
+        </button>
+        @if (opcaoEditando) {
+          <button type="button" class="btn btn-ghost btn-sm" (click)="cancelarEdicaoOpcao()">Cancelar</button>
+        }
+      </form>
+
+      <div class="opcoes-modal-list">
+        @for (op of opcoesDoEvento(ev.id); track op.id) {
+          <div class="opcao-modal-row">
+            <strong>{{ op.descricao }}</strong>
+            <span class="mono odd-badge">{{ op.odd | number:'1.2-2' }}</span>
+            <div class="opcao-modal-actions">
+              <button type="button" class="btn btn-ghost btn-sm" (click)="iniciarEdicaoOpcao(op)">Editar</button>
+              <button type="button" class="btn btn-danger btn-sm" (click)="confirmarExcluirOpcao(ev.id, op)">Excluir</button>
+            </div>
+          </div>
+        } @empty {
+          <p class="text-muted" style="text-align: center; padding: 18px 0;">Nenhuma opção cadastrada ainda.</p>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal: Encerrar Evento -->
+@if (eventoEncerrandoModal; as ev) {
+  <div class="modal-backdrop" (click)="eventoEncerrandoModal = null">
+    <div class="modal-card" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h2>Encerrar e Liquidar</h2>
+          <p class="page-subtitle">{{ ev.participantes }} — Escolha a opção vencedora</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" (click)="eventoEncerrandoModal = null">×</button>
+      </div>
+
+      <div class="winner-list">
+        @for (op of opcoesDoEvento(ev.id); track op.id) {
+          <button
+            type="button"
+            class="winner-option"
+            [class.selected]="opcaoVencedoraId === op.id"
+            (click)="opcaoVencedoraId = op.id">
+            <span>{{ op.descricao }}</span>
+            <strong class="mono">{{ op.odd | number:'1.2-2' }}</strong>
+          </button>
+        }
+      </div>
+
+      <p class="text-muted" style="font-size: 0.82rem; margin: 14px 0 0;">
+        Todas as apostas pendentes serão liquidadas automaticamente em uma única transação (RN04).
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" (click)="eventoEncerrandoModal = null">Cancelar</button>
+        <button type="button" class="btn btn-gold" [disabled]="!opcaoVencedoraId" (click)="confirmarEncerramento()">
+          Confirmar Liquidação
+        </button>
+      </div>
+    </div>
+  </div>
+}
