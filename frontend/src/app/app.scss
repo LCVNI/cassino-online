@@ -55,3 +55,44 @@
   cursor: pointer;
   font: inherit;
 }
+
+.topbar .nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+  margin: 0 20px;
+}
+
+.topbar .nav a {
+  color: #b9c0d5;
+  text-decoration: none;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.topbar .nav a.active {
+  color: #fff;
+  background: #20283c;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    height: auto;
+    min-height: 72px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .topbar .nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+    margin: 0;
+  }
+}

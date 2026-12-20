@@ -33,14 +33,14 @@ A **base conceitual** do projeto é o material da aula *301 – Instalando e Con
 
 | Camada | Tecnologia | Base (aula 301) | Versão usada |
 |---|---|---|---|
-| Backend | Java (JDK) | JDK 25 | _a definir_ |
-| Backend | Maven | Apache Maven | _a definir_ |
-| Backend | Spring Boot (Web, Data JPA, **Validation**) | Spring Initializr via VS Code | _a definir_ |
+| Backend | Java (JDK) | JDK 25 | JDK 25 |
+| Backend | Maven | Apache Maven | Maven Wrapper |
+| Backend | Spring Boot (Web, Data JPA, **Validation**) | Spring Initializr via VS Code | Spring Boot 4.2.0 |
 | Backend | Lombok | usado no início e **removido** na refatoração da aula | _decisão do grupo_ |
-| Banco | H2 em memória (console em `/h2-console`) | H2; MySQL via Docker é opcional | _a definir_ |
-| Frontend | Node.js (via nvm no Linux) e npm | Node (nvm) | _a definir_ |
-| Frontend | Angular CLI e Angular | `npm install -g @angular/cli` | _a definir_ |
-| Frontend | Angular Material | `ng add @angular/material` | _a definir_ |
+| Banco | H2 em memória (console em `/h2-console`) | H2; MySQL via Docker é opcional | H2 em memória |
+| Frontend | Node.js (via nvm no Linux) e npm | Node (nvm) | npm 11.21.3 |
+| Frontend | Angular CLI e Angular | `npm install -g @angular/cli` | Angular 22.3.1 |
+| Frontend | Angular Material | `ng add @angular/material` | Angular Material/CDK 22.3.0 |
 | Frontend | RxJS | Observables, `async` pipe | _a definir_ |
 | Ferramentas | VS Code + extensões (Angular Extension Pack, Oracle Java, Java + Spring Extension Pack, Spring Boot Extension Pack) | sim | — |
 | Testes de API | Thunder Client (extensão do VS Code) | sim | _a definir_ |

@@ -5,6 +5,15 @@
   </a>
 
   @if (auth.usuario()?.autenticado) {
+    <nav class="nav">
+      <a routerLink="/eventos" routerLinkActive="active">Eventos</a>
+      <a routerLink="/apostas" routerLinkActive="active">Minhas apostas</a>
+      <a routerLink="/carteira" routerLinkActive="active">Carteira</a>
+      <a routerLink="/ranking" routerLinkActive="active">Ranking</a>
+      @if (auth.usuario()?.role === 'ADMIN') {
+        <a routerLink="/apostadores" routerLinkActive="active">Apostadores</a>
+      }
+    </nav>
     <div class="account">
       <span>{{ auth.usuario()?.username }}</span>
       <button type="button" class="btn-secondary" (click)="logout()">Sair</button>
