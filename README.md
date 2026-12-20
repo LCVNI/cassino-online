@@ -11,6 +11,60 @@
 
 ---
 
+## 🚀 Como rodar o projeto
+
+### Pré-requisitos
+
+- **Java 25 (JDK 25)** instalado e configurado no `PATH` (`JAVA_HOME`)
+- **Node.js** e **npm** instalados (para o frontend Angular)
+
+> O Maven é opcional, pois o backend já inclui o Maven Wrapper (`mvnw` / `mvnw.cmd`). O banco de dados utilizado é o **H2 em memória**, populado automaticamente na inicialização (`DadosIniciais`).
+
+### 1. Backend (Spring Boot — porta `8080`)
+
+No diretório `backend/`:
+
+```bash
+# Windows (PowerShell ou CMD)
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+```bash
+# Linux / macOS
+cd backend
+./mvnw spring-boot:run
+```
+
+- API disponível em: `http://localhost:8080/api`
+- Console do H2: `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:cassinodb`, usuário: `sa`, senha: `12345678`)
+- Para rodar os testes do backend: `.\mvnw.cmd test` (ou `./mvnw test`)
+
+### 2. Frontend (Angular — porta `4200`)
+
+Em outro terminal, no diretório `frontend/`:
+
+```bash
+cd frontend
+npm install   # apenas na primeira execução
+npm start
+```
+
+- Aplicação disponível em: `http://localhost:4200`
+- O script `npm start` já sobe o `ng serve` com o proxy (`proxy.conf.js`) redirecionando `/api` para `http://localhost:8080`.
+
+### 3. Credenciais iniciais para login
+
+| Perfil | Usuário (`username`) | Senha |
+|---|---|---|
+| Administrador (`ADMIN`) | `admin` | `admin123` |
+| Apostador (`USER`) | `maria.silva@email.com` | `aposta123` |
+| Apostador (`USER`, saldo `590,00`) | `carlos.souza@email.com` | `aposta123` |
+
+> Coleções de requisições para testes manuais estão disponíveis em [`docs/thunder-client/`](docs/thunder-client/) (Thunder Client) e [`docs/bruno/`](docs/bruno/) (Bruno).
+
+---
+
 ## 1. Tema e objetivo
 
 Sistema web de apostas em eventos (esportivos ou similares) com carteira de créditos fictícios, desenvolvido em arquitetura **MVC**, com separação clara entre Model, Controller e View.
@@ -32,14 +86,14 @@ A **base conceitual** do projeto é o material da aula *301 – Instalando e Con
 
 | Camada | Tecnologia | Base (aula 301) | Versão usada |
 |---|---|---|---|
-| Backend | Java (JDK) | JDK 25 | JDK 25 |
-| Backend | Maven | Apache Maven | Maven Wrapper |
-| Backend | Spring Boot (Web, Data JPA, **Validation**) | Spring Initializr via VS Code | Spring Boot 4.2.0 |
+| Backend | Java (JDK) | JDK 25 | _a definir_ |
+| Backend | Maven | Apache Maven | _a definir_ |
+| Backend | Spring Boot (Web, Data JPA, **Validation**) | Spring Initializr via VS Code | _a definir_ |
 | Backend | Lombok | usado no início e **removido** na refatoração da aula | _decisão do grupo_ |
-| Banco | H2 em memória (console em `/h2-console`) | H2; MySQL via Docker é opcional | H2 em memória |
-| Frontend | Node.js (via nvm no Linux) e npm | Node (nvm) | npm 11.21.3 |
-| Frontend | Angular CLI e Angular | `npm install -g @angular/cli` | Angular 22.3.1 |
-| Frontend | Angular Material | `ng add @angular/material` | Angular Material/CDK 22.3.0 |
+| Banco | H2 em memória (console em `/h2-console`) | H2; MySQL via Docker é opcional | _a definir_ |
+| Frontend | Node.js (via nvm no Linux) e npm | Node (nvm) | _a definir_ |
+| Frontend | Angular CLI e Angular | `npm install -g @angular/cli` | _a definir_ |
+| Frontend | Angular Material | `ng add @angular/material` | _a definir_ |
 | Frontend | RxJS | Observables, `async` pipe | _a definir_ |
 | Ferramentas | VS Code + extensões (Angular Extension Pack, Oracle Java, Java + Spring Extension Pack, Spring Boot Extension Pack) | sim | — |
 | Testes de API | Thunder Client (extensão do VS Code) | sim | _a definir_ |
@@ -60,9 +114,9 @@ A **base conceitual** do projeto é o material da aula *301 – Instalando e Con
 
 **Desejáveis** (marcar as implementadas)
 
-- [x] **RF08** – Limite diário de valor apostado (jogo responsável)
-- [x] **RF09** – Aposta múltipla (odd = produto das odds)
-- [x] **RF10** – Ranking de apostadores por lucro no período
+- [ ] **RF08** – Limite diário de valor apostado (jogo responsável)
+- [ ] **RF09** – Aposta múltipla (odd = produto das odds)
+- [ ] **RF10** – Ranking de apostadores por lucro no período
 
 ## 5. Regras de negócio
 
@@ -192,13 +246,12 @@ npm run start            # sobe o ng serve com --proxy-config proxy.conf.js
 
 ## 10. Dados de teste
 
-A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` / `CommandLineRunner`), preservando registros já existentes e garantindo mais de 5 registros por entidade principal:
+A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` / `CommandLineRunner`), preservando registros já existentes e garantindo pelo menos 5 registros por entidade principal já implementada:
 
-- **Eventos (14 registros):** 11 eventos `ABERTO` futuros (`Bahia x Vitória`, `Flamengo x Palmeiras`, `Lakers x Celtics`, `Brasil x Argentina`, `Real Madrid x Barcelona`, `Pereira x Ankalaev`, `Brasil x Itália`, `Warriors x Nuggets`, `Team Liquid x NAVI`, `Sinner x Alcaraz`, `Norris x Leclerc`), 1 evento `ABERTO` já iniciado (`FURIA x MIBR`), 1 evento `ENCERRADO` (`Djokovic x Alcaraz`) e 1 evento `CANCELADO` (`Verstappen x Hamilton`).
-- **Opções de Aposta (31 registros):** distribuídas entre os 14 eventos com odds variadas (`> 1,00`), incluindo opções no evento `ENCERRADO` (`Djokovic x Alcaraz`, permitindo testar bloqueio `409` em `PUT/DELETE /api/opcoes/{id}`).
-- **Apostadores (6 registros):** `Maria Silva` (saldo `0,00`), `João Santos` (saldo `920,00`, limite diário `500,00`), `Ana Oliveira` (saldo `210,00`), `Carlos Souza` (saldo `590,00`), `Lucas Pereira` (completa 18 anos hoje, saldo `0,50`) e `Rafael Costa` (quase 18 anos, para demonstrar RN01).
-- **Usuários de acesso (`AppUser`, Fase 4):** 1 administrador (`admin` / `admin123`, papel `ADMIN`) e 6 apostadores de teste vinculados aos apostadores iniciais (`maria.silva@email.com` até `rafael.costa@email.com`, senha `aposta123`, papel `USER`), todos persistidos com hash **BCrypt**.
-- **Apostas e Transações (8 apostas, 5 seleções múltiplas, 15 transações):** histórico completo cobrindo `PENDENTE`, `GANHA`, `PERDIDA` e `ANULADA`, simples e múltiplas, além de ranking do mês corrente já populado (`Carlos Souza +90,00`, `João Santos +40,00`, `Ana Oliveira -60,00`).
+- **Eventos (6 registros):** 3 eventos `ABERTO` futuros (`Bahia x Vitória`, `Flamengo x Palmeiras`, `Lakers x Celtics`), 1 evento `ABERTO` já iniciado (`FURIA x MIBR`), 1 evento `ENCERRADO` (`Djokovic x Alcaraz`) e 1 evento `CANCELADO` (`Verstappen x Hamilton`).
+- **Opções de Aposta (11 registros):** 3 opções no evento 1 (`Vitória Bahia` 2.10, `Empate` 3.25, `Vitória Vitória` 3.40), 2 no evento 2, 2 no evento 3, 2 no evento 4 e 2 no evento 5 (`ENCERRADO`, permitindo testar bloqueio `409` em `PUT/DELETE /api/opcoes/{id}`).
+- **Apostadores (5 registros):** 5 apostadores maiores de idade — incluindo `Lucas Pereira`, que completa 18 anos na data atual (`LocalDate.now().minusYears(18)`) — todos inicializados com `saldo = 0.00` (decisão D1).
+- **Usuários de acesso (`AppUser`, Fase 4):** 1 administrador (`admin` / `admin123`, papel `ADMIN`) e 5 apostadores de teste vinculados aos apostadores iniciais (`maria.silva@email.com` até `lucas.pereira@email.com`, senha `aposta123`, papel `USER`), todos persistidos com hash **BCrypt**.
 
 | Usuário (`username`) | Senha | Papel | `apostadorId` |
 |---|---|---|---|
@@ -225,7 +278,7 @@ A carga inicial roda automaticamente ao iniciar a aplicação (`DadosIniciais` /
 
 A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSIONID`, tempo limite de **30 minutos**), senhas com hash **BCrypt** e proteção **CSRF para SPA** (`CookieCsrfTokenRepository.withHttpOnlyFalse()` + `CsrfTokenRequestAttributeHandler`), usando o cookie `XSRF-TOKEN` e o header `X-XSRF-TOKEN` em requisições mutáveis (`POST`, `PUT`, `DELETE`).
 
-- **Rotas públicas:** `/api/auth/csrf`, `/api/auth/login`, `/api/auth/registro`, `/api/auth/me`, `/api/auth/logout` e `/h2-console/**` (quando habilitado).
+- **Rotas públicas:** `/api/auth/csrf`, `/api/auth/login`, `/api/auth/me`, `/api/auth/logout` e `/h2-console/**` (quando habilitado).
 - **Demais rotas `/api/**`:** exigem sessão autenticada (retornam HTTP `401` em JSON sem redirecionamento para tela de login).
 - **Controle de acesso por papel (`@PreAuthorize`):**
   - `GET /api/eventos`, `GET /api/eventos/{id}`, `GET /api/eventos/{eventoId}/opcoes`: qualquer usuário autenticado (`ADMIN` ou `USER`).
@@ -237,7 +290,6 @@ A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSI
 | **Auth** | `GET` | `/api/auth/csrf` | Emite o cookie `XSRF-TOKEN` e retorna o token/header CSRF | `200` |
 | **Auth** | `POST` | `/api/auth/login` | Autentica via `application/x-www-form-urlencoded` (`username`, `password`) | `200` (`401` se inválido) |
 | **Auth** | `GET` | `/api/auth/me` | Retorna o estado da sessão atual (`autenticado`, `username`, `role`, `apostadorId`) | `200` |
-| **Auth** | `POST` | `/api/auth/registro` | Autocadastro público (`nome`, `email`, `dataNascimento`, `senha`), cria `Apostador` + `AppUser` (`USER`, saldo `0.00`, RN01) | `201` |
 | **Auth** | `POST` | `/api/auth/logout` | Encerra a sessão (`JSESSIONID`) e rotaciona o CSRF | `204` |
 
 ### Fases 1–3 e 5 (implementados)
@@ -263,17 +315,14 @@ A API utiliza **Spring Security** com autenticação baseada em sessão (`JSESSI
 | **Carteira (Fase 5)** | `POST` | `/api/apostadores/{id}/depositos` | Deposita créditos fictícios (`> 0` até `R$ 10.000,00`) e grava `Transacao` (`DEPOSITO`) em `@Transactional` | `201` |
 | **Carteira (Fase 5)** | `GET` | `/api/apostadores/{id}/transacoes?tipo=&inicio=&fim=&page=0&size=10` | Extrato paginado decrescente com filtros por `TipoTransacao` e período (`YYYY-MM-DD`) | `200` |
 
-### Fases 6–8 (implementados)
+### Fases 6–7 (planejados)
 
-| Recurso | Método | Endpoint | Descrição | Status de sucesso |
-|---|---|---|---|---|
-| **Apostas (RF04/RF09)** | `POST` | `/api/apostas` | Registra aposta simples (`opcaoId`) ou múltipla (`opcaoIds`) debitando saldo na hora | `201` |
-| **Apostas (RF07)** | `GET` | `/api/apostas?status=&page=0&size=10` | Histórico paginado do apostador autenticado com filtro por status | `200` |
-| **Liquidação (RF05)** | `POST` | `/api/eventos/{id}/encerramento` | Encerra evento e liquida apostas simples e múltiplas (`ADMIN`) | `200` |
-| **Cancelamento (RN04)** | `POST` | `/api/eventos/{id}/cancelamento` | Cancela evento e estorna apostas simples / recalcula múltiplas (`ADMIN`) | `200` |
-| **Limite Diário (RF08)** | `GET` | `/api/apostadores/{id}/limite-diario` | Consulta limite configurado, total apostado hoje e valor disponível | `200` |
-| **Limite Diário (RF08)** | `PUT` | `/api/apostadores/{id}/limite-diario` | Define ou remove (`valor: null`) o limite diário de apostas | `200` |
-| **Ranking (RF10)** | `GET` | `/api/ranking?inicio=&fim=&page=0&size=10` | Ranking paginado de apostadores por lucro no período | `200` |
+| Método | Endpoint | Descrição | Status de sucesso |
+|---|---|---|---|
+| `POST` | `/api/apostas` | Registra aposta | `201` |
+| `GET` | `/api/apostas` | Histórico de apostas | `200` |
+| `POST` | `/api/eventos/{id}/encerramento` | Encerra evento e liquida apostas | `200` |
+| `POST` | `/api/eventos/{id}/cancelamento` | Cancela evento e estorna apostas | `200` |
 
 ### Formato da lista paginada (`PageDTO`)
 
