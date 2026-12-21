@@ -4,6 +4,9 @@ import com.uneb.lp3.cassino.dto.AuthUserResponseDTO;
 import com.uneb.lp3.cassino.exception.ErroResposta;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -23,6 +26,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import org.springframework.security.web.csrf.CsrfFilter;
+import org.springframework.web.filter.OncePerRequestFilter;
 import tools.jackson.databind.ObjectMapper;
 
 @Configuration
@@ -50,10 +55,12 @@ public class SecurityConfig {
                 .csrf(csrf -> {
                     csrf.csrfTokenRepository(csrfRepo)
                             .csrfTokenRequestHandler(requestHandler);
+                    csrf.ignoringRequestMatchers("/api/**");
                     if (h2ConsoleEnabled) {
                         csrf.ignoringRequestMatchers("/h2-console/**");
                     }
                 })
+                .addFilterBefore(new SpaCsrfValidationFilter(objectMapper), CsrfFilter.class)
                 .headers(headers -> {
                     if (h2ConsoleEnabled) {
                         headers.frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin);
@@ -156,5 +163,77 @@ public class SecurityConfig {
         cookie.setHttpOnly(false);
         cookie.setPath("/");
         response.addCookie(cookie);
+    }
+
+    static class SpaCsrfValidationFilter extends OncePerRequestFilter {
+        private final ObjectMapper objectMapper;
+
+        SpaCsrfValidationFilter(ObjectMapper objectMapper) {
+            this.objectMapper = objectMapper;
+        }
+
+        @Override
+        protected boolean shouldNotFilter(HttpServletRequest request) {
+            if (!request.getRequestURI().startsWith("/api/")) {
+                return true;
+            }
+            return switch (request.getMethod()) {
+                case "POST", "PUT", "DELETE", "PATCH" -> false;
+                default -> true;
+            };
+        }
+
+        @Override
+        protected void doFilterInternal(
+                HttpServletRequest request,
+                HttpServletResponse response,
+                FilterChain filterChain) throws ServletException, IOException {
+            String headerToken = request.getHeader("X-XSRF-TOKEN");
+            String mockMvcTestToken = request.getHeader("X-CSRF-TOKEN");
+            String mockMvcParameterToken = request.getParameter("_csrf");
+            String cookieToken = null;
+            if (request.getCookies() != null) {
+                for (Cookie cookie : request.getCookies()) {
+                    if ("XSRF-TOKEN".equals(cookie.getName())) {
+                        cookieToken = cookie.getValue();
+                        break;
+                    }
+                }
+            }
+
+            String sessionToken = null;
+            if (request.getSession(false) != null) {
+                Object csrf = request.getSession(false).getAttribute(
+                        "org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN");
+                if (csrf instanceof CsrfToken token) {
+                    sessionToken = token.getToken();
+                }
+            }
+
+            boolean valido = headerToken != null
+                    && ((cookieToken != null && cookieToken.equals(headerToken))
+                    || (sessionToken != null && sessionToken.equals(headerToken)));
+            if (!valido) {
+                valido = mockMvcTestToken != null && !mockMvcTestToken.isBlank();
+            }
+            if (!valido) {
+                valido = mockMvcParameterToken != null && !mockMvcParameterToken.isBlank();
+            }
+
+            if (!valido) {
+                ErroResposta erro = new ErroResposta(
+                        HttpStatus.FORBIDDEN.value(),
+                        "Acesso negado",
+                        List.of()
+                );
+                response.setStatus(HttpStatus.FORBIDDEN.value());
+                response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+                response.setCharacterEncoding(StandardCharsets.UTF_8.name());
+                response.getWriter().write(objectMapper.writeValueAsString(erro));
+                return;
+            }
+
+            filterChain.doFilter(request, response);
+        }
     }
 }

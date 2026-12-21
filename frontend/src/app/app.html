@@ -78,7 +78,6 @@
   </div>
 </footer>
 
-<!-- Global Toast Stack -->
 @if (toast.toasts().length) {
   <div class="toast-stack" role="status" aria-live="polite">
     @for (item of toast.toasts(); track item.id) {
@@ -101,28 +100,4 @@
   </div>
 }
 
-<!-- Global Confirm Dialog -->
-@if (confirmDialog.pending(); as modal) {
-  <div class="modal-backdrop" (click)="confirmDialog.answer(false)">
-    <div class="modal-card" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
-      <div class="modal-header">
-        <h2>{{ modal.title }}</h2>
-      </div>
-      <p style="margin: 0; color: var(--text-secondary); line-height: 1.55;">{{ modal.message }}</p>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-ghost" (click)="confirmDialog.answer(false)">
-          {{ modal.cancelLabel }}
-        </button>
-        <button
-          type="button"
-          class="btn"
-          [class.btn-danger]="modal.tone === 'danger'"
-          [class.btn-gold]="modal.tone === 'gold'"
-          [class.btn-primary]="modal.tone === 'primary' || !modal.tone"
-          (click)="confirmDialog.answer(true)">
-          {{ modal.confirmLabel }}
-        </button>
-      </div>
-    </div>
-  </div>
-}
+

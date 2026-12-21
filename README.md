@@ -75,11 +75,10 @@ A **base conceitual** do projeto é o material da aula *301 – Instalando e Con
 
 | Nome | Responsabilidade principal |
 |---|---|
-| Lucas Vinicius | _a definir_ |
-| _Integrante 2_ | _a definir_ |
-| _Integrante 3_ | _a definir_ |
-| _Integrante 4_ | _a definir_ |
-| _Integrante 5_ | _a definir_ |
+| Lucas Vinicius | Backend, integração e documentação |
+| Victor César | Backend, frontend e integração |
+| Raphael Ribeiro | Backend, testes e regras de negócio |
+| Rafael da Mata | Frontend, interface e documentação |
 
 ## 3. Tecnologias e versões
 

@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { Component, Injectable, inject } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 export interface ConfirmOptions {
   title: string;
@@ -8,30 +9,45 @@ export interface ConfirmOptions {
   tone?: 'danger' | 'primary' | 'gold';
 }
 
-interface PendingConfirm extends ConfirmOptions {
-  resolve: (confirmed: boolean) => void;
-}
-
 @Injectable({ providedIn: 'root' })
 export class ConfirmDialogService {
-  readonly pending = signal<PendingConfirm | null>(null);
+  private readonly dialog = inject(MatDialog);
 
   confirm(options: ConfirmOptions): Promise<boolean> {
-    return new Promise((resolve) => {
-      this.pending.set({
+    const ref = this.dialog.open(ConfirmDialogComponent, {
+      width: '440px',
+      maxWidth: 'calc(100vw - 32px)',
+      data: {
         cancelLabel: 'Cancelar',
         confirmLabel: 'Confirmar',
         tone: 'primary',
         ...options,
-        resolve,
-      });
+      },
+      panelClass: 'casino-dialog',
     });
+    return ref.afterClosed().toPromise().then((confirmed) => confirmed === true);
   }
+}
 
-  answer(confirmed: boolean): void {
-    const current = this.pending();
-    if (!current) return;
-    this.pending.set(null);
-    current.resolve(confirmed);
+@Component({
+  standalone: true,
+  imports: [MatDialogModule],
+  template: `
+    <h2 mat-dialog-title>{{ data.title }}</h2>
+    <mat-dialog-content>
+      <p>{{ data.message }}</p>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button type="button" mat-button (click)="fechar(false)">{{ data.cancelLabel }}</button>
+      <button type="button" mat-flat-button (click)="fechar(true)">{{ data.confirmLabel }}</button>
+    </mat-dialog-actions>
+  `,
+})
+export class ConfirmDialogComponent {
+  readonly data = inject<ConfirmOptions>(MAT_DIALOG_DATA);
+  private readonly ref = inject(MatDialogRef<ConfirmDialogComponent>);
+
+  fechar(confirmed: boolean): void {
+    this.ref.close(confirmed);
   }
 }

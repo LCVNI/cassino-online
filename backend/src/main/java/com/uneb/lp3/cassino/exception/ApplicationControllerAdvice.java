@@ -3,6 +3,8 @@ package com.uneb.lp3.cassino.exception;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +22,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @RestControllerAdvice
 public class ApplicationControllerAdvice {
+    private static final Logger LOG = LoggerFactory.getLogger(ApplicationControllerAdvice.class);
 
     @ExceptionHandler(RegistroNaoEncontradoException.class)
     public ResponseEntity<ErroResposta> tratarRegistroNaoEncontrado(RegistroNaoEncontradoException ex) {
@@ -41,6 +44,7 @@ public class ApplicationControllerAdvice {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErroResposta> tratarIntegridadeDados(DataIntegrityViolationException ex) {
+        LOG.warn("Violação de integridade dos dados", ex);
         ErroResposta erro = new ErroResposta(
                 HttpStatus.CONFLICT.value(),
                 "Conflito de integridade nos dados: registro duplicado ou com dependências vinculadas",
@@ -64,10 +68,14 @@ public class ApplicationControllerAdvice {
         List<CampoErro> campos = ex.getBindingResult().getFieldErrors().stream()
                 .map(error -> new CampoErro(error.getField(), error.getDefaultMessage()))
                 .toList();
+        List<CampoErro> errosGlobais = ex.getBindingResult().getGlobalErrors().stream()
+                .map(error -> new CampoErro(error.getObjectName(), error.getDefaultMessage()))
+                .toList();
+        List<CampoErro> todosCampos = java.util.stream.Stream.concat(campos.stream(), errosGlobais.stream()).toList();
         ErroResposta erro = new ErroResposta(
                 HttpStatus.BAD_REQUEST.value(),
                 "Erro de validação nos dados enviados",
-                campos
+                todosCampos
         );
         return ResponseEntity.badRequest().body(erro);
     }
@@ -96,6 +104,10 @@ public class ApplicationControllerAdvice {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErroResposta> tratarCorpoMalformado(HttpMessageNotReadableException ex) {
+        String causa = ex.getMostSpecificCause() != null
+                ? ex.getMostSpecificCause().getMessage()
+                : ex.getMessage();
+        LOG.warn("Corpo JSON inválido ou malformado: {}", causa);
         ErroResposta erro = new ErroResposta(
                 HttpStatus.BAD_REQUEST.value(),
                 "Corpo da requisição inválido ou malformado",
@@ -123,7 +135,7 @@ public class ApplicationControllerAdvice {
         if (ex instanceof ErrorResponse errorResponse) {
             return responderErrorResponse(errorResponse);
         }
-        return responderErroInterno();
+        return responderErroInterno(ex);
     }
 
     @ExceptionHandler(Exception.class)
@@ -131,7 +143,7 @@ public class ApplicationControllerAdvice {
         if (ex instanceof ErrorResponse errorResponse) {
             return responderErrorResponse(errorResponse);
         }
-        return responderErroInterno();
+        return responderErroInterno(ex);
     }
 
     private ResponseEntity<ErroResposta> responderErrorResponse(ErrorResponse errorResponse) {
@@ -145,7 +157,8 @@ public class ApplicationControllerAdvice {
         return ResponseEntity.status(status).body(new ErroResposta(status, mensagem, List.of()));
     }
 
-    private ResponseEntity<ErroResposta> responderErroInterno() {
+    private ResponseEntity<ErroResposta> responderErroInterno(Exception ex) {
+        LOG.error("Erro interno inesperado na API", ex);
         ErroResposta erro = new ErroResposta(
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
                 "Erro interno inesperado no servidor",

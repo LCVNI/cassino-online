@@ -70,6 +70,73 @@ a {
   color: inherit;
 }
 
+/* Angular Material paginator: RoyalBet dark theme */
+.mat-mdc-paginator {
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-card);
+}
+
+.mat-mdc-paginator .mat-mdc-paginator-container {
+  min-height: 64px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+}
+
+.mat-mdc-paginator .mat-mdc-paginator-range-label,
+.mat-mdc-paginator .mat-mdc-paginator-page-size-label {
+  color: var(--text-secondary);
+}
+
+.mat-mdc-paginator .mat-mdc-select-value,
+.mat-mdc-paginator .mat-mdc-select-arrow {
+  color: var(--text-primary);
+}
+
+.mat-mdc-paginator .mat-mdc-icon-button {
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-left: 6px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.mat-mdc-paginator .mat-mdc-icon-button:disabled {
+  color: var(--text-muted);
+  opacity: 0.45;
+}
+
+.mat-mdc-paginator .mat-mdc-form-field {
+  background: rgba(6, 9, 19, 0.72);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  min-width: 72px;
+}
+
+.mat-mdc-paginator .mat-mdc-form-field-infix {
+  min-height: 38px;
+  padding: 8px 0;
+}
+
+.mat-mdc-select-panel {
+  background: var(--bg-surface-elevated) !important;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.mat-mdc-option {
+  color: var(--text-primary) !important;
+}
+
+.mat-mdc-option.mdc-list-item--selected,
+.mat-mdc-option:hover {
+  background: var(--bg-surface-hover) !important;
+  color: var(--emerald) !important;
+}
+
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
