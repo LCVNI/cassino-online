@@ -41,7 +41,7 @@ public class EventoService {
      */
     @Transactional(readOnly = true)
     public PageDTO<EventoResponseDTO> listar(StatusEvento status, String modalidade, int page, int size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "id"));
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id"));
         String modalidadeNormalizada = (modalidade == null || modalidade.trim().isEmpty()) ? null : modalidade.trim();
 
         Page<Evento> pagina;

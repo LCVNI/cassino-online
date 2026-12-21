@@ -78,4 +78,26 @@
   </div>
 </footer>
 
+@if (toast.toasts().length) {
+  <div class="toast-stack" role="status" aria-live="polite">
+    @for (item of toast.toasts(); track item.id) {
+      <div class="toast" [class]="item.type">
+        <span class="toast-icon" aria-hidden="true">
+          @if (item.type === 'success') { ✓ }
+          @else if (item.type === 'error') { ! }
+          @else if (item.type === 'warning') { ⚠ }
+          @else { i }
+        </span>
+        <div class="toast-body">
+          <strong>{{ item.title }}</strong>
+          @if (item.message) {
+            <p>{{ item.message }}</p>
+          }
+        </div>
+        <button type="button" class="toast-close" aria-label="Fechar aviso" (click)="toast.dismiss(item.id)">×</button>
+      </div>
+    }
+  </div>
+}
+
 

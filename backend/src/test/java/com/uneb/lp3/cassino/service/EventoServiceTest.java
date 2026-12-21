@@ -50,9 +50,9 @@ class EventoServiceTest {
     }
 
     @Test
-    void deveListarSemFiltrosComOrdenacaoPadraoPorIdAsc() {
+    void deveListarSemFiltrosComOrdenacaoPadraoPorIdDesc() {
         Evento evento = criarEventoEntidade(10L, "Bahia x Vitória", "Futebol", dataPadrao, StatusEvento.ABERTO);
-        Pageable esperado = PageRequest.of(0, 10, Sort.by(Sort.Direction.ASC, "id"));
+        Pageable esperado = PageRequest.of(0, 10, Sort.by(Sort.Direction.DESC, "id"));
         Page<Evento> pagina = new PageImpl<>(List.of(evento), esperado, 1);
         when(eventoRepository.findAll(esperado)).thenReturn(pagina);
 
@@ -60,7 +60,7 @@ class EventoServiceTest {
 
         ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
         verify(eventoRepository).findAll(captor.capture());
-        assertThat(captor.getValue().getSort()).isEqualTo(Sort.by(Sort.Direction.ASC, "id"));
+        assertThat(captor.getValue().getSort()).isEqualTo(Sort.by(Sort.Direction.DESC, "id"));
         assertThat(resultado.content()).hasSize(1);
         assertThat(resultado.content().get(0).id()).isEqualTo(10L);
         assertThat(resultado.totalElements()).isEqualTo(1L);
@@ -69,7 +69,7 @@ class EventoServiceTest {
 
     @Test
     void deveListarTratandoModalidadeEmBrancoComoNula() {
-        Pageable esperado = PageRequest.of(1, 5, Sort.by(Sort.Direction.ASC, "id"));
+        Pageable esperado = PageRequest.of(1, 5, Sort.by(Sort.Direction.DESC, "id"));
         Page<Evento> pagina = new PageImpl<>(List.of(), esperado, 0);
         when(eventoRepository.findAll(esperado)).thenReturn(pagina);
 
@@ -83,7 +83,7 @@ class EventoServiceTest {
     @Test
     void deveListarFiltrandoApenasPorStatus() {
         Evento evento = criarEventoEntidade(2L, "Time A x Time B", "Basquete", dataPadrao, StatusEvento.ENCERRADO);
-        Pageable esperado = PageRequest.of(0, 10, Sort.by(Sort.Direction.ASC, "id"));
+        Pageable esperado = PageRequest.of(0, 10, Sort.by(Sort.Direction.DESC, "id"));
         Page<Evento> pagina = new PageImpl<>(List.of(evento), esperado, 1);
         when(eventoRepository.findByStatus(StatusEvento.ENCERRADO, esperado)).thenReturn(pagina);
 
@@ -97,7 +97,7 @@ class EventoServiceTest {
     @Test
     void deveListarFiltrandoApenasPorModalidadeComTrim() {
         Evento evento = criarEventoEntidade(3L, "Equipe 1 x Equipe 2", "Futebol", dataPadrao, StatusEvento.ABERTO);
-        Pageable esperado = PageRequest.of(0, 10, Sort.by(Sort.Direction.ASC, "id"));
+        Pageable esperado = PageRequest.of(0, 10, Sort.by(Sort.Direction.DESC, "id"));
         Page<Evento> pagina = new PageImpl<>(List.of(evento), esperado, 1);
         when(eventoRepository.findByModalidadeContainingIgnoreCase("Futebol", esperado)).thenReturn(pagina);
 
@@ -111,7 +111,7 @@ class EventoServiceTest {
     @Test
     void deveListarFiltrandoPorStatusEModalidadeComTrim() {
         Evento evento = criarEventoEntidade(4L, "Brasil x Argentina", "Futebol", dataPadrao, StatusEvento.ABERTO);
-        Pageable esperado = PageRequest.of(0, 10, Sort.by(Sort.Direction.ASC, "id"));
+        Pageable esperado = PageRequest.of(0, 10, Sort.by(Sort.Direction.DESC, "id"));
         Page<Evento> pagina = new PageImpl<>(List.of(evento), esperado, 1);
         when(eventoRepository.findByStatusAndModalidadeContainingIgnoreCase(
                 StatusEvento.ABERTO, "futebol", esperado)).thenReturn(pagina);
